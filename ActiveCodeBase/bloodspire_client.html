@@ -2178,7 +2178,15 @@ function mergeResults(localTeam, serverResult, opts = {}) {
       lw.fight_history.push(...srcHistory);
     }
 
-    // Preserve local user-set: trains, strategies, gear, initial_stats, blood_cry
+    // AI Autopilot teams: the server's AI sets strategies, training and blank gear on the
+    // server copy, so adopt them here (otherwise the client keeps showing the old settings
+    // and a later manual upload would send them back).
+    if (serverResult.autopilot) {
+      for (const f of ['strategies', 'trains', 'armor', 'helm', 'primary_weapon', 'secondary_weapon']) {
+        if (sw[f] !== undefined && sw[f] !== null) lw[f] = JSON.parse(JSON.stringify(sw[f]));
+      }
+    }
+    // Otherwise preserve local user-set: trains, strategies, gear, initial_stats, blood_cry
   }
   // Update team-level flags
   if (serverTeam.last_turn_ran !== undefined) {

@@ -2792,6 +2792,12 @@ def _run_turn_inner(request_password, rerun_turn=None):
             "fight_logs": res["fight_logs"],
             "scout_reports": scout_reports,
         }
+        try:
+            import autopilot as _ap_mod
+            if _ap_mod.is_autopilot_team(real_manager_id, res["team_id"]):
+                mgr_res["autopilot"] = True   # client adopts the AI's strategies/training/gear
+        except Exception:
+            pass
         _save_result(turn_num, manager_id, mgr_res)
 
     # Update standings

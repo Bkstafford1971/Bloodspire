@@ -328,6 +328,19 @@ def _team_enabled(mcfg: dict, team_id) -> bool:
     return (not teams) or tid in [str(t) for t in teams]
 
 
+def is_autopilot_team(manager_id, team_id) -> bool:
+    """True when this manager/team is currently run by the live (non dry-run) autopilot.
+    The server tags the turn result with it so the client adopts the AI's settings."""
+    try:
+        cfg = load_config()
+        if not cfg.get("enabled") or cfg.get("dry_run", True):
+            return False
+        mcfg = (cfg.get("managers") or {}).get(str(manager_id))
+        return bool(mcfg is not None and _team_enabled(mcfg, team_id))
+    except Exception:
+        return False
+
+
 def run(uploads: Dict[str, dict], turn_num: int, save_upload=None) -> List[str]:
     """Apply the autopilot to the human uploads in `uploads` (mutated in place).
     save_upload(turn_num, manager_id, data) persists a changed upload.
