@@ -4240,6 +4240,46 @@ async function _syncImmortalTeamsLocally(base) {
       }
     }
   }
+  try { await _mergeSoulFallenCryptEntries(base); } catch (e) { console.warn('crypt merge:', e); }
+}
+
+// A warrior's final Soul Spire death is written by the server into the team's main file
+// (full career: regular arena + Soul Spire fights, attributes, trains). The Crypts tab reads
+// the LOCAL main team file, which otherwise keeps the older snapshot taken when the warrior
+// transcended. Pull the server's final-death entries into the local team so they match.
+async function _mergeSoulFallenCryptEntries(base) {
+  const lg = S.league || {};
+  if (!lg.managerId || !lg.password) return;
+  const r = await fetch(`${base}/api/team/get_my_team`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ manager_id: lg.managerId, password: lg.password }),
+  }).then(res => res.json()).catch(() => null);
+  if (!r || !r.success) return;
+  for (const srv of (r.teams || [])) {
+    if (srv.team_id == null) continue;
+    const fallen = (srv.archived_warriors || []).filter(w => w && w.soul_spire_final_death && w.is_dead);
+    if (!fallen.length) continue;
+    const local = S.teams?.[srv.team_id] || await Store.readTeam(srv.team_id).catch(() => null);
+    if (!local) continue;
+    local.archived_warriors = local.archived_warriors || [];
+    let changed = false;
+    for (const fw of fallen) {
+      const i = local.archived_warriors.findIndex(a => a && (
+        (fw.warrior_id != null && a.warrior_id != null) ? a.warrior_id === fw.warrior_id : a.name === fw.name));
+      if (i >= 0) {
+        // Only replace when the server copy has more history (never downgrade a local entry).
+        if ((fw.fight_history || []).length >= (local.archived_warriors[i].fight_history || []).length
+            && JSON.stringify(local.archived_warriors[i]) !== JSON.stringify(fw)) {
+          local.archived_warriors[i] = fw; changed = true;
+        }
+      } else { local.archived_warriors.push(fw); changed = true; }
+    }
+    if (changed) {
+      await Store.writeTeam(local);
+      if (!S.teams) S.teams = {};
+      S.teams[srv.team_id] = local;
+    }
+  }
 }
 
 async function _syncImmortalResultsLocally(base, arena, turns) {
