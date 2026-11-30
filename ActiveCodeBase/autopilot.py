@@ -51,6 +51,9 @@ DEFAULT_CONFIG = {
     "rebuild_default": True,       # a warrior that comes back at the default setup (one default row, empty
                                    # training), e.g. from a stale client upload, is rebuilt at ANY fight count.
                                    # Overrides new_warrior_max_fights. Set false to turn this off.
+    "challenges": True,            # the AI also issues challenges for these accounts
+    "challenges_per_manager": 3,   # challenges per manager per turn, spread over their teams (max 1 per warrior).
+                                   # Per-manager override: "challenges_per_turn": N, or "challenges": false to switch off.
     "managers": {
         # "36": {"name": "Cyrus The Virus", "enabled": true, "hold": false,
         #        "teams": [100, 143],          # optional; default = all of the manager's teams
@@ -315,6 +318,99 @@ def _validate(w: dict, original: dict, lookups: dict):
 
 
 # ---------------------------------------------------------------------------
+# challenges
+# ---------------------------------------------------------------------------
+
+def _load_target_pool() -> List[dict]:
+    """Every living normal-arena warrior that may fight this turn (human teams from
+    saves/teams plus the league's AI teams), as light dicts with a Warrior object."""
+    import glob
+    from warrior import Warrior, get_warrior_tier
+    pool = []
+
+    def add(team: dict):
+        if not isinstance(team, dict) or team.get("auto_upload_enabled") is False:
+            return
+        for w in (team.get("warriors") or []):
+            if (not isinstance(w, dict) or w.get("is_dead") or w.get("is_retired")
+                    or w.get("is_promoted") or w.get("ascended_to_monster")
+                    or (w.get("current_arena") or "normal") != "normal" or not w.get("name")):
+                continue
+            try:
+                wo = Warrior.from_dict(copy.deepcopy(w))
+                pool.append({"name": w["name"], "manager": str(team.get("manager_name", "")).lower(),
+                             "team_name": str(team.get("team_name", "")).lower(),
+                             "team_id": team.get("team_id"), "obj": wo, "tier": get_warrior_tier(wo)})
+            except Exception:
+                continue
+
+    for fp in glob.glob(os.path.join(BASE_DIR, "saves", "teams", "team_*.json")):
+        add(_read_json(fp, None))
+    try:
+        from ai_league_teams import _load_all
+        for t in _load_all():
+            add(t)
+    except Exception:
+        pass
+    return pool
+
+
+def _plan_challenges(manager_teams: List[dict], budget: int, pool: List[dict],
+                     rng: random.Random) -> List[tuple]:
+    """Pick up to `budget` (team_dict, slot_key, warrior_dict, target_name) for one manager.
+    One challenge per warrior, never against the manager's own other teams, each
+    target used once. Warriors the owner already gave challenges are left alone."""
+    from warrior import Warrior, get_warrior_tier, challenge_tier_allowed
+    from matchmaking import _warrior_rating
+    # Matchmaking finds a target by SUBSTRING of warrior, team or manager name, so only name
+    # warriors whose name appears nowhere else (otherwise the challenge could hit someone else).
+    all_names = [t["name"].lower() for t in pool] + [t["team_name"] for t in pool] + [t["manager"] for t in pool]
+    ambiguous = {t["name"] for t in pool
+                 if sum(1 for n in all_names if t["name"].lower() in n) > 1}
+    mgr_names = {str(t.get("manager_name", "")).lower() for t in manager_teams}
+    mgr_team_ids = {t.get("team_id") for t in manager_teams}
+    cands = []
+    for team in manager_teams:
+        chal = team.get("challenges") if isinstance(team.get("challenges"), dict) else {}
+        for slot, w in enumerate(team.get("warriors") or []):
+            if (not isinstance(w, dict) or w.get("is_dead") or w.get("is_retired")
+                    or w.get("is_promoted") or (w.get("current_arena") or "normal") != "normal"):
+                continue
+            key = str(w.get("slot_index", slot))
+            if chal.get(key) or chal.get(str(slot)):
+                continue          # the owner already set a challenge for this warrior
+            try:
+                wo = Warrior.from_dict(copy.deepcopy(w))
+            except Exception:
+                continue
+            cands.append((team, key, w, wo))
+    rng.shuffle(cands)
+    used_targets, plan = set(), []
+    for team, key, w, wo in cands:
+        if len(plan) >= budget:
+            break
+        mytier, myrate = get_warrior_tier(wo), _warrior_rating(wo)
+        scored = []
+        for t in pool:
+            if (t["manager"] in mgr_names or t["team_id"] in mgr_team_ids
+                    or t["name"] in used_targets or t["name"] in ambiguous or not challenge_tier_allowed(mytier, t["tier"])):
+                continue
+            tw = t["obj"]
+            # fair and winnable: similar rating/experience; our Presence helps it go through
+            score = (-abs(_warrior_rating(tw) - myrate) / 10.0
+                     - 0.3 * abs(int(tw.total_fights) - int(wo.total_fights)) / 5.0
+                     + 0.05 * (wo.presence - tw.presence) + rng.uniform(-1.0, 1.0))
+            scored.append((score, t))
+        if not scored:
+            continue
+        scored.sort(key=lambda x: -x[0])
+        target = scored[0][1]
+        used_targets.add(target["name"])
+        plan.append((team, key, w, target["name"]))
+    return plan
+
+
+# ---------------------------------------------------------------------------
 # entry point
 # ---------------------------------------------------------------------------
 
@@ -425,6 +521,53 @@ def run(uploads: Dict[str, dict], turn_num: int, save_upload=None) -> List[str]:
                     save_upload(turn_num, mid, up)
                 except Exception as e:
                     print(f"  [AUTOPILOT] could not save upload for team {tid}: {e}")
+
+    # ---- challenges (one pass per manager, across all of their uploaded teams) ----
+    if cfg.get("challenges", True):
+        try:
+            by_mgr: Dict[str, list] = {}
+            for key, up in uploads.items():
+                mid = str(up.get("manager_id") or "")
+                team = up.get("team")
+                if mid.startswith("ai_") or mid not in managers or not isinstance(team, dict):
+                    continue
+                mcfg = managers[mid]
+                if mcfg.get("challenges", True) is False or not _team_enabled(mcfg, up.get("team_id") or team.get("team_id")):
+                    continue
+                by_mgr.setdefault(mid, []).append(up)
+            if by_mgr:
+                pool = _load_target_pool()
+                for mid, ups in by_mgr.items():
+                    mcfg = managers[mid]
+                    budget = int(mcfg.get("challenges_per_turn", cfg.get("challenges_per_manager", 3)) or 0)
+                    if budget <= 0:
+                        continue
+                    work_ups = [(up, copy.deepcopy(up["team"]) if dry else up["team"]) for up in ups]
+                    rng = random.Random(f"autopilot-ch:{turn_num}:{mid}")
+                    plan = _plan_challenges([t for _, t in work_ups], budget, pool, rng)
+                    changed_teams = set()
+                    for team, slot_key, w, target in plan:
+                        if not isinstance(team.get("challenges"), dict):
+                            team["challenges"] = {}
+                        team["challenges"][slot_key] = [target]
+                        changed_teams.add(id(team))
+                        _log({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "turn": turn_num, "manager": mid,
+                              "team_id": team.get("team_id"), "warrior": w.get("name"),
+                              "change": f"challenge -> {target}", "dry_run": dry})
+                        summary.append(f"{team.get('team_name')} / {w.get('name')}: challenge -> {target}")
+                    if not dry:
+                        for up, t in work_ups:
+                            if id(t) in changed_teams:
+                                up["auto_uploaded"] = False
+                                up["autopilot"] = True
+                                up["uploaded_at"] = time.strftime("%Y-%m-%d %H:%M:%S") + " (AI autopilot)"
+                                if save_upload:
+                                    try:
+                                        save_upload(turn_num, mid, up)
+                                    except Exception as e:
+                                        print(f"  [AUTOPILOT] could not save challenges for team {t.get('team_id')}: {e}")
+        except Exception as e:
+            print(f"  [AUTOPILOT] challenges skipped: {e}")
 
     if not dry:
         try:
