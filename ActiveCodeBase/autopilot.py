@@ -18,7 +18,11 @@
 #      Weapons are never swapped.
 #
 # Safety:
-#   * A manual upload wins. On a manually uploaded team only brand-new warriors
+#   * (Updated) Autopilot teams are fully managed even when the owner uploads by hand:
+#     the owner only builds replacements (attributes, race/gender, name); the AI sets
+#     their strategies, training and whole loadout, and keeps every warrior's strategy,
+#     training slots, armor and weapons tuned from then on.
+#   * (old note, superseded) A manual upload wins. On a manually uploaded team only brand-new warriors
 #     are configured.
 #   * "hold" (whole manager, or per team) freezes the AI completely.
 #   * dry_run logs what WOULD change and changes nothing.
@@ -165,11 +169,42 @@ def _pick_trains(w: dict, arch: dict) -> List[str]:
     return out
 
 
-def _fill_gear(w: dict, arch: dict) -> List[str]:
-    """Fill ONLY blank gear. The owner's own choices are never overridden."""
+def _refresh_trains(w: dict, arch: dict) -> List[str]:
+    """Keep the 3 training slots useful: drop skills already at max level, then refill
+    from the weapon skill + the archetype's focus list. Returns descriptions of changes."""
+    from ai_brain import _weapon_skill_key
+    skills = w.get("skills") or {}
+    cur = [k for k in (w.get("trains") or []) if k]
+    keep = []
+    for k in cur:
+        if k not in keep and not (k in skills and int(skills.get(k, 0) or 0) >= MAX_SKILL_LEVEL):
+            keep.append(k)
+    wk = _weapon_skill_key(w.get("primary_weapon")) if w.get("primary_weapon") not in (None, "Open Hand") else None
+    for k in ([wk] if wk else []) + list(arch.get("train", [])):
+        if len(keep) >= 3:
+            break
+        if not k or k in keep:
+            continue
+        if k in skills and int(skills.get(k, 0) or 0) >= MAX_SKILL_LEVEL:
+            continue
+        keep.append(k)
+    if keep != cur and keep:
+        w["trains"] = keep
+        return [f"training slots updated {cur} -> {keep}"]
+    return []
+
+
+def _fill_gear(w: dict, arch: dict, force: bool = False) -> List[str]:
+    """Fill blank gear. With force=True (a brand-new replacement the owner only built
+    attributes for) the whole loadout is chosen by the AI; otherwise owner picks stand."""
     from armor import ARMOR_TIERS, HELM_TIERS, can_wear_armor
     changes = []
     is_dw = (w.get("race") == "Dwarf")
+    if force:
+        w["armor"] = "None"
+        w["helm"] = "None"
+        w["primary_weapon"] = "Open Hand"
+        w["secondary_weapon"] = "Open Hand"
     if (w.get("armor") or "None") == "None":
         order = list(ARMOR_TIERS)
         pref = arch.get("armor", "Leather")
@@ -219,8 +254,53 @@ def setup_new_warrior(w: dict, rng: random.Random, pool_keys=None, arch_key=None
     if trains:
         w["trains"] = trains
         changes.append(f"trains -> {trains}")
-    changes += _fill_gear(w, arch)
+    changes += _fill_gear(w, arch, force=int(w.get("total_fights", 0) or 0) == 0)
     return changes
+
+
+def _swap_weapon(w: dict, arch: dict, ws: dict, brain) -> Optional[str]:
+    """Move a losing warrior to a different weapon he can wield (best trained skill and
+    best league evidence first). Fixes the secondary and the training queue to match."""
+    from warrior import Warrior
+    from ai_brain import _WEAPON_CLASS, _SECONDARY_CLASS, _wieldable_candidates, _weapon_skill_key
+    from ai import _best_wieldable_weapon
+    from weapons import get_weapon
+    wo = Warrior.from_dict(copy.deepcopy(w))
+    cur = w.get("primary_weapon") or "Open Hand"
+    tried = set(ws.get("tried_weapons", [])) | {cur}
+    own = _WEAPON_CLASS.get(arch["weapon_class"], [])
+    prefs = list(dict.fromkeys(own + [x for c in _WEAPON_CLASS.values() for x in c]))
+    cands = [c for c in _wieldable_candidates(wo, prefs) if c not in tried]
+    if not cands:
+        return None
+    skills = w.get("skills") or {}
+
+    def score(n):
+        est, _ = brain._estimate("aw", arch["key"], n)
+        return int(skills.get(_weapon_skill_key(n), 0) or 0) * 0.05 + est + (0.1 if n in own else 0.0)
+
+    new = max(cands, key=score)
+    old_key = _weapon_skill_key(cur) if cur != "Open Hand" else None
+    w["primary_weapon"] = new
+    ws["tried_weapons"] = list(tried | {new})
+    note = f"weapon {cur} -> {new}"
+    try:
+        if get_weapon(new).two_hand:
+            w["secondary_weapon"] = "Open Hand"
+        elif (w.get("secondary_weapon") or "Open Hand") == "Open Hand":
+            sec = _best_wieldable_weapon(wo, _SECONDARY_CLASS.get(arch.get("secondary_class", "none"), ["Open Hand"]),
+                                         allow_open_hand=True)
+            if sec != "Open Hand":
+                w["secondary_weapon"] = sec
+                note += f", secondary -> {sec}"
+    except Exception:
+        pass
+    new_key = _weapon_skill_key(new)
+    tr = [k for k in (w.get("trains") or []) if k != old_key]
+    if new_key and new_key not in tr and not (int(skills.get(new_key, 0) or 0) >= MAX_SKILL_LEVEL):
+        tr.insert(0, new_key)
+    w["trains"] = tr[:3]
+    return note
 
 
 def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=None) -> List[str]:
@@ -242,15 +322,11 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
         changes.append("added/fixed the fatigue (very tired) strategy row")
     w["strategies"] = rows or w.get("strategies")
 
-    # 2. empty training queue
-    if not (w.get("trains") or []):
-        from ai_brain import ARCHETYPES
-        t = _pick_trains(w, ARCHETYPES[arch_key])
-        if t:
-            w["trains"] = t
-            changes.append(f"trains was empty -> {t}")
+    # 2. training slots: refill empties, replace skills that hit max level
+    from ai_brain import ARCHETYPES
+    changes += _refresh_trains(w, ARCHETYPES[arch_key])
 
-    # 3. rework a losing warrior (same evidence rules as AIBrain.adapt_team)
+    # 3. rework a losing warrior (same thresholds as AIBrain.adapt_team)
     fights = int(w.get("total_fights", 0) or 0)
     wins, losses = int(w.get("wins", 0) or 0), int(w.get("losses", 0) or 0)
     if (fights < ADAPT_MIN_FIGHTS or (wins + losses) == 0
@@ -258,6 +334,7 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
             or fights - int(ws.get("adapted_at", -99)) < ADAPT_COOLDOWN):
         return changes
     brain = get_brain()
+    arch = ARCHETYPES[arch_key]
     options = []
     cur_pack = ws.get("stratpack")
     if cur_pack:
@@ -269,11 +346,12 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
                     options.append((est - cur_est, "pack", pk, f"strategy package {cur_pack} -> {pk}"))
     order = list(ARMOR_TIERS)
     cur_arm = w.get("armor")
+    is_dw = (w.get("race") == "Dwarf")
     if cur_arm in order:
         ci = order.index(cur_arm)
         cur_est, _ = brain._estimate("ar", arch_key, cur_arm)
         for j in (ci - 1, ci + 1):
-            if 0 <= j < len(order) and can_wear_armor(order[j], w.get("strength", 10), w.get("race") == "Dwarf")[0]:
+            if 0 <= j < len(order) and can_wear_armor(order[j], w.get("strength", 10), is_dw)[0]:
                 est, n = brain._estimate("ar", arch_key, order[j])
                 if n >= ADAPT_MIN_EVIDENCE and est - cur_est >= ADAPT_MARGIN:
                     options.append((est - cur_est, "armor", order[j], f"armor {cur_arm} -> {order[j]}"))
@@ -284,25 +362,115 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
             est, n = brain._estimate("tr", arch_key, tv)
             if n >= ADAPT_MIN_EVIDENCE and est - cur_est >= ADAPT_MARGIN:
                 options.append((est - cur_est, "train", tv, f"training focus {cur_tr} -> {tv}"))
-    if not options:
-        return changes
+    cw = w.get("primary_weapon") or "Open Hand"
+    cur_est, _ = brain._estimate("aw", arch_key, cw)
+    from ai_brain import _wieldable_candidates, _WEAPON_CLASS
+    try:
+        from warrior import Warrior
+        _wo = Warrior.from_dict(copy.deepcopy(w))
+        for n_ in _wieldable_candidates(_wo, _WEAPON_CLASS.get(arch["weapon_class"], [])):
+            if n_ != cw and n_ not in ws.get("tried_weapons", []):
+                est, n = brain._estimate("aw", arch_key, n_)
+                if n >= ADAPT_MIN_EVIDENCE and est - cur_est >= ADAPT_MARGIN:
+                    options.append((est - cur_est, "weapon", n_, f"weapon {cw} -> {n_}"))
+    except Exception:
+        pass
     options.sort(key=lambda o: -o[0])
-    _, kind, val, text = options[0]
-    if kind == "pack":
-        w["strategies"] = _package(val, rng)
-        ws["stratpack"] = val
-    elif kind == "armor":
-        w["armor"] = val
-    else:
-        new = _weapon_skill_key(w.get("primary_weapon")) if val == "wpn" else (None if val == "base" else val)
-        tr = list(w.get("trains") or [])
-        if not new or new in tr or not tr:
-            return changes
-        w["trains"] = tr[:2] + [new] if len(tr) >= 3 else tr + [new]
-        ws["train"] = val
-    ws["adapted_at"] = fights
-    changes.append(f"losing ({wins}-{losses}): {text}")
+    # No league evidence strong enough: still do SOMETHING, rotating through the levers
+    # (strategy package -> armor -> weapon -> training) so a losing warrior is never left alone.
+    fallback = ["pack", "armor", "weapon", "train"]
+    k0 = int(ws.get("adapt_n", 0)) % len(fallback)
+    plan = [(o[1], o[2], o[3]) for o in options] + [(k, None, None) for k in fallback[k0:] + fallback[:k0]]
+
+    def apply(kind, val, text):
+        if kind == "pack":
+            if val is None:
+                tried = [p for p in ws.get("tried_packs", []) if p != cur_pack]
+                cands = [p for p in ALL_PACKAGES if p != cur_pack and p not in tried]
+                if not cands:
+                    tried, cands = [], [p for p in ALL_PACKAGES if p != cur_pack]
+                val = max(cands, key=lambda p: brain._estimate("ap", arch_key, p)[0])
+                ws["tried_packs"] = tried + [val]
+                text = f"strategy package {cur_pack or 'custom'} -> {val}"
+            w["strategies"] = _package(val, rng)
+            ws["stratpack"] = val
+            return text
+        if kind == "armor":
+            if val is None:
+                if cur_arm not in order:
+                    return None
+                ci = order.index(cur_arm)
+                tried = set(ws.get("tried_armor", []))
+                cands = [order[j] for j in (ci + 1, ci - 1)
+                         if 0 <= j < len(order) and order[j] not in tried
+                         and can_wear_armor(order[j], w.get("strength", 10), is_dw)[0]]
+                if not cands:
+                    ws["tried_armor"] = []
+                    return None
+                val = cands[0]
+                ws["tried_armor"] = list(tried | {cur_arm})
+                text = f"armor {cur_arm} -> {val}"
+            w["armor"] = val
+            return text
+        if kind == "weapon":
+            if val is None:
+                return _swap_weapon(w, arch, ws, brain)
+            old_w = dict(w)
+            ws["tried_weapons"] = list(set(ws.get("tried_weapons", [])) | {cw})
+            w["primary_weapon"] = val
+            return text + _swap_weapon_fix(w, old_w, arch)
+        if kind == "train":
+            tr = list(w.get("trains") or [])
+            skills = w.get("skills") or {}
+            variants = [val] if val else [v for v in TRAIN_VARIANTS if v not in (cur_tr, "base")]
+            for tv in variants:
+                new = _weapon_skill_key(w.get("primary_weapon")) if tv == "wpn" else (None if tv == "base" else tv)
+                if not new or new in tr or int(skills.get(new, 0) or 0) >= MAX_SKILL_LEVEL:
+                    continue
+                w["trains"] = (tr[:2] + [new]) if len(tr) >= 3 else tr + [new]
+                ws["train"] = tv
+                return text or f"training focus {cur_tr} -> {tv}"
+            return None
+        return None
+
+    for kind, val, text in plan:
+        done = apply(kind, val, text)
+        if done:
+            ws["adapted_at"] = fights
+            ws["adapt_n"] = int(ws.get("adapt_n", 0)) + 1
+            changes.append(f"losing ({wins}-{losses}): {done}")
+            break
     return changes
+
+
+def _swap_weapon_fix(w: dict, old: dict, arch: dict) -> str:
+    """After the primary weapon was set directly (evidence-based swap), fix secondary/training."""
+    from ai_brain import _weapon_skill_key, _SECONDARY_CLASS
+    from ai import _best_wieldable_weapon
+    from weapons import get_weapon
+    from warrior import Warrior
+    note = ""
+    new = w["primary_weapon"]
+    try:
+        if get_weapon(new).two_hand:
+            w["secondary_weapon"] = "Open Hand"
+        elif (w.get("secondary_weapon") or "Open Hand") == "Open Hand":
+            sec = _best_wieldable_weapon(Warrior.from_dict(copy.deepcopy(w)),
+                                         _SECONDARY_CLASS.get(arch.get("secondary_class", "none"), ["Open Hand"]),
+                                         allow_open_hand=True)
+            if sec != "Open Hand":
+                w["secondary_weapon"] = sec
+                note = f", secondary -> {sec}"
+    except Exception:
+        pass
+    ok = _weapon_skill_key(old.get("primary_weapon")) if old.get("primary_weapon") not in (None, "Open Hand") else None
+    nk = _weapon_skill_key(new)
+    skills = w.get("skills") or {}
+    tr = [k for k in (w.get("trains") or []) if k != ok]
+    if nk and nk not in tr and int(skills.get(nk, 0) or 0) < MAX_SKILL_LEVEL:
+        tr.insert(0, nk)
+    w["trains"] = tr[:3]
+    return note
 
 
 # ---------------------------------------------------------------------------
@@ -466,7 +634,6 @@ def run(uploads: Dict[str, dict], turn_num: int, save_upload=None) -> List[str]:
         if not _team_enabled(mcfg, tid):
             continue
 
-        manual = (not up.get("auto_uploaded")) and (not up.get("autopilot"))
         pool_keys = mcfg.get("archetype_pool") or None
         # Per-manager override, else the global value (default 0 = only never-fought warriors).
         new_max_fights = mcfg.get("new_warrior_max_fights", cfg.get("new_warrior_max_fights", 0))
@@ -491,10 +658,10 @@ def run(uploads: Dict[str, dict], turn_num: int, save_upload=None) -> List[str]:
                         changes.insert(0, "came back at the default setup (stale upload?): rebuilt")
                     st.update({"archetype": arch["key"], "stratpack": arch["style_package"],
                                "train": "base", "adapted_at": int(w.get("total_fights", 0) or 0)})
-                elif not manual:
-                    changes = tune_existing_warrior(w, state, rng, pool_keys)
                 else:
-                    changes = []
+                    # Autopilot does everything a manager would, on manual uploads too:
+                    # the owner only creates replacements.
+                    changes = tune_existing_warrior(w, state, rng, pool_keys)
                 if changes:
                     _validate(w, original, lookups)
             except Exception as e:
