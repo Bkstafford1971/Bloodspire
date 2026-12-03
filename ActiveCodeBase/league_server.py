@@ -1170,6 +1170,7 @@ def _fight_diag(result, me, opp, i_won: bool, fight_type: str = "") -> dict:
 
         def _gear(w):
             return {
+                "race": getattr(getattr(w, "race", None), "name", None),
                 "weapon": getattr(w, "primary_weapon", None),
                 "offhand": getattr(w, "secondary_weapon", None),
                 "armor": getattr(w, "armor", None),

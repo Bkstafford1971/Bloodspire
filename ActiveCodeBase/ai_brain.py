@@ -578,7 +578,7 @@ class AIBrain:
         if len(cands) == 1:
             return cands[0]
         diag = self.kb["diagnostics"]
-        wide = {"aw": "weapon:", "ar": "armor:", "ap": "pack:"}.get(group)
+        wide = {"aw": "weapon:", "ar": "armor:", "ap": "pack:", "rc": "race:"}.get(group)
         total = sum((diag.get("%s:%s|%s" % (group, arch_key, c)) or {"n": 0})["n"] for c in cands)
         scores = []
         a_all = diag.get("all") or {"n": 0, "wins": 0}
@@ -600,7 +600,7 @@ class AIBrain:
     def _estimate(self, group: str, arch_key: str, choice: str):
         """(smoothed win rate, evidence count) of one option for an archetype."""
         diag = self.kb["diagnostics"]
-        wide = {"aw": "weapon:", "ar": "armor:", "ap": "pack:"}.get(group)
+        wide = {"aw": "weapon:", "ar": "armor:", "ap": "pack:", "rc": "race:"}.get(group)
         a_all = diag.get("all") or {"n": 0, "wins": 0}
         base = (a_all["wins"] / a_all["n"]) if a_all["n"] >= 30 else 0.45
         g_all = (diag.get(wide + choice) if wide else None) or {"n": 0, "wins": 0}
@@ -760,7 +760,14 @@ class AIBrain:
         """Materialize a valid Warrior.to_dict() from an archetype recipe."""
         from warrior import Warrior, Strategy, list_playable_races
         valid = set(list_playable_races())
-        race = next((r for r in archetype["races"] if r in valid), None) or "Human"
+        cands_r = [r for r in archetype["races"] if r in valid] or ["Human"]
+        # Every race in the archetype's list is a candidate. The first listed is the cold-start
+        # favourite; what actually wins for this archetype takes over as fights accumulate.
+        if manager_id is not None:
+            race = self.choose_gear("rc", archetype["key"], cands_r, rng,
+                                    self.get_personality(manager_id)["exploration"])
+        else:
+            race = rng.choice(cands_r)
 
         variant = "base"
         weights = archetype["stat_weights"]
@@ -962,9 +969,10 @@ class AIBrain:
             keys += ["ap:%s|%s" % (build["archetype"], build["stratpack"]),
                      "sv:%s|%s" % (build["archetype"], build.get("variant", "base")),
                      "tr:%s|%s" % (build["archetype"], build.get("train", "base")),
+                     "rc:%s|%s" % (build["archetype"], me.get("race")),
                      "aw:%s|%s" % (build["archetype"], me.get("weapon")),
                      "ar:%s|%s" % (build["archetype"], me.get("armor"))]
-        keys += ["weapon:%s" % me.get("weapon"), "armor:%s" % me.get("armor"),
+        keys += ["weapon:%s" % me.get("weapon"), "armor:%s" % me.get("armor"), "race:%s" % me.get("race"),
                  "helm:%s" % me.get("helm"), "vs_weapon:%s" % opp.get("weapon"),
                  "vs_armor:%s" % opp.get("armor"), "all"]
         won = bool(d.get("won"))

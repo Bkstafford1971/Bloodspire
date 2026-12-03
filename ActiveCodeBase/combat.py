@@ -793,6 +793,52 @@ COUNTERSTRIKE_DEFENSE_PENALTY = 50
 COUNTERSTRIKE_WIDE_MARGIN     = 10
 
 
+# --- weapon / style mismatch (attack roll only) -------------------------------------------
+MISMATCH_ATTACK_PEN   = 10     # attack-roll penalty at weapon skill 0
+MISMATCH_PEN_PER_SKILL = 2     # the penalty a skilled warrior shrugs off, per weapon skill level
+LARGE_WEAPON_WEIGHT   = 7.0    # two-handers this heavy never learn to place a Calculated Attack
+_AWKWARD_CALC_WEAPONS = frozenset({"long_spear", "trident"})
+_SPEAR_KEYS = frozenset({"short_spear", "boar_spear", "long_spear", "javelin", "trident"})
+
+
+def _is_blunt_weapon(weapon) -> bool:
+    """Hammers, maces, flails and the ball & chain: not lunging weapons."""
+    return weapon.category in ("Hammer/Mace", "Flail") or weapon.skill_key == "ball_and_chain"
+
+
+def _is_large_weapon(weapon) -> bool:
+    return bool(weapon.two_hand) and weapon.weight >= LARGE_WEAPON_WEIGHT
+
+
+def _mismatch_attack_pen(attacker, weapon_name: str, style: str, penalty_factor: float, is_compatible: bool) -> int:
+    """Attack-roll penalty for a poor weapon/style pairing.
+
+    Lunge with a blunt weapon, and Calculated Attack with a large (7.0+) two-hander, are permanent.
+    Any other Calculated Attack penalty starts at MISMATCH_ATTACK_PEN and falls by
+    MISMATCH_PEN_PER_SKILL per weapon skill level, gone at skill 5: repetition teaches the
+    warrior to put the weapon where it is aimed. Other mismatches keep their flat penalty.
+    """
+    if is_compatible:
+        return 0
+    flat = int((1.0 - penalty_factor) * 25)
+    if style != "Calculated Attack":
+        if style == "Lunge":
+            try:
+                if _is_blunt_weapon(get_weapon(weapon_name)):
+                    return MISMATCH_ATTACK_PEN
+            except ValueError:
+                pass
+        return flat
+    try:
+        weapon = get_weapon(weapon_name)
+    except ValueError:
+        return flat
+    if _is_large_weapon(weapon) or weapon.skill_key in ("great_sword", "battle_flail"):
+        return MISMATCH_ATTACK_PEN
+    skill = attacker.skills.get(_weapon_skill_key(weapon_name), 0)
+    return max(0, MISMATCH_ATTACK_PEN - MISMATCH_PEN_PER_SKILL * skill)
+
+
 def _check_weapon_style_compatibility(weapon_name: str, style: str) -> tuple[bool, float]:
     """
     Check if a weapon and fighting style are compatible.
@@ -807,6 +853,22 @@ def _check_weapon_style_compatibility(weapon_name: str, style: str) -> tuple[boo
         # Unknown weapon, assume compatible
         return True, 1.0
     
+    # Halberd and Pole Axe have both a spear tip and an axe head: Lunge and Bash suit them.
+    if weapon.skill_key in ("halberd", "pole_axe") and style in ("Lunge", "Bash"):
+        return True, 1.0
+
+    # Spears are thrusting weapons: Bash and Slash are awkward with them (Total Kill suits anything).
+    if weapon.skill_key in _SPEAR_KEYS and style in ("Bash", "Slash"):
+        return False, 0.60
+
+    # Blunt weapons are not lunging weapons, and big or awkward weapons are hard to place for a
+    # Calculated Attack (the size of the penalty is set by _mismatch_attack_pen).
+    if _is_blunt_weapon(weapon) and style == "Lunge":
+        return False, 0.60
+    if style == "Calculated Attack" and (_is_blunt_weapon(weapon) or weapon.skill_key in _AWKWARD_CALC_WEAPONS
+                                         or _is_large_weapon(weapon)):
+        return False, 0.60
+
     # Check if the style is in the weapon's weak_styles list
     if style in weapon.weak_styles:
         # Severe incompatibility (e.g., Bash with Stiletto)
@@ -4284,6 +4346,9 @@ class CombatEngine:
 
         # Check weapon/style compatibility
         is_compatible, penalty_factor = _check_weapon_style_compatibility(wpn, ax.style)
+        _compat_pen = _mismatch_attack_pen(att, wpn, ax.style, penalty_factor, is_compatible)
+        if not is_compatible and _compat_pen <= 0:
+            is_compatible, penalty_factor = True, 1.0   # a skilled warrior has mastered the pairing
 
         # Use appropriate intent line (normal or awkward)
         _weak_attack_intent = not is_compatible  # awkward flavor was used - suppress "barely" on parry
@@ -4364,9 +4429,8 @@ class CombatEngine:
 
         # --- ATTACK ROLL ---
         _style_adv = get_style_advantage(ax.style, dx.style) * 6
-        # By design: a poor weapon/style pairing costs ATTACK ROLL only (-5 to -10). It does not
+        # By design: a poor weapon/style pairing costs ATTACK ROLL only (up to -10). It does not
         # reduce damage; style_compat_penalty is accepted by the damage functions but unused.
-        _compat_pen = int((1.0 - penalty_factor) * 25) if not is_compatible else 0
         if self.debug_logger:
             _atk_base, _atk_comps = _attack_roll_verbose(att, ax, as_, foe_style=dx.style, foe_race=dfr.race.name)
             atk_r = _atk_base + _style_adv - _compat_pen
