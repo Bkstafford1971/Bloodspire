@@ -18,23 +18,6 @@ from weapons import get_weapon
 LINE_WIDTH = 76   # Total width of fight output
 
 
-def _safe_format(template: str, **kwargs) -> str:
-    """Safely format a template string, providing defaults for missing pronouns."""
-    # Provide safe defaults for all pronouns
-    defaults = {
-        'his': 'his',
-        'her': 'her',
-        'he': 'he',
-        'she': 'she',
-        'him': 'him',
-        'himself': 'himself',
-        'herself': 'herself',
-    }
-    # Merge provided kwargs with defaults, with kwargs taking precedence
-    format_args = {**defaults, **kwargs}
-    return template.format(**format_args)
-
-
 def _article(word: str) -> str:
     """Return 'an' if word starts with a vowel sound, otherwise 'a'."""
     return "an" if word and word[0].upper() in "AEIOU" else "a"
@@ -5724,7 +5707,8 @@ def knockdown_line(warrior_name: str, gender: str) -> str:
 def getup_line(warrior_name: str, gender: str) -> str:
     pronoun = "his" if gender == "Male" else "her"
     template = _pool_choice(GET_UP_LINES)
-    return template.format(warrior=warrior_name.upper(), his=pronoun)
+    return template.format(warrior=warrior_name.upper(), his=pronoun,
+                           himself="himself" if gender == "Male" else "herself")
 
 
 def ground_struggle_line(warrior_name: str, gender: str) -> str:
@@ -6003,6 +5987,21 @@ ENDURANCE_DRAIN_LINES = [
     "{warrior}'s stamina is a weapon {foe} simply cannot overcome",
     "{foe} is drowning in the tide of {warrior}'s relentless pace",
 ]
+
+# Endurance-drain lines. The patient/steady ones read wrong for an aggressive intimidator,
+# so intimidate uses the pool without them; anxiously-awaits uses all of them.
+_DRAIN_PATIENT_IDX = {1, 3, 5, 13, 15}
+ENDURANCE_DRAIN_AGGRESSIVE = [l for i, l in enumerate(ENDURANCE_DRAIN_LINES) if i not in _DRAIN_PATIENT_IDX]
+
+
+def endurance_drain_line(warrior_name: str, warrior_gender: str, foe_name: str, foe_gender: str,
+                         aggressive: bool = False) -> str:
+    """A line about one warrior wearing the other down. {he} is the warrior, {his} is the foe."""
+    pool = ENDURANCE_DRAIN_AGGRESSIVE if aggressive else ENDURANCE_DRAIN_LINES
+    return _pool_choice(pool).format(
+        warrior=warrior_name.upper(), foe=foe_name.upper(),
+        he="he" if warrior_gender == "Male" else "she",
+        his="his" if foe_gender == "Male" else "her")
 
 
 def fatigue_line(warrior_name: str, gender: str, very_tired: bool = False,
@@ -7508,54 +7507,6 @@ def training_summary(warrior_name: str, results: list[str], is_opponent: bool = 
 # ELITE SPIRE PROMOTION ANNOUNCEMENTS
 # ---------------------------------------------------------------------------
 
-# ---------------------------------------------------------------------------
-# BLEEDING DAMAGE DESCRIPTIONS
-# ---------------------------------------------------------------------------
-# Character-reaction focused descriptions that imply bleeding severity
-# without showing damage numbers. Organized by severity level.
-
-_BLEEDING_MINOR = [
-    "{defender}'s eyes narrow as blood trickles from the wound.",
-    "The warrior grimaces, watching blood seep from the cut.",
-    "{defender}'s breath catches as blood begins to flow.",
-    "{defender} watches blood begin to pool at the wound site.",
-    "The warrior's jaw tightens as blood starts to drip from the opening.",
-    "{defender} glances down at the bleeding cut with mild concern.",
-]
-
-_BLEEDING_MODERATE = [
-    "{defender}'s expression darkens as blood flows steadily from the wound.",
-    "The warrior curses softly, watching blood flow freely from the injury.",
-    "{defender} grimaces, feeling the steady pulse of bleeding.",
-    "{defender}'s hand instinctively moves toward the bleeding wound.",
-    "The warrior's breathing quickens as blood stains armor and skin.",
-    "{defender} staggers slightly, troubled by the persistent bleeding.",
-]
-
-_BLEEDING_SEVERE = [
-    "{defender} staggers from the torrent of blood pouring from the wound.",
-    "The warrior's face pales as blood pours heavily from the opening.",
-    "{defender} drops to one knee, shocked by the heavy bleeding.",
-    "The warrior gasps, struggling to stem the flow of blood.",
-    "{defender} stumbles, blood cascading down from the severe wound.",
-    "Eyes wide with alarm, {defender} watches blood pour from the injury.",
-]
-
-
-def bleeding_line(defender_name: str, damage: int) -> str:
-    """
-    Select and format a bleeding description based on damage severity.
-    Minor: 1-2 damage, Moderate: 3-5, Severe: 6+
-    """
-    if damage <= 2:
-        pool = _BLEEDING_MINOR
-    elif damage <= 5:
-        pool = _BLEEDING_MODERATE
-    else:
-        pool = _BLEEDING_SEVERE
-
-    template = _pool_choice(pool)
-    return _safe_format(template, defender=defender_name.upper())
 
 
 # Message pools for warrior promotions to Elite Spire

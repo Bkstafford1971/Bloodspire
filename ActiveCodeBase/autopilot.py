@@ -244,7 +244,7 @@ def _fill_gear(w: dict, arch: dict, force: bool = False) -> List[str]:
 def setup_new_warrior(w: dict, rng: random.Random, pool_keys=None, arch_key=None) -> List[str]:
     """Fit strategies/training/blank gear. arch_key reuses the archetype this warrior was given
     before (so a rebuild keeps the same identity) instead of inferring it again."""
-    from ai_brain import _package, ARCHETYPES
+    from ai_brain import _package, ARCHETYPES, fit_styles_to_weapon
     arch = ARCHETYPES.get(arch_key) if arch_key else None
     arch = arch or infer_archetype(w, pool_keys)
     pack = arch["style_package"]
@@ -255,6 +255,10 @@ def setup_new_warrior(w: dict, rng: random.Random, pool_keys=None, arch_key=None
         w["trains"] = trains
         changes.append(f"trains -> {trains}")
     changes += _fill_gear(w, arch, force=int(w.get("total_fights", 0) or 0) == 0)
+    # styles are fitted AFTER the weapon is chosen, so they match what the warrior carries
+    fixed = fit_styles_to_weapon(w["strategies"], w.get("primary_weapon"))
+    if fixed:
+        changes.append(f"styles fitted to {w.get('primary_weapon')}: " + ", ".join(fixed))
     return changes
 
 
@@ -303,6 +307,13 @@ def _swap_weapon(w: dict, arch: dict, ws: dict, brain) -> Optional[str]:
     return note
 
 
+def _refit_styles(w: dict) -> str:
+    """After a weapon change, swap any strategy style the new weapon does not suit."""
+    from ai_brain import fit_styles_to_weapon
+    fixed = fit_styles_to_weapon(w.get("strategies") or [], w.get("primary_weapon"))
+    return ("; styles refitted to the new weapon (" + ", ".join(fixed) + ")") if fixed else ""
+
+
 def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=None) -> List[str]:
     """Light-touch maintenance. Returns descriptions of what changed."""
     from ai_brain import (get_brain, ensure_fatigue_rows, _package, _weapon_skill_key,
@@ -321,6 +332,12 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
     if rows and ensure_fatigue_rows(rows):
         changes.append("added/fixed the fatigue (very tired) strategy row")
     w["strategies"] = rows or w.get("strategies")
+
+    # 1b. every turn: swap any style the current weapon does not suit (Bash with a spear,
+    # Lunge with a mace...). Only mismatched rows change, so this is a no-op when all is well.
+    fixed = _refit_styles(w)
+    if fixed:
+        changes.append("styles fitted to " + str(w.get("primary_weapon")) + fixed.replace("; styles refitted to the new weapon", ""))
 
     # 2. training slots: refill empties, replace skills that hit max level
     from ai_brain import ARCHETYPES
@@ -392,7 +409,7 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
                 val = max(cands, key=lambda p: brain._estimate("ap", arch_key, p)[0])
                 ws["tried_packs"] = tried + [val]
                 text = f"strategy package {cur_pack or 'custom'} -> {val}"
-            w["strategies"] = _package(val, rng)
+            w["strategies"] = _package(val, rng, weapon=w.get("primary_weapon"))
             ws["stratpack"] = val
             return text
         if kind == "armor":
@@ -414,11 +431,12 @@ def tune_existing_warrior(w: dict, state: dict, rng: random.Random, pool_keys=No
             return text
         if kind == "weapon":
             if val is None:
-                return _swap_weapon(w, arch, ws, brain)
+                note = _swap_weapon(w, arch, ws, brain)
+                return (note + _refit_styles(w)) if note else note
             old_w = dict(w)
             ws["tried_weapons"] = list(set(ws.get("tried_weapons", [])) | {cw})
             w["primary_weapon"] = val
-            return text + _swap_weapon_fix(w, old_w, arch)
+            return text + _swap_weapon_fix(w, old_w, arch) + _refit_styles(w)
         if kind == "train":
             tr = list(w.get("trains") or [])
             skills = w.get("skills") or {}

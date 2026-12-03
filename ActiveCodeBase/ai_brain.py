@@ -44,11 +44,20 @@ BRAIN_FILE = os.path.join(BASE_DIR, "saves", "league", "ai_brain.json")
 # ---------------------------------------------------------------------------
 
 _WEAPON_CLASS = {
-    "heavy":   ["Great Axe", "Great Sword", "War Flail", "War Hammer", "Great Pick", "Battle Axe"],
-    "medium":  ["Morningstar", "Battle Axe", "Military Pick", "Long Sword", "Boar Spear", "Short Sword"],
-    "light":   ["Short Sword", "Scimitar", "Hatchet", "Dagger", "Stiletto"],
-    "finesse": ["Scimitar", "Short Sword", "Long Sword", "Scythe", "Dagger"],
-    "thrown":  ["Javelin", "Hatchet", "Short Sword", "Dagger"],
+    "heavy":   ["Great Axe", "Great Sword", "War Flail", "War Hammer", "Great Pick", "Battle Axe",
+                "Maul", "Battle Flail", "Halberd", "Ball & Chain", "Bastard Sword", "Pole Axe"],
+    "medium":  ["Morningstar", "Battle Axe", "Military Pick", "Long Sword", "Boar Spear", "Short Sword",
+                "Mace", "Flail", "Bladed Flail", "Broad Sword", "Pick Axe", "Short Spear", "Trident", "Swordbreaker"],
+    "light":   ["Short Sword", "Scimitar", "Hatchet", "Dagger", "Stiletto",
+                "Knife", "Hand Axe", "Small Pick", "Hammer", "Club"],
+    "finesse": ["Scimitar", "Short Sword", "Long Sword", "Scythe", "Dagger",
+                "Epee", "Heavy Barbed Whip", "Net", "Knife"],
+    "thrown":  ["Javelin", "Hatchet", "Short Sword", "Dagger", "Hand Axe", "Short Spear", "Bola"],
+    # new classes: each is paired with its own archetype and strategy package
+    "polearm": ["Boar Spear", "Long Spear", "Short Spear", "Pole Axe", "Trident", "Halberd"],
+    "blunt":   ["Mace", "War Hammer", "Morningstar", "Flail", "Club", "Hammer", "Bladed Flail",
+                "War Flail", "Maul", "Battle Flail", "Ball & Chain"],
+    "martial": ["Quarterstaff", "Cestus", "Great Staff", "Open Hand"],
 }
 _SECONDARY_CLASS = {
     "shield":   ["Target Shield", "Buckler", "Tower Shield", "Open Hand"],
@@ -111,7 +120,7 @@ ARCHETYPES: Dict[str, dict] = {
     "goblin_thrower": dict(
         races=["Goblin", "Halfling"], stat_weights=_w(dexterity=5, constitution=3, presence=1),
         weapon_class="thrown", secondary_class="offhand", armor="Leather",
-        style_package="skirmisher", train=["throw", "dexterity", "dodge"], role="skirmisher"),
+        style_package="thrower", train=["throw", "dexterity", "dodge"], role="skirmisher"),
     "halfelf_bigblade": dict(
         races=["Half-Elf", "Human"], stat_weights=_w(strength=4, dexterity=3, constitution=3),
         weapon_class="heavy", secondary_class="none", armor="Scale",
@@ -128,6 +137,18 @@ ARCHETYPES: Dict[str, dict] = {
         races=["Tabaxi", "Elf"], stat_weights=_w(dexterity=5, constitution=3, presence=2),
         weapon_class="light", secondary_class="offhand", armor="Cuir Boulli",
         style_package="skirmisher", train=["dodge", "dexterity", "initiative"], role="skirmisher"),
+    "spear_line": dict(
+        races=["Tabaxi", "Half-Elf", "Human"], stat_weights=_w(dexterity=4, strength=3, constitution=3),
+        weapon_class="polearm", secondary_class="buckler", armor="Cuir Boulli",
+        style_package="pike", train=["dexterity", "parry", "initiative"], role="duelist"),
+    "mace_bruiser": dict(
+        races=["Dwarf", "Half-Orc", "Human", "Lizardfolk"], stat_weights=_w(strength=4, constitution=4, size=2),
+        weapon_class="blunt", secondary_class="shield", armor="Brigandine",
+        style_package="aggressive", train=["strength", "constitution", "parry"], role="brute"),
+    "martial_brawler": dict(
+        races=["Lizardfolk", "Halfling"], stat_weights=_w(dexterity=4, constitution=3, strength=2),
+        weapon_class="martial", secondary_class="none", armor="Leather",
+        style_package="martial", train=["dexterity", "brawl", "dodge"], role="skirmisher"),
 }
 # attach the key onto each recipe for convenience
 for _k, _v in ARCHETYPES.items():
@@ -211,10 +232,108 @@ def adapt_after_exhaustion(rows: List[dict]) -> str:
     return ""
 
 
-def _package(name: str, rng: random.Random) -> List[dict]:
-    """Strategy table for a package, always with the fatigue rows in place."""
+# ---------------------------------------------------------------------------
+# WEAPON <-> STYLE MATCHING
+# A package says what a warrior wants to do (hit hard, pressure, play safe, run).
+# The weapon decides which style does that well. Every table built for a warrior
+# is fitted to the weapon it carries: a style the weapon is weak at, is penalised
+# for, or does not suit (Bash with a spear, Lunge with a mace, Slash with a hammer)
+# becomes the nearest style that does fit.
+# ---------------------------------------------------------------------------
+
+_STYLE_ALTERNATIVES = {
+    "Total Kill":        ["Total Kill", "Bash", "Slash", "Strike", "Wall of Steel", "Lunge"],
+    "Bash":              ["Bash", "Total Kill", "Slash", "Strike", "Wall of Steel"],
+    "Slash":             ["Slash", "Strike", "Wall of Steel", "Bash", "Total Kill"],
+    "Strike":            ["Strike", "Wall of Steel", "Slash", "Bash", "Lunge"],
+    "Lunge":             ["Lunge", "Strike", "Wall of Steel", "Slash", "Calculated Attack", "Bash"],
+    "Wall of Steel":     ["Wall of Steel", "Strike", "Slash", "Lunge", "Bash"],
+    "Calculated Attack": ["Calculated Attack", "Sure Strike", "Strike", "Lunge", "Counterstrike"],
+    "Sure Strike":       ["Sure Strike", "Calculated Attack", "Strike"],
+    "Counterstrike":     ["Counterstrike", "Parry", "Defend", "Sure Strike", "Strike"],
+    "Parry":             ["Parry", "Defend", "Counterstrike", "Strike"],
+    "Defend":            ["Defend", "Parry", "Counterstrike", "Strike"],
+    "Engage & Withdraw": ["Engage & Withdraw", "Decoy", "Lunge", "Strike", "Counterstrike"],
+    "Decoy":             ["Decoy", "Engage & Withdraw", "Counterstrike", "Strike"],
+    "Opportunity Throw": ["Opportunity Throw", "Lunge", "Strike", "Engage & Withdraw"],
+    "Martial Combat":    ["Martial Combat", "Strike", "Counterstrike"],
+}
+_WKEY_CACHE: Dict[str, Optional[str]] = {}
+
+
+def _weapon_key(display: str):
+    if not _WKEY_CACHE:
+        from weapons import WEAPONS
+        for k, w in WEAPONS.items():
+            _WKEY_CACHE[w.display] = k
+    return _WKEY_CACHE.get(display)
+
+
+def style_fits(weapon_name: str, style: str) -> bool:
+    """True when `style` suits `weapon_name`: the engine applies no penalty AND the weapon's
+    family agrees (a weapon's own preferred_styles always count as a fit)."""
+    try:
+        from weapons import get_weapon
+        from combat import (_check_weapon_style_compatibility, BASH_WEAPONS, SLASH_WEAPONS,
+                            CLEAVE_WEAPONS, STRIKE_WEAPONS)
+        wp = get_weapon(weapon_name)
+    except Exception:
+        return True                      # unknown weapon: leave the style alone
+    if _check_weapon_style_compatibility(weapon_name, style)[1] < 1.0:
+        return False
+    if style in wp.preferred_styles:
+        return True
+    key = _weapon_key(wp.display) or ""
+    if style == "Bash":
+        return key in BASH_WEAPONS
+    if style == "Slash":
+        return key in SLASH_WEAPONS or key in CLEAVE_WEAPONS
+    if style == "Lunge":
+        return key in STRIKE_WEAPONS
+    if style == "Calculated Attack":
+        blunt_only = key in BASH_WEAPONS and not (key in STRIKE_WEAPONS or key in SLASH_WEAPONS or key in CLEAVE_WEAPONS)
+        return not blunt_only
+    if style == "Total Kill":
+        return wp.weight >= 5.0
+    if style == "Opportunity Throw":
+        return bool(wp.throwable)
+    if style == "Martial Combat":
+        return bool(wp.mc_compatible)
+    return True
+
+
+def best_style_for(weapon_name: str, style: str) -> str:
+    """`style` if the weapon suits it, else the nearest style that does."""
+    if style_fits(weapon_name, style):
+        return style
+    for alt in _STYLE_ALTERNATIVES.get(style, ["Strike"]):
+        if style_fits(weapon_name, alt):
+            return alt
+    return "Strike"
+
+
+def fit_styles_to_weapon(rows: List[dict], weapon_name: Optional[str]) -> List[str]:
+    """Swap any row whose style does not suit the weapon (edits rows in place).
+    Returns a short description of each change."""
+    changes = []
+    if not weapon_name:
+        return changes
+    for r in rows:
+        st = r.get("style")
+        new = best_style_for(weapon_name, st) if st else st
+        if new and new != st:
+            r["style"] = new
+            changes.append("%s -> %s" % (st, new))
+    return changes
+
+
+def _package(name: str, rng: random.Random, weapon: Optional[str] = None) -> List[dict]:
+    """Strategy table for a package, always with the fatigue rows in place and, when the
+    warrior's weapon is given, every style fitted to that weapon."""
     rows = _package_base(name, rng)
     ensure_fatigue_rows(rows)
+    if weapon:
+        fit_styles_to_weapon(rows, weapon)
     return rows
 
 
@@ -260,6 +379,27 @@ def _package_base(name: str, rng: random.Random) -> List[dict]:
             _strat("You have taken heavy damage", "Engage & Withdraw", 5, "None", "Chest"),
             _strat("You are tired", "Engage & Withdraw", 4, "None", "Chest"),
             _strat("Always", "Lunge", 6, aim, "Chest"),
+        ]
+    if name == "pike":
+        return [
+            _strat("Your foe is on the ground", "Strike", 8, "Head"),
+            _strat("You have taken heavy damage", "Parry", 4, "None", "Chest"),
+            _strat("You are tired", "Strike", 4, "None", "Chest"),
+            _strat("Always", "Lunge", 7, aim, "Chest"),
+        ]
+    if name == "thrower":
+        return [
+            _strat("Your foe is on the ground", "Lunge", 8, "Head"),
+            _strat("You have taken heavy damage", "Engage & Withdraw", 5, "None", "Chest"),
+            _strat("You have at least one throwable weapon", "Opportunity Throw", 7, aim, "Chest"),
+            _strat("Always", "Lunge", 6, aim, "Chest"),
+        ]
+    if name == "martial":
+        return [
+            _strat("Your foe is on the ground", "Martial Combat", 8, "Head"),
+            _strat("You have taken heavy damage", "Engage & Withdraw", 5, "None", "Chest"),
+            _strat("You are tired", "Martial Combat", 4, "None", "Chest"),
+            _strat("Always", "Martial Combat", 7, aim, "Chest"),
         ]
     # fallback
     return [_strat("Always", "Strike", 6, aim, "Chest")]
@@ -536,7 +676,7 @@ class AIBrain:
             options.sort(key=lambda o: -o[0])
             _, kind, val, text = options[0]
             if kind == "pack":
-                w["strategies"] = _package(val, rng)
+                w["strategies"] = _package(val, rng, weapon=w.get("primary_weapon"))
                 build["stratpack"] = val
             elif kind == "armor":
                 w["armor"] = val
@@ -642,7 +782,7 @@ class AIBrain:
 
         # strategy package (possibly steered by the manager's learning)
         pack = self.choose_strategy_package(manager_id, archetype, rng) if manager_id else archetype["style_package"]
-        w.strategies = [Strategy.from_dict(s) for s in _package(pack, rng)]
+        w.strategies = [Strategy.from_dict(s) for s in _package(pack, rng, weapon=w.primary_weapon)]
 
         # training focus
         pool = list(archetype.get("train", ["strength"]))

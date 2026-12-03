@@ -787,6 +787,12 @@ def _get_defender_primary_defense_skill(defender: Warrior, defender_style: Strat
         return defender.skills.get("dodge", 0), "dodge"
 
 
+# Counterstrike: the foe defends this much worse (they have just swung and failed), and a
+# defended riposte within this margin reads as "goes wide" rather than a dodge or parry.
+COUNTERSTRIKE_DEFENSE_PENALTY = 50
+COUNTERSTRIKE_WIDE_MARGIN     = 10
+
+
 def _check_weapon_style_compatibility(weapon_name: str, style: str) -> tuple[bool, float]:
     """
     Check if a weapon and fighting style are compatible.
@@ -2813,6 +2819,8 @@ def _update_endurance(
         foe.endurance = max(0.0, foe.endurance - (6 - strategy.activity) * 0.5)
         if random.random() < 0.20:
             ln = N.anxious_line(warrior.name, warrior.gender, foe.warrior.name)
+            if ln and random.random() < 0.5:
+                ln = N.endurance_drain_line(warrior.name, warrior.gender, foe.warrior.name, foe.warrior.gender)
             if ln:
                 lines.append(ln)
 
@@ -2821,6 +2829,9 @@ def _update_endurance(
         drain = (strategy.activity - 4) * 1.0
         foe.endurance = max(0.0, foe.endurance - drain)
         ln = N.intimidate_line(warrior.name, foe.warrior.name)
+        if ln and random.random() < 0.4:
+            ln = N.endurance_drain_line(warrior.name, warrior.gender, foe.warrior.name, foe.warrior.gender,
+                                        aggressive=True)
         if ln:
             lines.append(ln)
 
@@ -3176,6 +3187,7 @@ class CombatEngine:
     # =========================================================================
 
     def resolve_fight(self) -> FightResult:
+        N.reset_narrative_history()   # fresh no-repeat memory for every fight
         # Soul Spire: pin each combatant's transcendence-baseline injuries before
         # any new damage lands this fight (captured once, on the first bout).
         if self.arena == "veteran":
@@ -3281,6 +3293,11 @@ class CombatEngine:
                 resurrection_line = N.soul_spire_resurrection_line(result.loser.name)
                 self._emit(resurrection_line)
                 self._emit("")
+
+        # Soul Spire: one closing line to end the bout
+        if self.arena == "veteran":
+            self._emit(N.soul_spire_closing())
+            self._emit("")
 
         # Soul Spire: permanent injuries taken DURING the bout affect only that
         # bout. After every fight both combatants reset to the injuries they
@@ -3518,6 +3535,7 @@ class CombatEngine:
     def _run_minute(self, minute: int) -> Optional[FightResult]:
         self._crowd_procs_this_minute = 0
         self._emit(f"\nMINUTE {minute}")
+        _lead_name = ""
         if minute == 1:
             self._emit(random.choice(N.FIGHT_OPENERS))
             self._emit(random.choice(N.FIGHT_ENGAGEMENT_LINES))
@@ -3545,6 +3563,7 @@ class CombatEngine:
             self._emit("")
             self._last_adv_tier = tier
             self._last_adv_winner = winner_name
+            _lead_name = winner_name
             if random.random() < 0.15:
                 self._emit(N.crowd_line(self.warrior_a.race.name, self.warrior_b.race.name))
 
@@ -3552,6 +3571,19 @@ class CombatEngine:
         fs_b = self.state_b.to_fighter_state()
         strat_a, idx_a = evaluate_triggers(self._strats_a, fs_a, fs_b, minute)
         strat_b, idx_b = evaluate_triggers(self._strats_b, fs_b, fs_a, minute)
+
+        # Elite Spire: one line of noble-crowd commentary per minute, about whoever is ahead
+        # (random at minute 1 or when even), naming the style they are using this minute.
+        if self.arena == "elite":
+            _lead = str(_lead_name or "").upper()
+            if _lead and _lead == self.warrior_a.name.upper():
+                _el_w, _el_s = self.warrior_a, strat_a
+            elif _lead and _lead == self.warrior_b.name.upper():
+                _el_w, _el_s = self.warrior_b, strat_b
+            else:
+                _el_w, _el_s = random.choice([(self.warrior_a, strat_a), (self.warrior_b, strat_b)])
+            self._emit(N.elite_spire_fight_line(_el_w.name, _el_s.style))
+            self._emit("")
 
         if idx_a != self.state_a.active_strat_idx:
             self._emit(N.strategy_switch_line(self.warrior_a.name, _strat_switch_label(self._strats_a, idx_a)))
@@ -4194,12 +4226,14 @@ class CombatEngine:
                 elif acro_lv > 0 and min(85, acro_lv * 15) > 60 + brawl_lv * 6:
                     self._emit(f"{att.name.upper()} quickly rolls back to their feet with acrobatic precision!")
                 else:
-                    self._emit(f"{att.name.upper()} pushes off the ground and rises to their feet!")
+                    self._emit(N.getup_line(att.name, att.gender))
                 self._check_and_switch_strategies(as_, ds_, minute)
                 return None  # action consumed by getting up; no attack
             else:
                 # Failure: still on ground, but trying
                 self._emit(N.ground_struggle_line(att.name, att.gender))
+                if random.random() < 0.6:
+                    self._emit(N.ground_attack_line(att.name, att.gender))
 
         # If a warrior is on Opportunity Throw strategy but their current weapon is
         # not throwable (e.g. Open Hand), check if they have a throwable secondary weapon.
@@ -4643,7 +4677,10 @@ class CombatEngine:
                         ds_.is_weapon_dropped = True
                         ds_.dropped_weapon_name = dfr.primary_weapon
                         dfr.primary_weapon = "Open Hand"
-                        self._emit(N.weapon_drop_lines(dfr.name, ds_.dropped_weapon_name, dfr.gender, is_forceful=True))
+                        if att.primary_weapon.lower() == "open hand" and _is_martial_stance(att, ax):
+                            self._emit(N.martial_disarm_line(att.name, dfr.name, ds_.dropped_weapon_name))
+                        else:
+                            self._emit(N.weapon_drop_lines(dfr.name, ds_.dropped_weapon_name, dfr.gender, is_forceful=True))
                         self._check_defender_strategy_only(ds_, as_, minute)  # disarmed warrior reacts
                         self._check_defender_strategy_only(as_, ds_, minute)  # attacker: "your foe is weaponless"
 
@@ -4655,7 +4692,10 @@ class CombatEngine:
                         _crit_sec_roll = random.random()
                         if _crit_sec_roll < 0.04:
                             # Disarm: 4%
-                            self._emit(N.critical_disarm_line(dfr.name, att.name, att.primary_weapon))
+                            if dfr.primary_weapon.lower() == "open hand" and _is_martial_stance(dfr, dx):
+                                self._emit(N.martial_critical_disarm_line(dfr.name, att.name, att.primary_weapon, att.gender))
+                            else:
+                                self._emit(N.critical_disarm_line(dfr.name, att.name, att.primary_weapon))
                             as_.is_weapon_dropped = True
                             as_.dropped_weapon_name = att.primary_weapon
                             att.primary_weapon = "Open Hand"
@@ -5025,7 +5065,10 @@ class CombatEngine:
             if random.randint(1, 100) <= recovery_chance:
                 # Success: got up despite the barrage
                 ds_.is_on_ground = False
-                self._emit(f"{dfr.name.upper()} fights through the onslaught and regains their footing!")
+                if random.random() < 0.5:
+                    self._emit(f"{dfr.name.upper()} fights through the onslaught and regains their footing!")
+                else:
+                    self._emit(N.getup_line(dfr.name, dfr.gender))
             else:
                 # Failure: still struggling
                 self._emit(N.ground_struggle_line(dfr.name, dfr.gender))
@@ -5156,6 +5199,33 @@ class CombatEngine:
 
         try:    cat = get_weapon(wpn).category
         except: cat = "Oddball"
+
+        # --- COUNTERSTRIKE CONTEST ---
+        # The riposte is aimed at a foe who has just swung and failed. The counterer rolls
+        # to hit with advantage (two attack rolls, the higher counts); the foe defends
+        # slightly off balance. The riposte can still be dodged, parried or go wide.
+        _cs_r1 = _attack_roll(att, ax, as_, foe_style=dx.style, foe_race=dfr.race.name)
+        _cs_r2 = _attack_roll(att, ax, as_, foe_style=dx.style, foe_race=dfr.race.name)
+        _cs_atk = max(_cs_r1, _cs_r2)
+        _cs_props = get_style_props(dx.style)
+        _cs_use_p = _cs_props.parry_bonus >= _cs_props.dodge_bonus
+        if not _can_parry(dfr):
+            _cs_use_p = False
+        _cs_def = max(1, _defense_roll(dfr, dx, ds_, att, ax.aim_point, ax.style, is_parry=_cs_use_p)
+                      - COUNTERSTRIKE_DEFENSE_PENALTY)
+        _cs_gap = _cs_atk - _cs_def
+        if self.debug_logger:
+            self.debug_logger.log_counterstrike_attack_rolls(att.name, _cs_r1, _cs_r2, 1 if _cs_r1 >= _cs_r2 else 2, _cs_atk)
+            self.debug_logger.log_margin(_cs_atk, _cs_def, _cs_gap, "COUNTER HIT" if _cs_gap > 0 else "COUNTER DEFENDED")
+        if _cs_gap <= 0:
+            if _cs_gap > -COUNTERSTRIKE_WIDE_MARGIN:
+                self._emit(N.counterstrike_missed_line(att.name, att.gender, dfr.name))
+            elif _cs_use_p:
+                self._emit(N.counterstrike_parried_line(att.name, att.gender, dfr.name))
+            else:
+                self._emit(N.counterstrike_evaded_line(att.name, att.gender, dfr.name))
+            return None
+
         for ln in N.hit_line(att.name, dfr.name, wpn, cat, ax.aim_point, "precise", attacker_race=att.race.name):
             self._emit(ln)
         # Gnome counterstrike mastery: higher margin (50 vs 40) — more decisive hit.
@@ -5427,10 +5497,8 @@ class CombatEngine:
             chance = attacker_state.warrior.presence_hesitate_chance
             if chance > 0 and random.randint(1, 100) <= chance:
                 defender_state.endurance = max(0.0, defender_state.endurance - 15)
-                self._emit(
-                    f"{attacker_state.warrior.name.upper()}'s commanding presence "
-                    f"makes {defender_state.warrior.name.upper()} hesitate!"
-                )
+                self._emit(N.presence_hesitation_line(
+                    attacker_state.warrior.name, defender_state.warrior.name))
         # NOTE: Do not re-evaluate strategies at minute 0. All strategy evaluations,
         # including initial ones triggered by presence hesitation, must occur inside
         # _run_minute() so they appear within the minute block, not in the reserved
