@@ -725,13 +725,13 @@ FIGHT_OPENERS = [
 
 FIGHT_ENGAGEMENT_LINES = [
     "Weapons gleam as the warriors circle the pit",
-    "The crowd leans forward as steel meets steel in greeting",
+    "The crowd leans forward as weapons meet in greeting",
     "Sand crunches beneath their feet as they close",
     "A low growl of anticipation rolls through the stands",
     "The first feint cuts through the air, testing distance",
     "Breath clouds form as the fighters lock eyes",
     "The opening stance is taken, nerves stretched tight",
-    "Iron clangs as guards are tested and positions set",
+    "Weapons clash as guards are tested and positions set",
     "The rhythm of combat begins to establish itself",
     "Muscles coil as the opening gambit approaches",
     "The warriors circle each other, seeking advantage!",
@@ -740,7 +740,7 @@ FIGHT_ENGAGEMENT_LINES = [
     "Both warriors move with the precision of trained killers!",
     "The pit falls silent as the dance of death begins!",
     "Footwork and positioning are everything in these opening seconds!",
-    "Steel glints as the fighters take their opening stances!",
+    "Grips tighten as the fighters take their opening stances!",
     "The crowd holds its breath as combat is moments away!",
     "Neither warrior gives ground, both seeking the perfect angle!",
     "Tension builds as the fighters draw ever closer!",
@@ -1619,21 +1619,21 @@ STYLE_INTENT_POOLS: dict[str, list[str]] = {
         "{name} angles {his} {weapon} to catch and deflect the next strike with minimal effort",
         "{name} mirrors {foe}'s weapon movements, preparing a crisp deflection",
         "{name} readies a tight, defensive redirection to turn the momentum of the fight",
-        "{name} anchors {his} posture, waiting to cross steel and turn the blow aside",
+        "{name} anchors {his} posture, waiting to meet the blow and turn it aside",
         "{name} raises {his} guard and tracks the incoming strike",
         "{name} sets an iron defense, ready to deflect",
         "{name} angles {his} weapon to catch the blow cleanly",
         "{name} readies to mirror {foe}'s attack with precise deflection",
         "{name} prepares a tight parry to turn the momentum",
         "{name} holds ground with focused, disciplined defense",
-        "{name} anchors {himself} and prepares to cross steel",
+        "{name} anchors {himself} and prepares to meet the attack",
         "{name} tracks {foe}'s weapon with unwavering focus",
         "{name} angles {his} {weapon} with minimal wasted motion",
         "{name} readies a crisp deflection of the incoming threat",
         "{name} prepares to turn the blow aside with precision",
         "{name} sets {his} guard and waits to intercept",
         "{name} readies a tight redirection of momentum",
-        "{name} prepares to cross steel and parry cleanly",
+        "{name} prepares to meet the attack and parry cleanly",
         "{name} tracks the trajectory and prepares to deflect",
         "{name} holds ground, mirroring {foe}'s movements defensively",
     ],
@@ -1643,7 +1643,7 @@ STYLE_INTENT_POOLS: dict[str, list[str]] = {
         "{name} tucks {his} chin and locks down {his} defensive perimeter",
         "{name} refuses to overextend, maintaining an unbreakable protective posture",
         "{name} yields ground deliberately, monitoring the distance with absolute caution",
-        "{name} hunkers down behind a wall of steel, offering {foe} zero easy targets",
+        "{name} hunkers down behind a tight guard, offering {foe} zero easy targets",
         "{name} watches the opponent's shoulders, entirely prepared to absorb or evade the coming assault",
         "{name} keeps {his} guard high and circles warily",
         "{name} tucks {his} chin, locking down {his} defenses",
@@ -1651,7 +1651,7 @@ STYLE_INTENT_POOLS: dict[str, list[str]] = {
         "{name} yields ground and monitors the distance carefully",
         "{name} hunkers down, offering {foe} no easy targets",
         "{name} watches {foe}'s shoulders, ready to absorb or evade",
-        "{name} circles carefully behind a wall of steel",
+        "{name} circles carefully behind a tight guard",
         "{name} maintains an unbreakable protective stance",
         "{name} monitors the distance with absolute caution",
         "{name} locks down {his} defensive perimeter",
@@ -3409,7 +3409,7 @@ def crowd_gore_line(kind: str, attacker_name: str, defender_name: str) -> str:
     One crowd-reaction line for a big hit. kind is "Heavy", "Devastating" or "Killing".
     Returns the line with the same 3-space indent as the wound lines.
     """
-    return "   " + _pool_choice(CROWD_GORE_LINES[kind]).format(n1=attacker_name, n2=defender_name)
+    return "   " + _pool_choice(CROWD_GORE_LINES[kind]).format(n1=attacker_name.upper(), n2=defender_name.upper())
 
 
 # ---------------------------------------------------------------------------
@@ -6194,7 +6194,7 @@ def parry_penetration_line(kind: str, defender_name: str, loc: str) -> str:
     """kind: 'cleave', 'bash', 'guard' (guard splintered) or 'wind' (bash winds the defender)."""
     pool = {"cleave": PARRY_CLEAVE_LINES, "bash": PARRY_BASH_LINES,
             "guard": PARRY_GUARD_SPLIT_LINES, "wind": PARRY_BASH_WIND_LINES}[kind]
-    return _pool_choice(pool).format(name=defender_name.title(), loc=loc)
+    return _pool_choice(pool).format(name=defender_name.upper(), loc=loc)
 
 
 CRITICAL_PARRY_LINES = [

@@ -733,7 +733,7 @@ def _gnome_cs_line(defender_name: str, attacker_name: str) -> str:
     """Flavor line for a Gnome counterstrike_mastery riposte."""
     return random.choice([
         f"{defender_name.upper()} reads the attack perfectly and snaps a precise counter!",
-        f"Turning the blade aside, {defender_name.upper()} drives a surgical riposte at {attacker_name.upper()}!",
+        f"Turning the blow aside, {defender_name.upper()} drives a surgical riposte at {attacker_name.upper()}!",
         f"{defender_name.upper()} barely deflects the blow and then exploits the gap with expert precision!",
         f"The parry flows into a seamless counter as {defender_name.upper()} punishes the overextension!",
         f"{defender_name.upper()} uses {attacker_name.upper()}'s own momentum against them with a swift riposte!",
@@ -3076,7 +3076,7 @@ class CombatEngine:
 
         taunt_text = warrior.taunts_jeers[trigger_key]
         if taunt_text and taunt_text.strip():
-            self._emit(f'{warrior.name} shouts: "{taunt_text.strip()}"')
+            self._emit(f'{warrior.name.upper()} shouts: "{taunt_text.strip()}"')
             self._fired_taunts[warrior.name].add(trigger_key)
 
     def _fire_matching_taunts(self, warrior: Warrior, self_state: FighterState,
@@ -3135,13 +3135,13 @@ class CombatEngine:
         # Emit any active battle cries (trigger on state transitions)
         cries_a, new_dmg_a = get_active_battle_cries(as_.warrior, fs_a, fs_b, minute, as_.triggered_battle_cries, as_.prev_damage_category)
         for msg, idx in cries_a:
-            self._emit(f'{as_.warrior.name} Shouts "{msg}"')
+            self._emit(f'{as_.warrior.name.upper()} Shouts "{msg}"')
             as_.triggered_battle_cries.add(idx)
         as_.prev_damage_category = new_dmg_a
 
         cries_b, new_dmg_b = get_active_battle_cries(ds_.warrior, fs_b_for_def, fs_a_for_def, minute, ds_.triggered_battle_cries, ds_.prev_damage_category)
         for msg, idx in cries_b:
-            self._emit(f'{ds_.warrior.name} Shouts "{msg}"')
+            self._emit(f'{ds_.warrior.name.upper()} Shouts "{msg}"')
             ds_.triggered_battle_cries.add(idx)
         ds_.prev_damage_category = new_dmg_b
 
@@ -3158,14 +3158,14 @@ class CombatEngine:
         # Evaluate defender's cries about their own state
         cries, new_dmg = get_active_battle_cries(ds_.warrior, fs_defender, fs_attacker, minute, ds_.triggered_battle_cries, ds_.prev_damage_category)
         for msg, idx in cries:
-            self._emit(f'{ds_.warrior.name} Shouts "{msg}"')
+            self._emit(f'{ds_.warrior.name.upper()} Shouts "{msg}"')
             ds_.triggered_battle_cries.add(idx)
         ds_.prev_damage_category = new_dmg
 
         # Evaluate attacker's cries about the defender's state
         cries_att, new_dmg_att = get_active_battle_cries(as_.warrior, fs_attacker, fs_defender, minute, as_.triggered_battle_cries, as_.prev_damage_category)
         for msg, idx in cries_att:
-            self._emit(f'{as_.warrior.name} Shouts "{msg}"')
+            self._emit(f'{as_.warrior.name.upper()} Shouts "{msg}"')
             as_.triggered_battle_cries.add(idx)
         as_.prev_damage_category = new_dmg_att
 
@@ -3272,12 +3272,13 @@ class CombatEngine:
                 self._emit("")
                 self._emit(f"{dw.name.upper()} collapses from sheer exhaustion, the monster is relentless!")
                 self._emit(N.death_line(dw.name, dw.gender))
-                self._emit(""); self._emit(N.victory_line(kw.name, dw.name))
+                self._emit_victory(kw.name, dw.name, blank_before=True)
                 result = self._make_result(kw, dw, True, minute, exhaustion_end=True)
                 break
 
         training = {}
-        self._emit("")   # blank line between fight outcome and training block
+        if self.arena != "veteran":
+            self._emit("")   # blank line between fight outcome and training block
 
         # Peasants (and monsters) are arena NPCs, not persistent warriors: they never
         # die in the narrative, so no resurrection line is written for them.
@@ -3292,9 +3293,8 @@ class CombatEngine:
             if _prior_deaths + 1 < SOUL_SPIRE_MAX_DEATHS:
                 resurrection_line = N.soul_spire_resurrection_line(result.loser.name)
                 self._emit(resurrection_line)
-                self._emit("")
 
-        # Soul Spire: one closing line to end the bout
+        # Soul Spire: one closing line to end the bout, then the one blank line before training
         if self.arena == "veteran":
             self._emit(N.soul_spire_closing())
             self._emit("")
@@ -3550,7 +3550,7 @@ class CombatEngine:
             for _w in (self.warrior_a, self.warrior_b):
                 _cry = getattr(_w, "battle_cry", None)
                 if _cry:
-                    self._emit(f'{_w.name} shouts: "{_cry}"')
+                    self._emit(f'{_w.name.upper()} shouts: "{_cry}"')
                     break
         else:
             tier, winner_name, loser_name = self._calc_minute_advantage()
@@ -3583,7 +3583,6 @@ class CombatEngine:
             else:
                 _el_w, _el_s = random.choice([(self.warrior_a, strat_a), (self.warrior_b, strat_b)])
             self._emit(N.elite_spire_fight_line(_el_w.name, _el_s.style))
-            self._emit("")
 
         if idx_a != self.state_a.active_strat_idx:
             self._emit(N.strategy_switch_line(self.warrior_a.name, _strat_switch_label(self._strats_a, idx_a)))
@@ -3606,13 +3605,13 @@ class CombatEngine:
         # Emit any active battle cries (trigger on state transitions)
         cries_a, new_dmg_a = get_active_battle_cries(self.warrior_a, fs_a, fs_b, minute, self.state_a.triggered_battle_cries, self.state_a.prev_damage_category)
         for msg, idx in cries_a:
-            self._emit(f'{self.warrior_a.name} Shouts "{msg}"')
+            self._emit(f'{self.warrior_a.name.upper()} Shouts "{msg}"')
             self.state_a.triggered_battle_cries.add(idx)
         self.state_a.prev_damage_category = new_dmg_a
 
         cries_b, new_dmg_b = get_active_battle_cries(self.warrior_b, fs_b, fs_a, minute, self.state_b.triggered_battle_cries, self.state_b.prev_damage_category)
         for msg, idx in cries_b:
-            self._emit(f'{self.warrior_b.name} Shouts "{msg}"')
+            self._emit(f'{self.warrior_b.name.upper()} Shouts "{msg}"')
             self.state_b.triggered_battle_cries.add(idx)
         self.state_b.prev_damage_category = new_dmg_b
 
@@ -4005,7 +4004,7 @@ class CombatEngine:
         if random.random() > base_chance:
             # Miss: occasional flavor (30% to avoid spam)
             if random.random() < 0.30:
-                self._emit(f"   {att.name.upper()} lunges for a discarded blade but pulls back; the angle is wrong!")
+                self._emit(f"   {att.name.upper()} lunges for a discarded weapon but pulls back; the angle is wrong!")
             return False
 
         # ── Success: determine weapon ─────────────────────────────────────────
@@ -4513,7 +4512,7 @@ class CombatEngine:
                 if use_p:
                     barely = (-margin < 20) and not _weak_attack_intent
                     if not _crit_def and not _defensive_narrative_emitted:
-                        self._emit(N.parry_line(dfr.name, barely=barely, defense_point_active=(dx.defense_point == aim)))
+                        self._emit(N.parry_line(dfr.name, dfr.gender, att.name, barely=barely, defense_point_active=(dx.defense_point == aim)))
                         _defensive_narrative_emitted = True
                     
                     # --- CLEAVE/BASH PARRY PENETRATION ---
@@ -4639,7 +4638,7 @@ class CombatEngine:
                 # Weak parry (margin -1 to -29) or weak dodge
                 if use_p:
                     if not _crit_def and not _defensive_narrative_emitted:
-                        self._emit(N.parry_line(dfr.name, barely=not _weak_attack_intent, defense_point_active=(dx.defense_point == aim)))
+                        self._emit(N.parry_line(dfr.name, dfr.gender, att.name, barely=not _weak_attack_intent, defense_point_active=(dx.defense_point == aim)))
                         _defensive_narrative_emitted = True
 
                     # Gnome counterstrike mastery: weak parries open a small window.
@@ -4667,7 +4666,9 @@ class CombatEngine:
             # Skip if the defense point was actively covering this aim location — a
             # "particularly strong" defense should not result in losing the weapon.
             _dp_shielded = dx.defense_point not in (None, "None") and dx.defense_point == aim
-            if use_p and atk_r > (get_race_adjusted_strength(dfr) * 4) and not _dp_shielded:
+            # Only a real parry can knock the weapon loose. An exact tie (margin 0) is a plain miss
+            # with no contact, so there is no "impact" to disarm anyone.
+            if use_p and margin < 0 and atk_r > (get_race_adjusted_strength(dfr) * 4) and not _dp_shielded:
                 disarm_chance = _disarm_chance(att, wpn, dfr.primary_weapon)
                 if random.randint(1, 100) <= disarm_chance:
                     _unarmed = dfr.primary_weapon.lower() in ("open hand", "cestus")
@@ -4990,8 +4991,7 @@ class CombatEngine:
             if fatal:
                 self._emit(N.death_line(dfr.name, dfr.gender))
                 self._emit(N.race_kill_line(att.name, att.race.name, att.gender))
-                self._emit("")
-                self._emit(N.victory_line(att.name, dfr.name))
+                self._emit_victory(att.name, dfr.name, blank_before=True)
                 return self._make_result(att, dfr, True, minute)
 
         if ds_.current_hp <= 0:
@@ -5273,7 +5273,7 @@ class CombatEngine:
             self._emit(N.death_line(dw.name, dw.gender))
             self._emit_killing_gore(kw, dw)
             self._emit(N.race_kill_line(kw.name, kw.race.name, kw.gender))
-            self._emit(""); self._emit(N.victory_line(kw.name, dw.name))
+            self._emit_victory(kw.name, dw.name, blank_before=True)
             return self._make_result(kw, dw, True, minute)
 
         # MODIFIED: Death check comes first. A warrior who takes a blow that
@@ -5291,7 +5291,7 @@ class CombatEngine:
             self._emit(N.death_line(dw.name, dw.gender))
             self._emit_killing_gore(kw, dw)
             self._emit(N.race_kill_line(kw.name, kw.race.name, kw.gender))
-            self._emit(""); self._emit(N.victory_line(kw.name, dw.name))
+            self._emit_victory(kw.name, dw.name, blank_before=True)
             return self._make_result(kw, dw, True, minute)
 
         # Death check passed; warrior survives the blow. Increment death saves and
@@ -5334,7 +5334,7 @@ class CombatEngine:
             granted = _concede_check(dw, dying, self.is_monster_fight, underdog_bonus=underdog_bonus, death_saves_survived=dying.death_saves_survived)
         self._emit(N.mercy_result_line(dw.name, granted, warrior_gender=dw.gender, undead=self._undead))
         if granted:
-            self._emit(""); self._emit(N.victory_line(kw.name, dw.name))
+            self._emit_victory(kw.name, dw.name, blank_before=True)
             return self._make_result(kw, dw, False, minute)
         return None
 
@@ -5605,6 +5605,12 @@ class CombatEngine:
         if self._undead:
             return
         self._emit(N.crowd_gore_line("Killing", killer.name, dying.name))
+
+    def _emit_victory(self, winner_name: str, loser_name: str, blank_before: bool = False) -> None:
+        """The declared-winner line. The blank line before it is skipped in the Soul Spire."""
+        if blank_before and self.arena != "veteran":
+            self._emit("")
+        self._emit(N.victory_line(winner_name, loser_name))
 
     def _emit(self, line: str):
         # In the Soul Spire the arena arbiter is the Soul Keeper, not the Blood

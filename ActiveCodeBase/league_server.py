@@ -1353,6 +1353,27 @@ def _strip_training_block(narrative: str) -> str:
     return narrative[:cut].rstrip("\n")
 
 
+def _insert_before_training(narrative: str, note: str) -> str:
+    """Put a late-added narrative line (for example the Soul Spire -> Elite Spire promotion)
+    just before the training lines, with a blank line before and after it, so the training
+    lines stay at the end of the fight. With no training lines the note is appended."""
+    marker = " has trained in"
+    lines = narrative.split("\n")
+    last = -1
+    for i, ln in enumerate(lines):
+        if marker in ln:
+            last = i
+    if last < 0:
+        return narrative + "\n\n" + note
+    first = last
+    while first > 0 and marker in lines[first - 1]:
+        first -= 1
+    head = lines[:first]
+    while head and head[-1].strip() == "":
+        head.pop()
+    return "\n".join(head + ["", note, ""] + lines[first:])
+
+
 def _store_scout_narrative(team_id: int, warrior_name: str, narrative: str, turn_num: int) -> None:
     """
     Persist the fight narrative for a scouted warrior so the client can
@@ -4229,12 +4250,12 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
             else:
                 all_results[tid]["fight_logs"][str(fid)] = result.narrative
 
-        # Final-death note goes at the end of the fight log for both sides.
+        # Final-death note goes just before the training lines in the fight log for both sides.
         if fid in _fight_log_notes:
             for _nt in (fight.player_team.team_id, fight.opponent_team.team_id):
                 _lg = all_results.get(_nt, {}).get("fight_logs", {})
                 if str(fid) in _lg:
-                    _lg[str(fid)] += _fight_log_notes[fid]
+                    _lg[str(fid)] = _insert_before_training(_lg[str(fid)], _fight_log_notes[fid].strip())
 
         outcome = "WON" if pw_won else "LOST"
         print(f"  Result: {fight.player_warrior.name} {outcome} in {result.minutes_elapsed} minutes")
@@ -4408,8 +4429,8 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
         if _soul_ascensions:
             from narrative import soul_to_elite_ascension_line as _asc_line
             for _ev in _soul_ascensions:
-                _note = "\n" + _asc_line(_ev["warrior_name"])
-                _ev["line"] = _note.strip()
+                _note = _asc_line(_ev["warrior_name"]).strip()
+                _ev["line"] = _note
                 _last_fid = None
                 _res_t = all_results.get(_ev["team_id"], {})
                 for _b in _res_t.get("bouts", []):
@@ -4418,7 +4439,7 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
                 if _last_fid:
                     for _r in all_results.values():
                         if _last_fid in _r.get("fight_logs", {}):
-                            _r["fight_logs"][_last_fid] += _note
+                            _r["fight_logs"][_last_fid] = _insert_before_training(_r["fight_logs"][_last_fid], _note)
 
     # --- Soul Spire Watch report (HTML, one file per turn in the reports folder) ---
     # Warriors on their last life and warriors close to the Elite Spire. Built from the
