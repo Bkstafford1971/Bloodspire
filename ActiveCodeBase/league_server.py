@@ -1510,7 +1510,9 @@ def _start_cloud_backup(turn_n):
 
         def _work():
             try:
+                import importlib
                 import backup_saves
+                importlib.reload(backup_saves)   # pick up a newer backup_saves.py without a server restart
                 backup_saves.run_backup(snapshot_turn=turn_n)
             except Exception as _e:
                 print(f"  WARNING: cloud backup failed: {_e}")
@@ -1518,6 +1520,77 @@ def _start_cloud_backup(turn_n):
         threading.Thread(target=_work, name="cloud-backup", daemon=True).start()
     except Exception:
         pass
+
+
+_backup_job = {"running": False, "what": "", "message": "", "ok": None, "error": "", "kept_as": ""}
+
+
+def _backup_admin(path, cfg, b):
+    """Admin-panel backup actions: status, back up now, verify, and restore. The caller has already
+    checked the host password."""
+    import threading
+    try:
+        import importlib
+        import backup_saves as _bs
+        importlib.reload(_bs)
+        bcfg = _bs.load_config()
+    except Exception as e:
+        return {"success": False, "error": "Backups are not set up on this server: %s" % e}
+    if path == "/api/admin/backup_status":
+        return {"success": True, "job": dict(_backup_job), "snapshots": _bs.snapshot_turns(bcfg),
+                "log": _bs.last_log_lines(8), "server_name": bcfg["server_name"],
+                "current_turn": cfg.get("current_turn", 0), "auto": bool(cfg.get("cloud_backup_enabled"))}
+    if _backup_job["running"]:
+        return {"success": False, "error": "A backup job is already running: " + _backup_job["what"]}
+    busy = cfg.get("turn_state") == "processing" or _turn_progress.get("running")
+    if path in ("/api/admin/backup_now", "/api/admin/backup_verify"):
+        what = "backup" if path.endswith("now") else "verify"
+
+        def _job():
+            try:
+                if what == "backup":
+                    r = _bs.run_backup(bcfg)
+                    ok, err = r["ok"], r["error"]
+                    msg = "Backup finished: %d files copied, %d unchanged." % (r["copied"], r["skipped"])
+                else:
+                    bad = _bs.verify(bcfg)
+                    ok, err, msg = (bad == 0), ("" if bad == 0 else "%d damaged or missing files" % bad), \
+                        "Verify finished: backup is intact." if bad == 0 else "Verify found problems."
+                _backup_job.update(running=False, ok=ok, error=err, message=msg)
+            except Exception as e:
+                _backup_job.update(running=False, ok=False, error=str(e), message="")
+        _backup_job.update(running=True, what=what, message="Working...", ok=None, error="", kept_as="")
+        threading.Thread(target=_job, name="backup-" + what, daemon=True).start()
+        return {"success": True, "message": "Started."}
+    if path == "/api/admin/restore_backup":
+        # Guard rails: the password was typed again for this action, the word RESTORE was typed, the
+        # turn number matches, and nothing is running.
+        if not _check_host_pw(cfg, str(b.get("restore_password", ""))):
+            return {"success": False, "error": "Restore password is wrong."}
+        if str(b.get("confirm", "")).strip() != "RESTORE":
+            return {"success": False, "error": "Type RESTORE (capital letters) to confirm."}
+        if busy:
+            return {"success": False, "error": "A turn is running. Wait for it to finish, then try again."}
+        at = b.get("at_turn")
+        try:
+            at = int(at) if at not in (None, "", "latest") else None
+        except (TypeError, ValueError):
+            return {"success": False, "error": "Bad turn number."}
+        if at is not None and at not in _bs.snapshot_turns(bcfg):
+            return {"success": False, "error": "There is no restore point for turn %s." % at}
+
+        def _restore_job():
+            try:
+                r = _bs.restore_live(BASE_DIR, os.path.join(BASE_DIR, "saves"), bcfg, at,
+                                     progress=lambda m: _backup_job.update(message=m))
+                _backup_job.update(running=False, ok=r["ok"], error=r["error"], kept_as=r["kept_as"],
+                                   message="Restore complete. Old saves kept in " + r["kept_as"] if r["ok"] else "")
+            except Exception as e:
+                _backup_job.update(running=False, ok=False, error=str(e), message="")
+        _backup_job.update(running=True, what="restore", message="Starting restore...", ok=None, error="", kept_as="")
+        threading.Thread(target=_restore_job, name="backup-restore", daemon=True).start()
+        return {"success": True, "message": "Restore started."}
+    return {"success": False, "error": "Unknown action."}
 
 
 def _run_turn(request_password, rerun_turn=None):
@@ -5758,6 +5831,23 @@ function openTab(evt, tabId) {{
    <div style="font-size:10px;color:#666;margin-left:20px">
     Copies only what is new to the folder set in backup_config.json (OneDrive). Activity is logged in backup_log.txt.
    </div>
+   <div style="margin:8px 0 0 20px;font-size:12px">
+    <div id="bk-status" style="color:#444">Loading backup status...</div>
+    <button type="button" onclick="bkAct('backup_now')">Back up now</button>
+    <button type="button" onclick="bkAct('backup_verify')">Verify backup</button>
+    <details style="margin-top:8px;border:1px solid #b33;border-radius:4px;padding:6px 8px;background:#fff6f6">
+     <summary style="cursor:pointer;color:#a00;font-weight:bold">Restore saves from backup (danger)</summary>
+     <div style="font-size:11px;color:#600;margin:6px 0">
+      Replaces ALL current saves and records with the backed-up copy. Your current saves are not deleted:
+      they are moved to a <b>saves_before_restore_...</b> folder. Do not run a turn while this works.
+     </div>
+     <label>Restore to:
+      <select id="bk-at" style="min-width:200px"><option value="latest">Latest backup (everything)</option></select></label><br>
+     <label>Host password: <input type="password" id="bk-pw" autocomplete="off" style="width:160px"></label><br>
+     <label>Type <b>RESTORE</b> to confirm: <input type="text" id="bk-confirm" autocomplete="off" style="width:110px"></label><br>
+     <button type="button" onclick="bkRestore()" style="margin-top:6px;background:#a00;color:#fff">Restore now</button>
+    </details>
+   </div>
   </div>
   <div style="margin-top:8px;border-top:1px solid #ddd;padding-top:8px">
    <label style="display:block;margin:6px 0"><input type="checkbox" id="ai-happenings" data-flag="ai_happenings_enabled" style="cursor:pointer" {'checked' if cfg.get('ai_happenings_enabled', False) else ''}>
@@ -6164,6 +6254,46 @@ async function unlockTurn(){{
  }}catch(e){{show('Connection error: '+e.message,'err');}}
 }}
 function pw_val(){{return document.getElementById('hp')?.value||'';}}
+let _bkTimer=null;
+async function bkCall(action,extra){{
+ const r=await fetch('/api/admin/'+action,{{method:'POST',headers:{{'Content-Type':'application/json'}},
+  body:JSON.stringify(Object.assign({{host_password:pw_val()}},extra||{{}}))}});
+ return r.json();
+}}
+async function bkStatus(){{
+ const el=document.getElementById('bk-status'); if(!el) return;
+ try{{
+  const d=await bkCall('backup_status');
+  if(!d.success){{el.textContent=d.error||'Backup status unavailable (enter the host password above).';return;}}
+  const j=d.job||{{}};
+  let t=(d.auto?'Automatic backup is ON. ':'Automatic backup is OFF. ')+'Backing up to the "'+d.server_name+'" folder. Restore points: '+(d.snapshots.length? d.snapshots.length+' (newest after turn '+d.snapshots[0]+')':'none yet')+'.';
+  if(j.running||j.message||j.error) t+='\\n'+(j.running?'⏳ ':(j.ok?'✓ ':'✗ '))+(j.message||'')+(j.error?' '+j.error:'');
+  if(d.log&&d.log.length) t+='\\nLast log: '+d.log[d.log.length-1];
+  el.style.whiteSpace='pre-line'; el.textContent=t;
+  const sel=document.getElementById('bk-at');
+  if(sel&&sel.options.length-1!==d.snapshots.length){{
+   sel.innerHTML='<option value="latest">Latest backup (everything)</option>'+d.snapshots.map(n=>'<option value="'+n+'">State after turn '+n+'</option>').join('');
+  }}
+  if(j.running){{ if(!_bkTimer) _bkTimer=setInterval(bkStatus,1500); }}
+  else if(_bkTimer){{ clearInterval(_bkTimer); _bkTimer=null; if(j.what==='restore'&&j.ok) show('Restore complete. Reloading...','ok'); }}
+ }}catch(e){{el.textContent='Backup status unavailable: '+e.message;}}
+}}
+async function bkAct(action){{
+ if(!pw_val()){{show('Enter the host password first.','err');return;}}
+ const d=await bkCall(action); if(!d.success) show(d.error,'err'); else show('Started.','ok');
+ bkStatus();
+}}
+async function bkRestore(){{
+ const sel=document.getElementById('bk-at').value;
+ const label=sel==='latest'?'the LATEST backup':'the state after turn '+sel;
+ if(!confirm('Replace ALL current saves with '+label+'?\\n\\nYour current saves will be moved to a saves_before_restore folder, not deleted.')) return;
+ const d=await bkCall('restore_backup',{{restore_password:document.getElementById('bk-pw').value,
+   confirm:document.getElementById('bk-confirm').value,at_turn:sel}});
+ if(!d.success){{show(d.error,'err');return;}}
+ document.getElementById('bk-pw').value=''; document.getElementById('bk-confirm').value='';
+ show('Restore started...','ok'); bkStatus();
+}}
+window.addEventListener('load',()=>setTimeout(bkStatus,600));
 function savePwToStorage(){{
   const hp=document.getElementById('hp');
   if(hp && hp.value){{localStorage.setItem('admin_password',hp.value);}}
@@ -11255,6 +11385,13 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                     cfg["schedule_slots"] = _clean
             _save_config(cfg)
             self.send_json({"success":True,"message":"Config updated.","config":cfg}); return
+
+        if path in ("/api/admin/backup_status", "/api/admin/backup_now",
+                    "/api/admin/backup_verify", "/api/admin/restore_backup"):
+            cfg = _load_config()
+            if not _check_host_pw(cfg, b.get("host_password", "")):
+                self.send_json({"success": False, "error": "Not authorised."}, 401); return
+            self.send_json(_backup_admin(path, cfg, b)); return
 
         if path == "/api/admin/unlock":
             cfg = _load_config()
