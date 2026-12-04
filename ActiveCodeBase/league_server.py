@@ -520,6 +520,7 @@ def _load_config():
         "schedule_enabled": False,
         "schedule_slots": [],
         "github_push_enabled": True,
+        "cloud_backup_enabled": False,
         "immortal_arenas_enabled": False,
         "ai_happenings_enabled": False,
     }, allow_tampered=True)
@@ -535,6 +536,7 @@ def _load_config():
         ("rerun_count", 0),
         ("rerun_turn", 0),
         ("github_push_enabled", True),
+        ("cloud_backup_enabled", False),
         ("immortal_arenas_enabled", False),
         ("ai_happenings_enabled", False),
     ]:
@@ -1497,6 +1499,27 @@ def _execute_promotions(all_teams: list, turn_num: int) -> list:
     return events
 
 
+def _start_cloud_backup(turn_n):
+    """After a turn: copy what is new in the saves to the cloud-synced backup folder (backup_saves.py).
+    Off unless cloud_backup_enabled is set. Runs on its own thread and swallows every error, so a
+    backup problem can never affect a turn."""
+    try:
+        if not _load_config().get("cloud_backup_enabled", False):
+            return
+        import threading
+
+        def _work():
+            try:
+                import backup_saves
+                backup_saves.run_backup(snapshot_turn=turn_n)
+            except Exception as _e:
+                print(f"  WARNING: cloud backup failed: {_e}")
+
+        threading.Thread(target=_work, name="cloud-backup", daemon=True).start()
+    except Exception:
+        pass
+
+
 def _run_turn(request_password, rerun_turn=None):
     try:
         _n = int(rerun_turn) if rerun_turn else int(_load_config().get("current_turn", 0))
@@ -1504,7 +1527,9 @@ def _run_turn(request_password, rerun_turn=None):
         _n = 0
     try:
         with _turn_log(f"turn_{_n:04d}"):
-            return _run_turn_inner(request_password, rerun_turn)
+            _result = _run_turn_inner(request_password, rerun_turn)
+        _start_cloud_backup(_n)
+        return _result
     finally:
         _unlock_downloads("normal")
 
@@ -5725,6 +5750,13 @@ function openTab(evt, tabId) {{
     <span style="cursor:pointer;user-select:none">Push stats to GitHub Pages after each turn</span></label>
    <div style="font-size:10px;color:#666;margin-left:20px">
     Uncheck when running test sims to avoid overwriting live stats on the website.
+   </div>
+  </div>
+  <div style="margin-top:8px;border-top:1px solid #ddd;padding-top:8px">
+   <label style="display:block;margin:6px 0"><input type="checkbox" id="cloud-backup" data-flag="cloud_backup_enabled" style="cursor:pointer" {'checked' if cfg.get('cloud_backup_enabled', False) else ''}>
+    <span style="cursor:pointer;user-select:none">Back up saves to the cloud folder after each turn</span></label>
+   <div style="font-size:10px;color:#666;margin-left:20px">
+    Copies only what is new to the folder set in backup_config.json (OneDrive). Activity is logged in backup_log.txt.
    </div>
   </div>
   <div style="margin-top:8px;border-top:1px solid #ddd;padding-top:8px">
@@ -11184,8 +11216,8 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                 self.send_json({"success":False,"error":"Not authorised."}, 401); return
             for bool_key in ("show_favorite_weapon", "show_luck_factor",
                              "show_max_hp", "ai_teams_enabled", "schedule_enabled",
-                             "github_push_enabled", "immortal_arenas_enabled",
-                             "ai_happenings_enabled"):
+                             "github_push_enabled", "cloud_backup_enabled",
+                             "immortal_arenas_enabled", "ai_happenings_enabled"):
                 if bool_key in b:
                     cfg[bool_key] = bool(b[bool_key])
             if "ai_manager_count" in b:

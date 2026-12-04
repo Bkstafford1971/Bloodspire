@@ -1,0 +1,5 @@
+{
+  "server_name": "test",
+  "source": "saves",
+  "destination": "~/OneDrive/BloodspireBackup"
+}
