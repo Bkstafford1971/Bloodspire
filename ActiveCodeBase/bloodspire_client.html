@@ -4464,6 +4464,10 @@ async function treeSelectWarrior(tid, idx) {
   }
   refreshTree();
   refreshContent();
+  // The Challenges tab keeps its queued challenges/targets in S.challengeTeam /
+  // S.challengeTargets, which belong to the previously selected warrior's team. Reload
+  // them or the new team's queued challenges don't show until the tab is re-entered.
+  if (S.wTab === 'challenges') loadChallengeTargets();
 }
 
 async function treeSelectImmortalWarrior(tid, warriorName) {
@@ -4481,6 +4485,7 @@ async function treeSelectImmortalWarrior(tid, warriorName) {
   if (!S.wTab) S.wTab = 'stats';
   refreshTree();
   refreshContent();
+  if (S.wTab === 'challenges') loadChallengeTargets();  // see treeSelectWarrior
 }
 
 /* ============================================================
@@ -5560,6 +5565,8 @@ async function loadChallengeTargets() {
   const teamId = S.sel.teamId || 0;
   const arena  = challengeArenaForSelection();
   const cacheKey = `bp_challenge_targets_${mid}_${arena}`;
+  const selKey = `${S.sel.type}|${S.sel.teamId}|${S.sel.wIdx}|${S.sel.warriorName}`;
+  const stale = () => `${S.sel.type}|${S.sel.teamId}|${S.sel.wIdx}|${S.sel.warriorName}` !== selKey;
   // Load the challenging warrior's own team (with its challenges map) so queued
   // challenges render. Immortal teams live in per-arena files and are never kept in
   // S.teams (which holds normal rosters only); normal teams come from S.teams/disk.
@@ -5580,13 +5587,18 @@ async function loadChallengeTargets() {
           }
         } catch(_) { /* offline - use the local copy */ }
       }
-      S.challengeTeam = fresh || await Store.readArenaTeam(arena, teamId).catch(() => null);
+      const t = fresh || await Store.readArenaTeam(arena, teamId).catch(() => null);
+      if (stale()) return;  // user switched warriors mid-load; the newer load wins
+      S.challengeTeam = t;
     } else {
-      S.challengeTeam = S.teams[teamId] || await Store.readTeam(teamId).catch(() => null);
+      const t = S.teams[teamId] || await Store.readTeam(teamId).catch(() => null);
+      if (stale()) return;
+      S.challengeTeam = t;
     }
   } catch(_) { S.challengeTeam = null; }
   try {
     const r = await API.get(`/api/challenge/targets?manager_id=${mid}&team_id=${teamId}&arena=${arena}`);
+    if (stale()) return;
     console.log('[Challenge] Full API response:', r);
     if (r && r.success) {
       S.challengeTargets = r.warriors || [];
