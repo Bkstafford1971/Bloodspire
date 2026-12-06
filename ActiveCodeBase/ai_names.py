@@ -216,6 +216,45 @@ _COMPOUND_SUFFIX = [
 ]
 
 # ---------------------------------------------------------------------------
+# SYLLABLE-BASED FANTASY NAMES (effectively unlimited; used for automatic replacements)
+# ---------------------------------------------------------------------------
+
+MAX_NAME_LEN = 25      # the server rejects longer warrior and team names
+
+_SYL_START = [
+    "Al", "Ar", "Bar", "Bran", "Cal", "Cor", "Dar", "Dor", "Dra", "El", "Fal", "Fen", "Gar", "Gor",
+    "Hal", "Ith", "Jor", "Kal", "Kor", "Lor", "Mal", "Mor", "Nor", "Or", "Per", "Rag", "Sar", "Sev",
+    "Tor", "Ul", "Val", "Vor", "Wul", "Xan", "Yor", "Zar", "Ber", "Cael", "Dun", "Eld", "Gael", "Har",
+    "Isk", "Kes", "Lev", "Mir", "Nav", "Osk", "Rhy", "Sol", "Tav", "Thal", "Ves", "Wyn", "Zeph",
+]
+_SYL_MID = ["a", "e", "i", "o", "u", "ae", "an", "en", "ar", "or", "in", "al", "on"]
+_SYL_END_M = [
+    "dric", "gar", "bor", "dan", "ric", "thos", "mir", "gor", "ek", "rak", "dus", "nar", "vyn", "mund",
+    "stan", "heim", "ius", "an", "on", "us", "ar", "ax", "orn", "eth", "ath", "bard", "wick", "ley",
+]
+_SYL_END_F = [
+    "ia", "wen", "elle", "ara", "ina", "yra", "eth", "dis", "lyn", "na", "la", "thea", "vyn",
+    "ith", "ene", "ora", "anna", "elda", "isa", "una",
+]
+_SYL_HARSH = [   # orcish / dwarven starts, for variety
+    "Gruk", "Mog", "Thrak", "Zug", "Dur", "Kharn", "Brokk", "Grim", "Skar", "Throg", "Vash", "Krag",
+    "Drog", "Hruk", "Narg", "Ruk", "Baldr", "Thorg", "Bol", "Dwal",
+]
+_SYL_HARSH_END = ["ar", "ok", "uk", "gash", "nak", "gor", "dun", "in", "grim", "mar", "dak", "ruk"]
+
+# Substrings no automatically generated name may contain (checked with spaces removed).
+_BLOCKED = (
+    "ass", "fuk", "fuc", "shit", "cunt", "dick", "cock", "piss", "nig", "fag", "rape", "sex", "tit",
+    "anus", "cum", "damn", "hell", "slut", "whor", "pen1s", "penis", "vag", "bitch", "tard", "kkk",
+)
+
+
+def _is_clean(name: str) -> bool:
+    low = name.replace(" ", "").lower()
+    return not any(b in low for b in _BLOCKED)
+
+
+# ---------------------------------------------------------------------------
 # UNIQUENESS HELPER
 # ---------------------------------------------------------------------------
 
@@ -431,7 +470,9 @@ class NameGenerator:
             return name
         n = 2
         while True:
-            candidate = f"{name} {_roman(n)}"
+            suffix = f" {_roman(n)}"
+            base = name if len(name) + len(suffix) <= MAX_NAME_LEN else name[:MAX_NAME_LEN - len(suffix)].rstrip()
+            candidate = f"{base}{suffix}"
             if self._is_free(candidate):
                 self.reserve(candidate)
                 return candidate
@@ -529,6 +570,37 @@ class NameGenerator:
             return self._draw(pool)
         # Unknown motif -> safe fallback.
         return self._one_warrior("fantasy_compound")
+
+
+    # -- automatic replacements --------------------------------------------
+    def fantasy_warrior_name(self, gender: Optional[str] = None) -> str:
+        """One syllable-built fantasy name, optionally with a compound surname ('Torvan Ashbreaker').
+        Draws only from self.rng, so a given seed always gives the same sequence."""
+        r = self.rng
+        female = (gender == "Female") or (gender is None and r.random() < 0.5)
+        if r.random() < 0.18:      # a harsher, orcish / dwarven name
+            given = r.choice(_SYL_HARSH) + ("" if r.random() < 0.4 else r.choice(_SYL_HARSH_END))
+        else:
+            ends = _SYL_END_F if female else _SYL_END_M
+            given = r.choice(_SYL_START)
+            if r.random() < 0.55:
+                given += r.choice(_SYL_MID)
+            given += r.choice(ends)
+        given = given[:1].upper() + given[1:]
+        if r.random() < 0.55:
+            sur = (r.choice(_COMPOUND_PREFIX) + r.choice(_COMPOUND_SUFFIX)).capitalize()
+            return f"{given} {sur}"
+        return given
+
+    def replacement_name(self, gender: Optional[str] = None, tries: int = 60) -> str:
+        """A unique, clean, ALL-CAPS warrior name of at most MAX_NAME_LEN characters, reserved on return.
+        Retries with a different name rather than adding a numeral; the numeral is the last resort."""
+        for _ in range(tries):
+            name = self.fantasy_warrior_name(gender).upper()
+            if len(name) <= MAX_NAME_LEN and _is_clean(name) and self._is_free(name):
+                self.reserve(name)
+                return name
+        return self._finalize(self.fantasy_warrior_name(gender).upper()[:MAX_NAME_LEN - 4].rstrip())
 
 
 # ---------------------------------------------------------------------------

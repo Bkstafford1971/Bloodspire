@@ -55,6 +55,8 @@ DEFAULT_CONFIG = {
     "rebuild_default": True,       # a warrior that comes back at the default setup (one default row, empty
                                    # training), e.g. from a stale client upload, is rebuilt at ANY fight count.
                                    # Overrides new_warrior_max_fights. Set false to turn this off.
+    "auto_replace": False,         # after each turn, fill the empty slots of these accounts' teams by itself (race, stats,
+                                   # name; see auto_replace.py). Honours dry_run. Per-manager override: "auto_replace": false.
     "challenges": True,            # the AI also issues challenges for these accounts
     "challenges_per_manager": 3,   # challenges per manager per turn, spread over their teams (max 1 per warrior).
                                    # Per-manager override: "challenges_per_turn": N, or "challenges": false to switch off.

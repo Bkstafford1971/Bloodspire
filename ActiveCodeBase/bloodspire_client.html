@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BLOODSPIRE Client - v4.1.0</title>
+<title>BLOODSPIRE Client - v4.1.2</title>
 <style id="skin-modern">
 /* ============================================================
    WINDOWS CLASSIC - REFINED
@@ -1095,7 +1095,7 @@ window.testUpdateCheck = async () => {
 /* ============================================================
    STANDALONE CLIENT CONFIG
    ============================================================ */
-const CLIENT_VERSION = "4.1.0";
+const CLIENT_VERSION = "4.1.2";
 // Tell the league server which client version this is on every API call (login, upload,
 // download, rolls...). The server refuses clients older than its minimum version and
 // replies with an update message and download link. Done once here so no call site is missed.
@@ -3612,6 +3612,44 @@ function buildNewPlayerForm() {
 /* ============================================================
    MAIN SCREEN
    ============================================================ */
+// ---- Resizable warrior list: drag the thin bar between the list and the content. Width is remembered.
+function _treeW() {
+  try { const v = parseInt(localStorage.getItem('bs_tree_w'), 10); if (v >= 200 && v <= 900) return v; } catch (_) {}
+  return 320;
+}
+(function () {
+  let drag = null;
+  const inSplit = e => e.target && e.target.closest && e.target.closest('#tree-split');
+  document.addEventListener('pointerdown', e => {
+    const t = inSplit(e); const w = document.getElementById('tree-wrap');
+    if (!t || !w) return;
+    drag = { x: e.clientX, w: w.getBoundingClientRect().width };
+    try { t.setPointerCapture(e.pointerId); } catch (_) {}
+    document.body.style.userSelect = 'none';
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const w = document.getElementById('tree-wrap');
+    if (!w) { drag = null; return; }
+    const max = Math.max(240, window.innerWidth - 420);
+    w.style.width = Math.max(200, Math.min(max, drag.w + e.clientX - drag.x)) + 'px';
+  });
+  const end = () => {
+    if (!drag) return;
+    drag = null; document.body.style.userSelect = '';
+    const w = document.getElementById('tree-wrap');
+    if (w) try { localStorage.setItem('bs_tree_w', String(Math.round(w.getBoundingClientRect().width))); } catch (_) {}
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  document.addEventListener('dblclick', e => {
+    if (!inSplit(e)) return;
+    const w = document.getElementById('tree-wrap'); if (w) w.style.width = '320px';
+    try { localStorage.removeItem('bs_tree_w'); } catch (_) {}
+  });
+})();
+
 function buildMain() {
   // NOTE: No id="app" wrapper here - the outer #app div (in the HTML body)
   // is the permanent container. We only write its innerHTML.
@@ -3619,9 +3657,10 @@ function buildMain() {
 <div style="display:flex; flex-direction:column; height:100%;overflow:hidden;">
   ${buildMenuBar()}
   <div style="display:flex; flex:1; overflow:hidden;">
-    <div id="tree-wrap" style="width:320px; min-width:280px; overflow-y:auto; background:var(--bg); border-right:2px solid var(--mid);">
+    <div id="tree-wrap" style="width:${_treeW()}px; min-width:200px; flex:0 0 auto; overflow-y:auto; background:var(--bg); border-right:2px solid var(--mid);">
       ${buildTree()}
     </div>
+    <div id="tree-split" title="Drag to resize the list. Double-click to reset." style="flex:0 0 5px; cursor:col-resize; background:transparent; touch-action:none;" onmouseover="this.style.background='var(--mid)'" onmouseout="this.style.background='transparent'"></div>
     <div id="content" style="flex:1; overflow:auto; padding:6px; background:var(--bg);">
       ${buildContent()}
     </div>
@@ -4036,13 +4075,13 @@ function buildTree() {
                        style="padding-left:38px; cursor:default; display:flex; align-items:center;">
               <span class="tree-exp"> </span>
               <span class="tree-ico${iwCls}">${fallen ? treeIcon('skull') : arenaIcon}</span>
-              <span class="tree-lbl${iwCls}" title="${fallen ? 'Claimed by the land of the dead - leaves this list after your next upload' : rec}" style="flex:1;${sittingStyle}">${esc(iw.name)}
+              <span class="tree-lbl${iwCls}" title="${fallen ? 'Claimed by the land of the dead - leaves this list after your next upload' : rec}" style="flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;${sittingStyle}">${esc(iw.name)}
                 ${fallen ? '' : soulLivesHearts(soulLives(iw))}
                 ${S.hideRecord ? '' : `<span style="font-size:10px; color:var(--text-dim); margin-left:4px;">${rec}</span>`}
                 ${fallen ? `<span style="color:var(--text-err);font-size:10px;margin-left:4px;">☠ FALLEN</span>` : ''}
                 ${sittingOut ? `<span style="font-size:10px; color:var(--warn); margin-left:4px;">(sitting out)</span>` : ''}
               </span>
-              ${fallen ? '' : `<span style="margin-left:auto; padding-right:6px; white-space:nowrap; font-size:10px; color:var(--text-dim);"
+              ${fallen ? '' : `<span style="margin-left:auto; padding-right:6px; white-space:nowrap; flex:0 0 auto; font-size:10px; color:var(--text-dim);"
                     title="Run this turn -- uncheck to sit this warrior out">
                 <input type="checkbox" ${runThis ? 'checked' : ''} style="cursor:pointer; vertical-align:middle;"
                   onclick="event.stopPropagation();"

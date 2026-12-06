@@ -328,6 +328,60 @@ def _check_new_warrior(wd, find_roll, rr):
                   "armor": armor, "helm": helm, "primary_weapon": primary,
                   "secondary_weapon": secondary, "backup_weapon": backup}
 
+def _replace_warrior(tid, slot, res, rr, mid, team=None):
+    """Put a validated new warrior (`res` from _check_new_warrior) into `slot` of team `tid`: archive the
+    warrior it replaces, save the team and use up the issued roll. Shared by the player endpoint and the
+    automatic autopilot replacement so both follow exactly the same rules.
+    `team` is the live Team object when the caller already holds one (the automatic replacement, mid-turn):
+    it is changed in place so the in-memory team and the saved file never disagree.
+    Returns (True, new_warrior, old_name) or (False, error_message, None)."""
+    import random as _rand
+    from save import load_team, save_team
+    from warrior import Warrior
+    from team import TEAM_SIZE
+    if team is None:
+        try:
+            team = load_team(tid)
+        except FileNotFoundError:
+            return False, "The server has no record of this team.", None
+    if not (0 <= slot < TEAM_SIZE) or slot > len(team.warriors):
+        return False, "Invalid warrior slot.", None
+    old = team.warriors[slot] if slot < len(team.warriors) else None
+    if old is not None and not (
+            getattr(old, "is_dead", False) or getattr(old, "is_retired", False)
+            or getattr(old, "ascended_to_monster", False) or getattr(old, "is_promoted", False)
+            or getattr(old, "current_arena", "normal") in ("elite", "veteran")):
+        return False, f"{old.name} is still an active warrior and cannot be replaced.", None
+    w = Warrior(name=res["name"], race_name=res["race"], gender=res["gender"], **res["stats"])
+    w.luck = _rand.randint(1, 30)
+    w.initial_stats = dict(res["stats"])
+    w.armor = res["armor"]
+    w.helm = res["helm"]
+    w.primary_weapon = res["primary_weapon"]
+    w.secondary_weapon = res["secondary_weapon"]
+    w.backup_weapon = res["backup_weapon"]
+    w.slot_index = slot
+    if old is not None:
+        snap = old.to_dict()
+        snap["archived_killed_by"] = getattr(old, "killed_by", "")
+        snap["archived_turns"] = getattr(old, "turns_active", 0)
+        # Retirees/ascended and promoted warriors were not killed; the
+        # client files them on the Shady Pines tab, not The Crypts.
+        if old.is_retired or old.ascended_to_monster:
+            snap["archived_retired"] = True
+        if old.is_promoted:
+            snap["archived_promoted"] = True
+        team.archived_warriors.append(snap)
+    if slot == len(team.warriors):
+        team.warriors.append(w)
+    else:
+        team.warriors[slot] = w
+    team.pending_replacements.pop(slot, None)
+    save_team(team)
+    rr.consume_replacement_roll(mid, tid, slot)
+    return True, w, getattr(old, "name", "(empty)")
+
+
 def _log_activity(action, manager_id, manager_name, details=""):
     """Log user activity (uploads/downloads) to activity log."""
     try:
@@ -2977,6 +3031,41 @@ def _run_turn_inner(request_password, rerun_turn=None):
         import traceback
         traceback.print_exc()
         print(f"  WARNING: AI team evolution failed: {e}")
+
+    # ===================================================================
+    # STEP 4b: automatic replacements for AI-autopilot teams (autopilot.json: "auto_replace")
+    # Done before the auto-carry below, which skips a team that still has a fallen warrior.
+    # ===================================================================
+    try:
+        import auto_replace as _ar
+        _ar_lines, _ar_tids = _ar.run(
+            turn_num, {t.team_id: t for t in all_player_teams}, _load_managers(),
+            check_new_warrior=_check_new_warrior, replace_warrior=_replace_warrior,
+            roll_registry=_roll_registry, log_activity=_log_activity)
+        if _ar_tids:
+            # The result files and results in memory were written before the replacement: bring their
+            # roster in line so the owner's client downloads the new warrior, not the empty slot.
+            _ar_live = {t.team_id: t for t in all_player_teams}
+            for _tid in _ar_tids:
+                _fresh = _ar_live[_tid].to_dict()
+                _keys = ("warriors", "archived_warriors", "pending_replacements")
+                for _res_ in all_results.values():
+                    if str(_res_.get("team_id")) == str(_tid) and isinstance(_res_.get("team"), dict):
+                        _res_["team"].update({k: _fresh[k] for k in _keys if k in _fresh})
+                import glob as _arglob
+                for _rf in _arglob.glob(os.path.join(_turn_dir(turn_num), f"result_*_team{_tid}.json")):
+                    try:
+                        _fd = _load_json(_rf, None)
+                        if isinstance(_fd, dict) and isinstance(_fd.get("team"), dict):
+                            _fd["team"].update({k: _fresh[k] for k in _keys if k in _fresh})
+                            _save_json(_rf, _fd)
+                    except Exception as _rfe:
+                        print(f"  [AUTO-REPLACE] could not update {os.path.basename(_rf)}: {_rfe}")
+            print(f"  [AUTO-REPLACE] {len(_ar_lines)} replacement(s) made for teams {_ar_tids}")
+    except Exception as _are:
+        import traceback
+        traceback.print_exc()
+        print(f"  WARNING: automatic replacement step failed (turn continues): {_are}")
 
     # ===================================================================
     # STEP 5: Finalize config and auto-carry
@@ -9541,55 +9630,14 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
             if not ok:
                 self.send_json({"success": False, "error": res}); return
             try:
-                import random as _rand
-                from save import load_team, save_team
-                from warrior import Warrior
-                from team import TEAM_SIZE
-                team = load_team(tid)
-                if not (0 <= slot < TEAM_SIZE) or slot > len(team.warriors):
-                    self.send_json({"success": False, "error": "Invalid warrior slot."}); return
-                old = team.warriors[slot] if slot < len(team.warriors) else None
-                if old is not None and not (
-                        getattr(old, "is_dead", False) or getattr(old, "is_retired", False)
-                        or getattr(old, "ascended_to_monster", False) or getattr(old, "is_promoted", False)
-                        or getattr(old, "current_arena", "normal") in ("elite", "veteran")):
-                    self.send_json({"success": False,
-                                    "error": f"{old.name} is still an active warrior and cannot be replaced."}); return
-                w = Warrior(name=res["name"], race_name=res["race"], gender=res["gender"], **res["stats"])
-                w.luck = _rand.randint(1, 30)
-                w.initial_stats = dict(res["stats"])
-                w.armor = res["armor"]
-                w.helm = res["helm"]
-                w.primary_weapon = res["primary_weapon"]
-                w.secondary_weapon = res["secondary_weapon"]
-                w.backup_weapon = res["backup_weapon"]
-                w.slot_index = slot
-                if old is not None:
-                    snap = old.to_dict()
-                    snap["archived_killed_by"] = getattr(old, "killed_by", "")
-                    snap["archived_turns"] = getattr(old, "turns_active", 0)
-                    # Retirees/ascended and promoted warriors were not killed; the
-                    # client files them on the Shady Pines tab, not The Crypts.
-                    if old.is_retired or old.ascended_to_monster:
-                        snap["archived_retired"] = True
-                    if old.is_promoted:
-                        snap["archived_promoted"] = True
-                    team.archived_warriors.append(snap)
-                if slot == len(team.warriors):
-                    team.warriors.append(w)
-                else:
-                    team.warriors[slot] = w
-                team.pending_replacements.pop(slot, None)
-                save_team(team)
-                rr.consume_replacement_roll(mid, tid, slot)
-            except FileNotFoundError:
-                self.send_json({"success": False, "error": "The server has no record of this team."}); return
+                ok2, w, _old_name = _replace_warrior(tid, slot, res, rr, mid)
             except Exception as e:
                 import traceback; traceback.print_exc()
                 self.send_json({"success": False, "error": f"{e}"}); return
+            if not ok2:
+                self.send_json({"success": False, "error": w}); return
             _log_activity("warrior_replaced", mid, mgrs[mid]["manager_name"],
-                          f"Team {tid} slot {slot}: {res['name']} replaces "
-                          f"{getattr(old, 'name', '(empty)')}")
+                          f"Team {tid} slot {slot}: {res['name']} replaces {_old_name}")
             self.send_json({"success": True, "warrior": w.to_dict()}); return
 
         if path == "/api/team/create":
