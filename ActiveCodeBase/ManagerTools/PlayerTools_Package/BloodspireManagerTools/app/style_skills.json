@@ -1,0 +1,32 @@
+{
+ "_source": "Hand-transcribed from docs/SKILLS_BY_STYLE_AND_WEAPON.md (2026-10-24, written from combat code). Re-check after balance rounds. 'weapon' = the skill of the wielded weapon.",
+ "defends_by": {
+  "dodge": ["Lunge", "Engage & Withdraw", "Martial Combat"],
+  "parry": ["Total Kill", "Bash", "Strike", "Slash", "Wall of Steel", "Decoy", "Opportunity Throw", "Counterstrike", "Sure Strike", "Calculated Attack", "Parry", "Defend"]
+ },
+ "styles": {
+  "Total Kill":        {"core": ["initiative", "feint", "charge"], "useful": ["strike", "cleave", "bash", "slash"], "skip": ["parry", "dodge", "riposte"]},
+  "Bash":              {"core": ["bash", "initiative", "parry"], "useful": ["charge", "sweep", "strike"], "skip": ["lunge"]},
+  "Martial Combat":    {"core": ["brawl", "sweep", "dodge", "acrobatics"], "useful": ["charge", "initiative"], "skip": ["parry", "riposte"]},
+  "Lunge":             {"core": ["lunge", "dodge", "acrobatics", "initiative"], "useful": ["charge", "strike"], "skip": ["parry", "riposte"]},
+  "Strike":            {"core": ["weapon", "parry", "initiative"], "useful": ["strike", "charge", "riposte", "feint", "cleave", "bash"], "skip": []},
+  "Slash":             {"core": ["slash", "initiative", "parry"], "useful": ["cleave"], "skip": []},
+  "Wall of Steel":     {"core": ["initiative", "parry", "riposte"], "useful": ["feint", "strike", "charge", "disarm"], "skip": ["dodge", "lunge"]},
+  "Engage & Withdraw": {"core": ["dodge", "acrobatics", "initiative"], "useful": ["charge", "strike"], "skip": ["riposte", "parry", "lunge"]},
+  "Decoy":             {"core": ["feint", "parry", "riposte"], "useful": ["initiative"], "skip": ["lunge"]},
+  "Opportunity Throw": {"core": ["throw", "weapon", "initiative"], "useful": ["feint", "strike"], "skip": []},
+  "Counterstrike":     {"core": ["parry", "riposte", "initiative"], "useful": ["feint"], "skip": ["dodge", "lunge"]},
+  "Sure Strike":       {"core": ["weapon", "parry", "initiative"], "useful": ["feint", "riposte", "strike"], "skip": []},
+  "Calculated Attack": {"core": ["weapon"], "useful": ["strike", "initiative"], "skip": []},
+  "Parry":             {"core": ["parry", "riposte", "initiative"], "useful": ["disarm"], "skip": ["dodge", "lunge", "charge"]},
+  "Defend":            {"core": ["parry", "riposte", "acrobatics"], "useful": [], "skip": ["dodge", "lunge"]}
+ },
+ "conditional_skills": {
+  "slash": "weapon must be in weapon_families.slash",
+  "cleave": "weapon must be in weapon_families.cleave",
+  "bash": "weapon must be in weapon_families.bash",
+  "strike": "weapon must be in weapon_families.strike",
+  "lunge": "only works in the Lunge style",
+  "throw": "only works in the Opportunity Throw style"
+ }
+}

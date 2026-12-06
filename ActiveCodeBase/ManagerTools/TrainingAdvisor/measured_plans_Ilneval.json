@@ -1,0 +1,3794 @@
+{
+ "ALDWULF CROSS": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "veteran",
+  "base_win": 0.745,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "dexterity"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "great_axe": [
+    4.15,
+    0.53
+   ],
+   "initiative": [
+    0.4,
+    0.56
+   ],
+   "dexterity": [
+    2.65,
+    0.54
+   ],
+   "slash": [
+    0.5,
+    0.56
+   ],
+   "intelligence": [
+    0.0,
+    0.56
+   ],
+   "cleave": [
+    3.32,
+    0.53
+   ],
+   "constitution": [
+    0.85,
+    0.56
+   ],
+   "feint": [
+    0.57,
+    0.56
+   ],
+   "strength": [
+    0.88,
+    0.56
+   ],
+   "disarm": [
+    0.1,
+    0.56
+   ],
+   "acrobatics": [
+    0.08,
+    0.56
+   ],
+   "presence": [
+    -0.02,
+    0.56
+   ],
+   "brawl": [
+    0.45,
+    0.56
+   ]
+  }
+ },
+ "DUCK DODGERS": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "veteran",
+  "base_win": 0.568,
+  "next": [
+   "mace",
+   "mace",
+   "mace"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "mace": [
+    5.23,
+    0.62
+   ],
+   "initiative": [
+    -0.35,
+    0.64
+   ],
+   "bash": [
+    0.67,
+    0.64
+   ],
+   "dexterity": [
+    1.78,
+    0.64
+   ],
+   "intelligence": [
+    -0.02,
+    0.64
+   ],
+   "constitution": [
+    1.15,
+    0.64
+   ],
+   "feint": [
+    0.58,
+    0.64
+   ],
+   "parry": [
+    3.4,
+    0.63
+   ],
+   "strength": [
+    3.03,
+    0.63
+   ],
+   "disarm": [
+    0.13,
+    0.64
+   ],
+   "acrobatics": [
+    0.07,
+    0.64
+   ],
+   "target_shield": [
+    0.83,
+    0.64
+   ],
+   "presence": [
+    -0.07,
+    0.64
+   ],
+   "brawl": [
+    0.1,
+    0.64
+   ]
+  }
+ },
+ "FERAS BASI": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "elite",
+  "base_win": 0.979,
+  "next": [
+   "constitution",
+   "constitution",
+   "constitution"
+  ],
+  "queue_now": [
+   [
+    "Disarm",
+    "Low value: better uses exist"
+   ],
+   [
+    "Disarm",
+    "Low value: better uses exist"
+   ],
+   [
+    "Disarm",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [
+   [
+    "strike",
+    9
+   ],
+   [
+    "charge",
+    7
+   ]
+  ],
+  "measured": {
+   "constitution": [
+    0.32,
+    0.17
+   ],
+   "dexterity": [
+    0.13,
+    0.18
+   ],
+   "disarm": [
+    0.02,
+    0.18
+   ],
+   "acrobatics": [
+    0.02,
+    0.18
+   ],
+   "strength": [
+    0.17,
+    0.18
+   ],
+   "presence": [
+    -0.03,
+    0.19
+   ],
+   "brawl": [
+    0.07,
+    0.18
+   ],
+   "intelligence": [
+    0.02,
+    0.18
+   ]
+  }
+ },
+ "KASHAW VESH": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "normal",
+  "base_win": 0.622,
+  "next": [
+   "riposte",
+   "riposte",
+   "riposte"
+  ],
+  "queue_now": [
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ],
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ],
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "mace": [
+    7.35,
+    0.59
+   ],
+   "initiative": [
+    0.93,
+    0.62
+   ],
+   "bash": [
+    2.22,
+    0.62
+   ],
+   "dexterity": [
+    2.73,
+    0.61
+   ],
+   "riposte": [
+    13.15,
+    0.53
+   ],
+   "parry": [
+    5.83,
+    0.6
+   ],
+   "intelligence": [
+    0.05,
+    0.63
+   ],
+   "constitution": [
+    1.4,
+    0.62
+   ],
+   "feint": [
+    1.33,
+    0.62
+   ],
+   "strength": [
+    2.63,
+    0.62
+   ],
+   "disarm": [
+    0.23,
+    0.63
+   ],
+   "acrobatics": [
+    0.12,
+    0.63
+   ],
+   "target_shield": [
+    0.4,
+    0.62
+   ],
+   "presence": [
+    -0.25,
+    0.63
+   ]
+  }
+ },
+ "R'SHANN": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "normal",
+  "base_win": 0.834,
+  "next": [
+   "short_sword",
+   "short_sword",
+   "short_sword"
+  ],
+  "queue_now": [
+   [
+    "Short Sword (main weapon)",
+    "Train now"
+   ],
+   [
+    "Short Sword (main weapon)",
+    "Train now"
+   ],
+   [
+    "Short Sword (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "short_sword": [
+    3.17,
+    0.44
+   ],
+   "initiative": [
+    -0.57,
+    0.49
+   ],
+   "charge": [
+    0.85,
+    0.47
+   ],
+   "slash": [
+    -0.35,
+    0.48
+   ],
+   "strike": [
+    -0.08,
+    0.48
+   ],
+   "dexterity": [
+    1.1,
+    0.47
+   ],
+   "constitution": [
+    0.63,
+    0.47
+   ],
+   "feint": [
+    0.37,
+    0.48
+   ],
+   "parry": [
+    0.65,
+    0.47
+   ],
+   "strength": [
+    0.88,
+    0.47
+   ],
+   "riposte": [
+    0.48,
+    0.47
+   ],
+   "intelligence": [
+    0.05,
+    0.48
+   ],
+   "disarm": [
+    0.2,
+    0.48
+   ],
+   "acrobatics": [
+    0.0,
+    0.48
+   ]
+  }
+ },
+ "SARAYA": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "normal",
+  "base_win": 0.502,
+  "next": [
+   "short_spear",
+   "short_spear",
+   "short_spear"
+  ],
+  "queue_now": [
+   [
+    "Short Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Short Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Short Spear (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [
+   [
+    "battle_axe",
+    1
+   ]
+  ],
+  "measured": {
+   "short_spear": [
+    7.7,
+    0.63
+   ],
+   "intelligence": [
+    0.35,
+    0.65
+   ],
+   "charge": [
+    2.37,
+    0.64
+   ],
+   "initiative": [
+    -0.48,
+    0.65
+   ],
+   "strike": [
+    0.73,
+    0.65
+   ],
+   "dexterity": [
+    2.63,
+    0.64
+   ],
+   "constitution": [
+    1.18,
+    0.65
+   ],
+   "feint": [
+    1.12,
+    0.65
+   ],
+   "sweep": [
+    0.05,
+    0.65
+   ],
+   "parry": [
+    4.52,
+    0.64
+   ],
+   "acrobatics": [
+    0.12,
+    0.65
+   ],
+   "strength": [
+    3.63,
+    0.64
+   ],
+   "disarm": [
+    0.08,
+    0.65
+   ],
+   "riposte": [
+    0.77,
+    0.65
+   ]
+  }
+ },
+ "STERRENHEMEL": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "elite",
+  "base_win": 0.336,
+  "next": [
+   "charge",
+   "dexterity",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Dagger (main weapon)",
+    "Train now"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "dagger": [
+    3.33,
+    0.62
+   ],
+   "charge": [
+    1.73,
+    0.62
+   ],
+   "dexterity": [
+    1.55,
+    0.62
+   ],
+   "slash": [
+    -0.27,
+    0.61
+   ],
+   "initiative": [
+    -1.73,
+    0.6
+   ],
+   "constitution": [
+    0.6,
+    0.61
+   ],
+   "intelligence": [
+    0.0,
+    0.61
+   ],
+   "feint": [
+    1.33,
+    0.62
+   ],
+   "strength": [
+    0.53,
+    0.61
+   ],
+   "disarm": [
+    0.05,
+    0.61
+   ],
+   "acrobatics": [
+    -0.02,
+    0.61
+   ],
+   "presence": [
+    -0.05,
+    0.61
+   ],
+   "brawl": [
+    0.0,
+    0.61
+   ]
+  }
+ },
+ "TRIGARD": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "elite",
+  "base_win": 0.356,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "broad_sword": [
+    4.37,
+    0.63
+   ],
+   "charge": [
+    1.38,
+    0.62
+   ],
+   "slash": [
+    0.3,
+    0.62
+   ],
+   "initiative": [
+    -1.43,
+    0.61
+   ],
+   "dexterity": [
+    1.15,
+    0.62
+   ],
+   "constitution": [
+    1.07,
+    0.62
+   ],
+   "feint": [
+    0.42,
+    0.62
+   ],
+   "strike": [
+    0.63,
+    0.62
+   ],
+   "parry": [
+    1.48,
+    0.62
+   ],
+   "strength": [
+    3.12,
+    0.63
+   ],
+   "riposte": [
+    1.48,
+    0.62
+   ],
+   "intelligence": [
+    0.0,
+    0.62
+   ],
+   "disarm": [
+    0.15,
+    0.62
+   ],
+   "acrobatics": [
+    0.02,
+    0.62
+   ]
+  }
+ },
+ "TROMODON": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "veteran",
+  "base_win": 0.786,
+  "next": [
+   "strength",
+   "dexterity",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "dexterity": [
+    1.53,
+    0.51
+   ],
+   "constitution": [
+    0.78,
+    0.52
+   ],
+   "feint": [
+    0.73,
+    0.52
+   ],
+   "initiative": [
+    0.18,
+    0.53
+   ],
+   "bash": [
+    1.3,
+    0.52
+   ],
+   "strength": [
+    1.9,
+    0.51
+   ],
+   "disarm": [
+    0.18,
+    0.53
+   ],
+   "acrobatics": [
+    0.02,
+    0.53
+   ],
+   "intelligence": [
+    0.0,
+    0.53
+   ],
+   "target_shield": [
+    0.4,
+    0.53
+   ],
+   "presence": [
+    -0.13,
+    0.53
+   ],
+   "brawl": [
+    0.25,
+    0.53
+   ]
+  }
+ },
+ "VORACIOUS SOUL": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "veteran",
+  "base_win": 0.633,
+  "next": [
+   "strength",
+   "charge",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Short Sword (main weapon)",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "short_sword": [
+    3.15,
+    0.61
+   ],
+   "charge": [
+    2.32,
+    0.61
+   ],
+   "initiative": [
+    -2.1,
+    0.63
+   ],
+   "dexterity": [
+    1.42,
+    0.62
+   ],
+   "slash": [
+    -0.03,
+    0.62
+   ],
+   "intelligence": [
+    0.03,
+    0.62
+   ],
+   "constitution": [
+    0.93,
+    0.62
+   ],
+   "feint": [
+    1.12,
+    0.62
+   ],
+   "strength": [
+    2.38,
+    0.61
+   ],
+   "strike": [
+    0.05,
+    0.62
+   ],
+   "disarm": [
+    0.1,
+    0.62
+   ],
+   "acrobatics": [
+    0.02,
+    0.62
+   ],
+   "target_shield": [
+    0.37,
+    0.62
+   ],
+   "presence": [
+    -0.08,
+    0.62
+   ]
+  }
+ },
+ "VORUGAL ORTHAX": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "normal",
+  "base_win": 0.919,
+  "next": [
+   "constitution",
+   "dexterity",
+   "heavy_whip"
+  ],
+  "queue_now": [
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [
+   [
+    "slash",
+    5
+   ]
+  ],
+  "measured": {
+   "heavy_whip": [
+    2.12,
+    0.31
+   ],
+   "dexterity": [
+    0.72,
+    0.34
+   ],
+   "initiative": [
+    0.42,
+    0.34
+   ],
+   "constitution": [
+    0.63,
+    0.34
+   ],
+   "feint": [
+    0.65,
+    0.34
+   ],
+   "riposte": [
+    0.0,
+    0.35
+   ],
+   "disarm": [
+    0.27,
+    0.35
+   ],
+   "parry": [
+    0.4,
+    0.34
+   ],
+   "strength": [
+    0.48,
+    0.34
+   ],
+   "intelligence": [
+    0.0,
+    0.35
+   ],
+   "acrobatics": [
+    0.27,
+    0.35
+   ],
+   "dodge": [
+    0.23,
+    0.35
+   ],
+   "presence": [
+    -0.05,
+    0.35
+   ],
+   "target_shield": [
+    0.13,
+    0.35
+   ]
+  }
+ },
+ "WITCH HAZEL": {
+  "team": "RIEKLAND REAVERS",
+  "arena": "normal",
+  "base_win": 0.523,
+  "next": [
+   "mace",
+   "mace",
+   "mace"
+  ],
+  "queue_now": [
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ],
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ],
+   [
+    "Mace (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "mace": [
+    7.1,
+    0.63
+   ],
+   "initiative": [
+    -0.13,
+    0.64
+   ],
+   "bash": [
+    1.3,
+    0.64
+   ],
+   "dexterity": [
+    2.53,
+    0.64
+   ],
+   "parry": [
+    4.45,
+    0.64
+   ],
+   "intelligence": [
+    0.08,
+    0.64
+   ],
+   "constitution": [
+    1.23,
+    0.64
+   ],
+   "feint": [
+    0.83,
+    0.64
+   ],
+   "riposte": [
+    1.68,
+    0.64
+   ],
+   "strength": [
+    4.07,
+    0.64
+   ],
+   "disarm": [
+    0.13,
+    0.64
+   ],
+   "acrobatics": [
+    0.07,
+    0.64
+   ],
+   "target_shield": [
+    0.35,
+    0.64
+   ],
+   "presence": [
+    -0.02,
+    0.64
+   ]
+  }
+ },
+ "BAD MR. FROSTY": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "elite",
+  "base_win": 0.298,
+  "next": [
+   "charge",
+   "charge",
+   "constitution"
+  ],
+  "queue_now": [
+   [
+    "Dexterity",
+    "Worth it"
+   ],
+   [
+    "Dexterity",
+    "Worth it"
+   ],
+   [
+    "Dexterity",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    2.71,
+    0.6
+   ],
+   "javelin": [
+    6.28,
+    0.61
+   ],
+   "intelligence": [
+    -0.08,
+    0.59
+   ],
+   "dexterity": [
+    1.73,
+    0.6
+   ],
+   "constitution": [
+    1.8,
+    0.6
+   ],
+   "initiative": [
+    -0.48,
+    0.59
+   ],
+   "sweep": [
+    0.63,
+    0.59
+   ],
+   "feint": [
+    1.2,
+    0.6
+   ],
+   "strike": [
+    0.23,
+    0.59
+   ],
+   "strength": [
+    2.16,
+    0.6
+   ],
+   "disarm": [
+    0.23,
+    0.59
+   ],
+   "acrobatics": [
+    0.0,
+    0.59
+   ],
+   "presence": [
+    -0.02,
+    0.59
+   ],
+   "brawl": [
+    0.0,
+    0.59
+   ]
+  }
+ },
+ "FORNIK DAGGERHEART": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "normal",
+  "base_win": 0.207,
+  "next": [
+   "short_sword",
+   "short_sword",
+   "short_sword"
+  ],
+  "queue_now": [
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "short_sword": [
+    7.92,
+    0.57
+   ],
+   "initiative": [
+    0.33,
+    0.53
+   ],
+   "intelligence": [
+    0.12,
+    0.52
+   ],
+   "charge": [
+    1.67,
+    0.54
+   ],
+   "dexterity": [
+    3.17,
+    0.55
+   ],
+   "dagger": [
+    0.38,
+    0.53
+   ],
+   "slash": [
+    0.12,
+    0.52
+   ],
+   "strike": [
+    0.33,
+    0.53
+   ],
+   "parry": [
+    3.52,
+    0.55
+   ],
+   "constitution": [
+    0.68,
+    0.53
+   ],
+   "feint": [
+    0.87,
+    0.53
+   ],
+   "riposte": [
+    1.27,
+    0.53
+   ],
+   "strength": [
+    3.13,
+    0.55
+   ],
+   "acrobatics": [
+    0.43,
+    0.53
+   ]
+  }
+ },
+ "GRISHNAKH": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "normal",
+  "base_win": 0.381,
+  "next": [
+   "bola",
+   "bola",
+   "bola"
+  ],
+  "queue_now": [
+   [
+    "Bola (main weapon)",
+    "Train now"
+   ],
+   [
+    "Bola (main weapon)",
+    "Train now"
+   ],
+   [
+    "Bola (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "bola": [
+    10.32,
+    0.63
+   ],
+   "intelligence": [
+    0.18,
+    0.63
+   ],
+   "dexterity": [
+    5.55,
+    0.64
+   ],
+   "initiative": [
+    3.57,
+    0.63
+   ],
+   "acrobatics": [
+    0.62,
+    0.63
+   ],
+   "dagger": [
+    0.42,
+    0.63
+   ],
+   "constitution": [
+    0.92,
+    0.63
+   ],
+   "dodge": [
+    0.58,
+    0.63
+   ],
+   "feint": [
+    2.43,
+    0.63
+   ],
+   "slash": [
+    0.0,
+    0.63
+   ],
+   "strike": [
+    0.0,
+    0.63
+   ],
+   "parry": [
+    3.08,
+    0.63
+   ],
+   "strength": [
+    4.02,
+    0.64
+   ],
+   "disarm": [
+    0.37,
+    0.63
+   ]
+  }
+ },
+ "HERK GREENSTONE": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "normal",
+  "base_win": 0.564,
+  "next": [
+   "war_flail",
+   "war_flail",
+   "war_flail"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Train now"
+   ],
+   [
+    "Parry",
+    "Train now"
+   ],
+   [
+    "Parry",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "war_flail": [
+    5.15,
+    0.62
+   ],
+   "bash": [
+    0.93,
+    0.64
+   ],
+   "initiative": [
+    0.5,
+    0.64
+   ],
+   "dexterity": [
+    1.85,
+    0.64
+   ],
+   "constitution": [
+    0.82,
+    0.64
+   ],
+   "intelligence": [
+    0.0,
+    0.64
+   ],
+   "parry": [
+    3.78,
+    0.63
+   ],
+   "feint": [
+    0.4,
+    0.64
+   ],
+   "sweep": [
+    0.22,
+    0.64
+   ],
+   "riposte": [
+    0.93,
+    0.64
+   ],
+   "strength": [
+    1.67,
+    0.64
+   ],
+   "disarm": [
+    0.13,
+    0.64
+   ],
+   "acrobatics": [
+    0.15,
+    0.64
+   ],
+   "target_shield": [
+    0.67,
+    0.64
+   ]
+  }
+ },
+ "MIDNITE GRIND": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "veteran",
+  "base_win": 0.339,
+  "next": [
+   "charge",
+   "charge",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Acrobatics",
+    "Low value: better uses exist"
+   ],
+   [
+    "Javelin (main weapon)",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Already maxed: this session does nothing"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    4.1,
+    0.62
+   ],
+   "dexterity": [
+    1.9,
+    0.62
+   ],
+   "javelin": [
+    3.13,
+    0.62
+   ],
+   "strike": [
+    0.38,
+    0.61
+   ],
+   "dagger": [
+    -0.03,
+    0.61
+   ],
+   "constitution": [
+    0.93,
+    0.62
+   ],
+   "intelligence": [
+    0.08,
+    0.61
+   ],
+   "feint": [
+    2.28,
+    0.62
+   ],
+   "parry": [
+    0.17,
+    0.61
+   ],
+   "sweep": [
+    0.85,
+    0.61
+   ],
+   "dodge": [
+    0.32,
+    0.61
+   ],
+   "slash": [
+    0.0,
+    0.61
+   ],
+   "acrobatics": [
+    0.33,
+    0.61
+   ],
+   "strength": [
+    1.68,
+    0.62
+   ]
+  }
+ },
+ "RUUBOLM KRASK": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "elite",
+  "base_win": 0.542,
+  "next": [
+   "bash",
+   "bash",
+   "constitution"
+  ],
+  "queue_now": [
+   [
+    "Battle Flail (main weapon)",
+    "Worth it"
+   ],
+   [
+    "Battle Flail (main weapon)",
+    "Worth it"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "battle_flail": [
+    2.77,
+    0.64
+   ],
+   "bash": [
+    1.82,
+    0.64
+   ],
+   "initiative": [
+    -0.6,
+    0.64
+   ],
+   "feint": [
+    1.18,
+    0.64
+   ],
+   "sweep": [
+    0.18,
+    0.64
+   ],
+   "constitution": [
+    1.27,
+    0.64
+   ],
+   "intelligence": [
+    0.0,
+    0.64
+   ],
+   "dexterity": [
+    1.47,
+    0.64
+   ],
+   "disarm": [
+    0.05,
+    0.64
+   ],
+   "strength": [
+    0.92,
+    0.64
+   ],
+   "acrobatics": [
+    0.07,
+    0.64
+   ],
+   "target_shield": [
+    0.23,
+    0.64
+   ],
+   "presence": [
+    -0.07,
+    0.64
+   ],
+   "brawl": [
+    0.17,
+    0.64
+   ]
+  }
+ },
+ "SANTA'S LIL HELPER": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "normal",
+  "base_win": 0.465,
+  "next": [
+   "scimitar",
+   "scimitar",
+   "scimitar"
+  ],
+  "queue_now": [
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ],
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ],
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "scimitar": [
+    8.22,
+    0.63
+   ],
+   "initiative": [
+    1.27,
+    0.64
+   ],
+   "charge": [
+    2.48,
+    0.64
+   ],
+   "cleave": [
+    2.58,
+    0.64
+   ],
+   "slash": [
+    -0.1,
+    0.64
+   ],
+   "intelligence": [
+    -0.05,
+    0.64
+   ],
+   "dexterity": [
+    2.83,
+    0.64
+   ],
+   "parry": [
+    4.25,
+    0.64
+   ],
+   "riposte": [
+    0.6,
+    0.64
+   ],
+   "constitution": [
+    1.35,
+    0.64
+   ],
+   "feint": [
+    1.33,
+    0.64
+   ],
+   "strength": [
+    3.0,
+    0.64
+   ],
+   "disarm": [
+    -0.05,
+    0.64
+   ],
+   "acrobatics": [
+    0.03,
+    0.64
+   ]
+  }
+ },
+ "TI STEELE": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "elite",
+  "base_win": 0.646,
+  "next": [
+   "charge",
+   "charge",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Acrobatics",
+    "Low value: better uses exist"
+   ],
+   [
+    "Acrobatics",
+    "Low value: better uses exist"
+   ],
+   [
+    "Acrobatics",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    2.3,
+    0.61
+   ],
+   "cleave": [
+    1.53,
+    0.61
+   ],
+   "dexterity": [
+    1.13,
+    0.61
+   ],
+   "constitution": [
+    1.4,
+    0.61
+   ],
+   "intelligence": [
+    0.13,
+    0.62
+   ],
+   "strength": [
+    1.58,
+    0.61
+   ],
+   "disarm": [
+    0.35,
+    0.62
+   ],
+   "acrobatics": [
+    0.18,
+    0.62
+   ],
+   "dodge": [
+    0.0,
+    0.62
+   ],
+   "presence": [
+    -0.02,
+    0.62
+   ],
+   "lunge": [
+    0.0,
+    0.62
+   ],
+   "brawl": [
+    0.07,
+    0.62
+   ]
+  }
+ },
+ "VEX STORMRAGE": {
+  "team": "VESTIAN RENEGADES",
+  "arena": "normal",
+  "base_win": 0.307,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    1.37,
+    0.6
+   ],
+   "dexterity": [
+    0.88,
+    0.6
+   ],
+   "slash": [
+    0.08,
+    0.6
+   ],
+   "constitution": [
+    0.83,
+    0.6
+   ],
+   "initiative": [
+    -0.67,
+    0.59
+   ],
+   "strike": [
+    0.28,
+    0.6
+   ],
+   "intelligence": [
+    0.0,
+    0.6
+   ],
+   "strength": [
+    2.45,
+    0.61
+   ],
+   "feint": [
+    0.67,
+    0.6
+   ],
+   "disarm": [
+    0.17,
+    0.6
+   ],
+   "acrobatics": [
+    0.02,
+    0.6
+   ],
+   "target_shield": [
+    0.23,
+    0.6
+   ],
+   "presence": [
+    -0.03,
+    0.6
+   ],
+   "brawl": [
+    0.08,
+    0.6
+   ]
+  }
+ },
+ "BRAHM STONEMANTLE": {
+  "team": "LAST COMMAND",
+  "arena": "normal",
+  "base_win": 0.605,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Cleave",
+    "Train now"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "great_axe": [
+    2.85,
+    0.62
+   ],
+   "dexterity": [
+    1.1,
+    0.63
+   ],
+   "slash": [
+    0.13,
+    0.63
+   ],
+   "constitution": [
+    1.13,
+    0.63
+   ],
+   "feint": [
+    0.48,
+    0.63
+   ],
+   "cleave": [
+    4.72,
+    0.61
+   ],
+   "parry": [
+    1.27,
+    0.63
+   ],
+   "strength": [
+    2.92,
+    0.62
+   ],
+   "riposte": [
+    0.72,
+    0.63
+   ],
+   "intelligence": [
+    0.0,
+    0.63
+   ],
+   "disarm": [
+    0.1,
+    0.63
+   ],
+   "acrobatics": [
+    0.05,
+    0.63
+   ],
+   "tower_shield": [
+    0.5,
+    0.63
+   ],
+   "presence": [
+    -0.07,
+    0.63
+   ]
+  }
+ },
+ "CRITICAL MASS": {
+  "team": "LAST COMMAND",
+  "arena": "elite",
+  "base_win": 0.961,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "feint"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Train now"
+   ],
+   [
+    "Bash",
+    "Worth it"
+   ],
+   [
+    "Riposte",
+    "Already maxed: this session does nothing"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    -0.08,
+    0.25
+   ],
+   "feint": [
+    0.33,
+    0.24
+   ],
+   "sweep": [
+    0.08,
+    0.25
+   ],
+   "parry": [
+    0.72,
+    0.23
+   ],
+   "dexterity": [
+    0.52,
+    0.23
+   ],
+   "bash": [
+    0.4,
+    0.24
+   ],
+   "disarm": [
+    0.05,
+    0.25
+   ],
+   "acrobatics": [
+    0.05,
+    0.25
+   ],
+   "strength": [
+    0.17,
+    0.25
+   ],
+   "presence": [
+    0.0,
+    0.25
+   ],
+   "intelligence": [
+    0.0,
+    0.25
+   ],
+   "brawl": [
+    0.23,
+    0.24
+   ],
+   "target_shield": [
+    0.25,
+    0.24
+   ]
+  }
+ },
+ "DAIN IRONFOOT": {
+  "team": "LAST COMMAND",
+  "arena": "veteran",
+  "base_win": 0.626,
+  "next": [
+   "cleave",
+   "cleave",
+   "cleave"
+  ],
+  "queue_now": [
+   [
+    "Slash",
+    "Low value: better uses exist"
+   ],
+   [
+    "Slash",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    -1.81,
+    0.63
+   ],
+   "charge": [
+    1.9,
+    0.62
+   ],
+   "cleave": [
+    2.73,
+    0.61
+   ],
+   "slash": [
+    0.33,
+    0.62
+   ],
+   "strike": [
+    0.47,
+    0.62
+   ],
+   "constitution": [
+    1.2,
+    0.62
+   ],
+   "dexterity": [
+    0.53,
+    0.62
+   ],
+   "feint": [
+    1.15,
+    0.62
+   ],
+   "intelligence": [
+    0.0,
+    0.62
+   ],
+   "parry": [
+    1.55,
+    0.62
+   ],
+   "strength": [
+    1.71,
+    0.62
+   ],
+   "disarm": [
+    0.07,
+    0.62
+   ],
+   "acrobatics": [
+    0.02,
+    0.62
+   ],
+   "presence": [
+    -0.02,
+    0.62
+   ]
+  }
+ },
+ "JACK ACTION": {
+  "team": "LAST COMMAND",
+  "arena": "veteran",
+  "base_win": 0.323,
+  "next": [
+   "charge",
+   "short_spear",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    2.47,
+    0.61
+   ],
+   "short_spear": [
+    5.55,
+    0.62
+   ],
+   "dexterity": [
+    1.6,
+    0.61
+   ],
+   "intelligence": [
+    0.1,
+    0.6
+   ],
+   "constitution": [
+    1.37,
+    0.61
+   ],
+   "initiative": [
+    0.22,
+    0.6
+   ],
+   "feint": [
+    1.43,
+    0.61
+   ],
+   "sweep": [
+    0.82,
+    0.61
+   ],
+   "strike": [
+    0.2,
+    0.6
+   ],
+   "dodge": [
+    0.77,
+    0.61
+   ],
+   "parry": [
+    0.5,
+    0.61
+   ],
+   "disarm": [
+    0.28,
+    0.6
+   ],
+   "strength": [
+    2.13,
+    0.61
+   ],
+   "riposte": [
+    0.08,
+    0.6
+   ]
+  }
+ },
+ "LORD SULSETGOTE": {
+  "team": "LAST COMMAND",
+  "arena": "normal",
+  "base_win": 0.402,
+  "next": [
+   "short_sword",
+   "dexterity",
+   "short_sword"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Worth it"
+   ],
+   [
+    "Initiative",
+    "Worth it"
+   ],
+   [
+    "Initiative",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "short_sword": [
+    5.78,
+    0.64
+   ],
+   "charge": [
+    0.95,
+    0.64
+   ],
+   "initiative": [
+    1.23,
+    0.64
+   ],
+   "dexterity": [
+    2.7,
+    0.64
+   ],
+   "slash": [
+    0.0,
+    0.63
+   ],
+   "strike": [
+    0.55,
+    0.63
+   ],
+   "intelligence": [
+    0.23,
+    0.63
+   ],
+   "constitution": [
+    0.52,
+    0.63
+   ],
+   "feint": [
+    0.88,
+    0.63
+   ],
+   "parry": [
+    2.63,
+    0.64
+   ],
+   "riposte": [
+    0.57,
+    0.63
+   ],
+   "strength": [
+    2.07,
+    0.64
+   ],
+   "disarm": [
+    0.37,
+    0.63
+   ],
+   "acrobatics": [
+    0.07,
+    0.63
+   ]
+  }
+ },
+ "TAINTED ANGEL": {
+  "team": "LAST COMMAND",
+  "arena": "normal",
+  "base_win": 0.482,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ]
+  ],
+  "wasted": [
+   [
+    "stiletto",
+    1
+   ]
+  ],
+  "measured": {
+   "scimitar": [
+    7.97,
+    0.63
+   ],
+   "dexterity": [
+    4.72,
+    0.64
+   ],
+   "charge": [
+    3.87,
+    0.64
+   ],
+   "cleave": [
+    2.3,
+    0.64
+   ],
+   "acrobatics": [
+    0.85,
+    0.65
+   ],
+   "slash": [
+    0.68,
+    0.65
+   ],
+   "initiative": [
+    2.92,
+    0.64
+   ],
+   "dagger": [
+    1.73,
+    0.65
+   ],
+   "constitution": [
+    1.28,
+    0.65
+   ],
+   "dodge": [
+    1.43,
+    0.65
+   ],
+   "intelligence": [
+    0.43,
+    0.65
+   ],
+   "feint": [
+    2.63,
+    0.64
+   ],
+   "lunge": [
+    0.98,
+    0.65
+   ],
+   "parry": [
+    1.88,
+    0.65
+   ]
+  }
+ },
+ "THE MANIMAL": {
+  "team": "LAST COMMAND",
+  "arena": "normal",
+  "base_win": 0.593,
+  "next": [
+   "boar_spear",
+   "boar_spear",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [
+   [
+    "javelin",
+    1
+   ]
+  ],
+  "measured": {
+   "boar_spear": [
+    5.6,
+    0.61
+   ],
+   "charge": [
+    2.45,
+    0.63
+   ],
+   "strike": [
+    0.63,
+    0.63
+   ],
+   "initiative": [
+    0.3,
+    0.63
+   ],
+   "dexterity": [
+    1.2,
+    0.63
+   ],
+   "parry": [
+    2.47,
+    0.63
+   ],
+   "constitution": [
+    0.5,
+    0.63
+   ],
+   "intelligence": [
+    -0.05,
+    0.63
+   ],
+   "sweep": [
+    0.33,
+    0.63
+   ],
+   "feint": [
+    0.45,
+    0.63
+   ],
+   "riposte": [
+    0.12,
+    0.63
+   ],
+   "strength": [
+    1.47,
+    0.63
+   ],
+   "disarm": [
+    0.42,
+    0.63
+   ],
+   "acrobatics": [
+    0.0,
+    0.63
+   ]
+  }
+ },
+ "VASHIRA VESPER": {
+  "team": "LAST COMMAND",
+  "arena": "normal",
+  "base_win": 0.345,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Bash",
+    "Worth it"
+   ],
+   [
+    "Bash",
+    "Worth it"
+   ],
+   [
+    "Bash",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "war_hammer": [
+    4.37,
+    0.63
+   ],
+   "initiative": [
+    -0.43,
+    0.61
+   ],
+   "dexterity": [
+    1.47,
+    0.62
+   ],
+   "intelligence": [
+    0.0,
+    0.61
+   ],
+   "constitution": [
+    1.07,
+    0.62
+   ],
+   "bash": [
+    2.87,
+    0.62
+   ],
+   "feint": [
+    0.58,
+    0.62
+   ],
+   "parry": [
+    1.77,
+    0.62
+   ],
+   "strength": [
+    3.25,
+    0.62
+   ],
+   "disarm": [
+    0.03,
+    0.61
+   ],
+   "acrobatics": [
+    0.0,
+    0.61
+   ],
+   "target_shield": [
+    0.65,
+    0.62
+   ],
+   "presence": [
+    -0.02,
+    0.61
+   ],
+   "brawl": [
+    0.08,
+    0.61
+   ]
+  }
+ },
+ "DANXEN WORGAR": {
+  "team": "SILENT RAGE",
+  "arena": "elite",
+  "base_win": 0.204,
+  "next": [
+   "charge",
+   "charge",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    2.87,
+    0.54
+   ],
+   "long_spear": [
+    5.25,
+    0.56
+   ],
+   "dexterity": [
+    1.42,
+    0.53
+   ],
+   "acrobatics": [
+    0.45,
+    0.52
+   ],
+   "intelligence": [
+    0.0,
+    0.52
+   ],
+   "constitution": [
+    0.6,
+    0.53
+   ],
+   "initiative": [
+    0.93,
+    0.53
+   ],
+   "parry": [
+    0.38,
+    0.52
+   ],
+   "sweep": [
+    1.43,
+    0.53
+   ],
+   "strike": [
+    0.38,
+    0.52
+   ],
+   "disarm": [
+    0.23,
+    0.52
+   ],
+   "strength": [
+    0.63,
+    0.53
+   ],
+   "riposte": [
+    0.03,
+    0.52
+   ],
+   "dodge": [
+    0.98,
+    0.53
+   ]
+  }
+ },
+ "FINN BLOODMACE": {
+  "team": "SILENT RAGE",
+  "arena": "normal",
+  "base_win": 0.433,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "dexterity"
+  ],
+  "queue_now": [
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ],
+   [
+    "Bash",
+    "Already maxed: this session does nothing"
+   ],
+   [
+    "Riposte",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "dexterity": [
+    2.55,
+    0.64
+   ],
+   "initiative": [
+    1.92,
+    0.64
+   ],
+   "constitution": [
+    1.37,
+    0.64
+   ],
+   "feint": [
+    0.83,
+    0.64
+   ],
+   "parry": [
+    1.5,
+    0.64
+   ],
+   "strength": [
+    1.98,
+    0.64
+   ],
+   "riposte": [
+    0.25,
+    0.64
+   ],
+   "disarm": [
+    0.15,
+    0.64
+   ],
+   "intelligence": [
+    0.02,
+    0.64
+   ],
+   "acrobatics": [
+    0.02,
+    0.64
+   ],
+   "target_shield": [
+    0.53,
+    0.64
+   ],
+   "presence": [
+    -0.12,
+    0.64
+   ],
+   "brawl": [
+    0.1,
+    0.64
+   ]
+  }
+ },
+ "HONG KONG PHOOEY": {
+  "team": "SILENT RAGE",
+  "arena": "normal",
+  "base_win": 0.324,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    0.6,
+    0.61
+   ],
+   "war_hammer": [
+    3.83,
+    0.62
+   ],
+   "strength": [
+    1.73,
+    0.61
+   ],
+   "dexterity": [
+    2.47,
+    0.61
+   ],
+   "constitution": [
+    0.68,
+    0.61
+   ],
+   "intelligence": [
+    0.0,
+    0.6
+   ],
+   "feint": [
+    0.13,
+    0.6
+   ],
+   "parry": [
+    4.15,
+    0.62
+   ],
+   "bash": [
+    3.53,
+    0.62
+   ],
+   "riposte": [
+    0.53,
+    0.61
+   ],
+   "disarm": [
+    0.02,
+    0.6
+   ],
+   "acrobatics": [
+    0.1,
+    0.6
+   ],
+   "target_shield": [
+    0.73,
+    0.61
+   ],
+   "presence": [
+    -0.03,
+    0.6
+   ]
+  }
+ },
+ "KIK TRACEE": {
+  "team": "SILENT RAGE",
+  "arena": "veteran",
+  "base_win": 0.388,
+  "next": [
+   "charge",
+   "charge",
+   "charge"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    3.22,
+    0.64
+   ],
+   "boar_spear": [
+    6.13,
+    0.64
+   ],
+   "strike": [
+    0.97,
+    0.63
+   ],
+   "intelligence": [
+    0.0,
+    0.63
+   ],
+   "initiative": [
+    -1.43,
+    0.62
+   ],
+   "dexterity": [
+    1.43,
+    0.63
+   ],
+   "constitution": [
+    1.65,
+    0.63
+   ],
+   "feint": [
+    1.57,
+    0.63
+   ],
+   "sweep": [
+    0.55,
+    0.63
+   ],
+   "strength": [
+    2.83,
+    0.64
+   ],
+   "acrobatics": [
+    0.07,
+    0.63
+   ],
+   "disarm": [
+    0.35,
+    0.63
+   ],
+   "dodge": [
+    0.08,
+    0.63
+   ],
+   "presence": [
+    0.0,
+    0.63
+   ]
+  }
+ },
+ "MENTALLY YOURS": {
+  "team": "SILENT RAGE",
+  "arena": "normal",
+  "base_win": 0.332,
+  "next": [
+   "epee",
+   "epee",
+   "epee"
+  ],
+  "queue_now": [
+   [
+    "Epee (main weapon)",
+    "Train now"
+   ],
+   [
+    "Epee (main weapon)",
+    "Train now"
+   ],
+   [
+    "Epee (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "epee": [
+    8.58,
+    0.63
+   ],
+   "charge": [
+    2.67,
+    0.62
+   ],
+   "dexterity": [
+    3.2,
+    0.62
+   ],
+   "slash": [
+    0.18,
+    0.61
+   ],
+   "strike": [
+    0.42,
+    0.61
+   ],
+   "initiative": [
+    2.23,
+    0.62
+   ],
+   "intelligence": [
+    0.0,
+    0.61
+   ],
+   "parry": [
+    1.95,
+    0.62
+   ],
+   "constitution": [
+    1.45,
+    0.61
+   ],
+   "feint": [
+    1.62,
+    0.61
+   ],
+   "disarm": [
+    0.47,
+    0.61
+   ],
+   "riposte": [
+    0.78,
+    0.61
+   ],
+   "acrobatics": [
+    0.33,
+    0.61
+   ],
+   "strength": [
+    2.8,
+    0.62
+   ]
+  }
+ },
+ "SAKKRAD": {
+  "team": "SILENT RAGE",
+  "arena": "veteran",
+  "base_win": 0.444,
+  "next": [
+   "charge",
+   "charge",
+   "dexterity"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "dexterity": [
+    2.2,
+    0.64
+   ],
+   "charge": [
+    2.75,
+    0.64
+   ],
+   "slash": [
+    0.15,
+    0.64
+   ],
+   "initiative": [
+    0.97,
+    0.64
+   ],
+   "constitution": [
+    1.25,
+    0.64
+   ],
+   "acrobatics": [
+    0.03,
+    0.64
+   ],
+   "feint": [
+    1.73,
+    0.64
+   ],
+   "dodge": [
+    0.17,
+    0.64
+   ],
+   "disarm": [
+    0.43,
+    0.64
+   ],
+   "strike": [
+    0.23,
+    0.64
+   ],
+   "parry": [
+    1.43,
+    0.64
+   ],
+   "intelligence": [
+    0.15,
+    0.64
+   ],
+   "strength": [
+    1.47,
+    0.64
+   ],
+   "riposte": [
+    0.5,
+    0.64
+   ]
+  }
+ },
+ "SPONGE GOLEM": {
+  "team": "SILENT RAGE",
+  "arena": "normal",
+  "base_win": 0.467,
+  "next": [
+   "dexterity",
+   "dexterity",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ],
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ],
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    1.08,
+    0.64
+   ],
+   "war_flail": [
+    4.85,
+    0.64
+   ],
+   "dexterity": [
+    3.1,
+    0.64
+   ],
+   "intelligence": [
+    0.02,
+    0.64
+   ],
+   "constitution": [
+    0.97,
+    0.64
+   ],
+   "feint": [
+    0.18,
+    0.64
+   ],
+   "sweep": [
+    0.3,
+    0.64
+   ],
+   "parry": [
+    4.72,
+    0.64
+   ],
+   "riposte": [
+    0.8,
+    0.64
+   ],
+   "bash": [
+    1.67,
+    0.64
+   ],
+   "strength": [
+    2.92,
+    0.64
+   ],
+   "disarm": [
+    0.15,
+    0.64
+   ],
+   "acrobatics": [
+    0.03,
+    0.64
+   ],
+   "target_shield": [
+    0.93,
+    0.64
+   ]
+  }
+ },
+ "V'SHNAUK": {
+  "team": "SILENT RAGE",
+  "arena": "normal",
+  "base_win": 0.334,
+  "next": [
+   "war_flail",
+   "war_flail",
+   "war_flail"
+  ],
+  "queue_now": [
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ],
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ],
+   [
+    "War Flail (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "war_flail": [
+    4.85,
+    0.62
+   ],
+   "initiative": [
+    0.2,
+    0.61
+   ],
+   "intelligence": [
+    0.0,
+    0.61
+   ],
+   "bash": [
+    0.65,
+    0.61
+   ],
+   "dexterity": [
+    2.03,
+    0.62
+   ],
+   "constitution": [
+    1.57,
+    0.62
+   ],
+   "parry": [
+    4.75,
+    0.62
+   ],
+   "feint": [
+    0.73,
+    0.61
+   ],
+   "sweep": [
+    0.1,
+    0.61
+   ],
+   "strength": [
+    2.5,
+    0.62
+   ],
+   "riposte": [
+    1.2,
+    0.61
+   ],
+   "disarm": [
+    0.12,
+    0.61
+   ],
+   "acrobatics": [
+    0.05,
+    0.61
+   ],
+   "target_shield": [
+    0.47,
+    0.61
+   ]
+  }
+ },
+ "ABSOLUTION": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "veteran",
+  "base_win": 0.3,
+  "next": [
+   "charge",
+   "dagger",
+   "dexterity"
+  ],
+  "queue_now": [
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [
+   [
+    "parry",
+    3
+   ]
+  ],
+  "measured": {
+   "dagger": [
+    7.15,
+    0.62
+   ],
+   "dodge": [
+    1.5,
+    0.6
+   ],
+   "dexterity": [
+    2.55,
+    0.6
+   ],
+   "charge": [
+    3.2,
+    0.61
+   ],
+   "acrobatics": [
+    1.32,
+    0.6
+   ],
+   "slash": [
+    0.58,
+    0.59
+   ],
+   "strike": [
+    0.57,
+    0.59
+   ],
+   "initiative": [
+    1.43,
+    0.6
+   ],
+   "intelligence": [
+    0.1,
+    0.59
+   ],
+   "constitution": [
+    1.0,
+    0.6
+   ],
+   "feint": [
+    1.8,
+    0.6
+   ],
+   "lunge": [
+    0.87,
+    0.6
+   ],
+   "disarm": [
+    0.73,
+    0.6
+   ],
+   "strength": [
+    1.63,
+    0.6
+   ]
+  }
+ },
+ "FENGAR": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "normal",
+  "base_win": 0.207,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Battle Axe (main weapon)",
+    "Train now"
+   ],
+   [
+    "Battle Axe (main weapon)",
+    "Train now"
+   ],
+   [
+    "Initiative",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "battle_axe": [
+    5.75,
+    0.56
+   ],
+   "strength": [
+    3.47,
+    0.55
+   ],
+   "cleave": [
+    1.35,
+    0.53
+   ],
+   "slash": [
+    0.0,
+    0.52
+   ],
+   "constitution": [
+    0.58,
+    0.53
+   ],
+   "initiative": [
+    0.5,
+    0.53
+   ],
+   "dexterity": [
+    1.57,
+    0.54
+   ],
+   "parry": [
+    3.15,
+    0.55
+   ],
+   "intelligence": [
+    0.0,
+    0.52
+   ],
+   "feint": [
+    0.68,
+    0.53
+   ],
+   "riposte": [
+    1.88,
+    0.54
+   ],
+   "disarm": [
+    0.22,
+    0.53
+   ],
+   "acrobatics": [
+    0.03,
+    0.52
+   ],
+   "target_shield": [
+    0.65,
+    0.53
+   ]
+  }
+ },
+ "HERESY": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "veteran",
+  "base_win": 0.225,
+  "next": [
+   "charge",
+   "charge",
+   "dexterity"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    2.78,
+    0.56
+   ],
+   "dexterity": [
+    2.42,
+    0.56
+   ],
+   "long_spear": [
+    2.12,
+    0.56
+   ],
+   "acrobatics": [
+    0.8,
+    0.55
+   ],
+   "strike": [
+    0.6,
+    0.54
+   ],
+   "dodge": [
+    1.2,
+    0.55
+   ],
+   "intelligence": [
+    0.03,
+    0.54
+   ],
+   "constitution": [
+    0.9,
+    0.55
+   ],
+   "feint": [
+    1.38,
+    0.55
+   ],
+   "sweep": [
+    1.23,
+    0.55
+   ],
+   "disarm": [
+    0.87,
+    0.55
+   ],
+   "strength": [
+    1.5,
+    0.55
+   ],
+   "parry": [
+    0.47,
+    0.54
+   ],
+   "lunge": [
+    0.87,
+    0.55
+   ]
+  }
+ },
+ "REN HOEK": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "normal",
+  "base_win": 0.502,
+  "next": [
+   "strength",
+   "short_sword",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Short Sword (main weapon)",
+    "Train now"
+   ],
+   [
+    "Short Sword (main weapon)",
+    "Train now"
+   ],
+   [
+    "Parry",
+    "Worth it"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    -0.62,
+    0.65
+   ],
+   "short_sword": [
+    6.25,
+    0.63
+   ],
+   "charge": [
+    0.88,
+    0.65
+   ],
+   "dexterity": [
+    2.32,
+    0.64
+   ],
+   "slash": [
+    -0.03,
+    0.65
+   ],
+   "intelligence": [
+    0.35,
+    0.65
+   ],
+   "constitution": [
+    1.27,
+    0.65
+   ],
+   "strike": [
+    0.75,
+    0.65
+   ],
+   "feint": [
+    0.52,
+    0.65
+   ],
+   "parry": [
+    3.92,
+    0.64
+   ],
+   "strength": [
+    2.98,
+    0.64
+   ],
+   "riposte": [
+    0.55,
+    0.65
+   ],
+   "disarm": [
+    -0.1,
+    0.65
+   ],
+   "acrobatics": [
+    0.03,
+    0.65
+   ]
+  }
+ },
+ "SALVATION": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "veteran",
+  "base_win": 0.22,
+  "next": [
+   "riposte",
+   "riposte",
+   "riposte"
+  ],
+  "queue_now": [
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ],
+   [
+    "Parry",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "initiative": [
+    0.22,
+    0.54
+   ],
+   "battle_axe": [
+    6.45,
+    0.58
+   ],
+   "cleave": [
+    1.38,
+    0.55
+   ],
+   "dexterity": [
+    2.5,
+    0.55
+   ],
+   "riposte": [
+    12.22,
+    0.59
+   ],
+   "slash": [
+    -0.4,
+    0.53
+   ],
+   "intelligence": [
+    -0.02,
+    0.53
+   ],
+   "constitution": [
+    1.1,
+    0.54
+   ],
+   "parry": [
+    4.5,
+    0.57
+   ],
+   "strength": [
+    2.8,
+    0.56
+   ],
+   "disarm": [
+    0.05,
+    0.54
+   ],
+   "feint": [
+    0.8,
+    0.54
+   ],
+   "acrobatics": [
+    0.07,
+    0.54
+   ],
+   "presence": [
+    -0.15,
+    0.53
+   ]
+  }
+ },
+ "SHELOB TIMORO": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "normal",
+  "base_win": 0.364,
+  "next": [
+   "boar_spear",
+   "charge",
+   "boar_spear"
+  ],
+  "queue_now": [
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ],
+   [
+    "Boar Spear (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    3.08,
+    0.63
+   ],
+   "boar_spear": [
+    6.62,
+    0.63
+   ],
+   "dexterity": [
+    2.13,
+    0.63
+   ],
+   "acrobatics": [
+    0.95,
+    0.62
+   ],
+   "intelligence": [
+    0.02,
+    0.62
+   ],
+   "initiative": [
+    1.82,
+    0.63
+   ],
+   "dodge": [
+    1.08,
+    0.62
+   ],
+   "constitution": [
+    0.72,
+    0.62
+   ],
+   "feint": [
+    0.88,
+    0.62
+   ],
+   "sweep": [
+    0.8,
+    0.62
+   ],
+   "strike": [
+    0.15,
+    0.62
+   ],
+   "lunge": [
+    0.63,
+    0.62
+   ],
+   "disarm": [
+    0.65,
+    0.62
+   ],
+   "strength": [
+    2.33,
+    0.63
+   ]
+  }
+ },
+ "SLIK TOXIK": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "veteran",
+  "base_win": 0.7,
+  "next": [
+   "strength",
+   "strength",
+   "strength"
+  ],
+  "queue_now": [
+   [
+    "Strike",
+    "Low value: better uses exist"
+   ],
+   [
+    "Strike",
+    "Low value: better uses exist"
+   ],
+   [
+    "Strike",
+    "Low value: better uses exist"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "charge": [
+    1.43,
+    0.58
+   ],
+   "dexterity": [
+    0.7,
+    0.59
+   ],
+   "slash": [
+    0.17,
+    0.59
+   ],
+   "constitution": [
+    0.45,
+    0.59
+   ],
+   "feint": [
+    0.83,
+    0.59
+   ],
+   "strike": [
+    0.03,
+    0.59
+   ],
+   "intelligence": [
+    -0.02,
+    0.59
+   ],
+   "strength": [
+    2.57,
+    0.58
+   ],
+   "disarm": [
+    0.05,
+    0.59
+   ],
+   "acrobatics": [
+    0.03,
+    0.59
+   ],
+   "target_shield": [
+    0.15,
+    0.59
+   ],
+   "presence": [
+    -0.07,
+    0.59
+   ],
+   "brawl": [
+    0.33,
+    0.59
+   ]
+  }
+ },
+ "THADION": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "normal",
+  "base_win": 0.43,
+  "next": [
+   "javelin",
+   "javelin",
+   "javelin"
+  ],
+  "queue_now": [
+   [
+    "Javelin (main weapon)",
+    "Train now"
+   ],
+   [
+    "Javelin (main weapon)",
+    "Train now"
+   ],
+   [
+    "Javelin (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "javelin": [
+    8.7,
+    0.64
+   ],
+   "charge": [
+    4.23,
+    0.64
+   ],
+   "intelligence": [
+    0.2,
+    0.64
+   ],
+   "parry": [
+    1.87,
+    0.64
+   ],
+   "dexterity": [
+    2.43,
+    0.64
+   ],
+   "dagger": [
+    1.67,
+    0.64
+   ],
+   "strike": [
+    0.37,
+    0.64
+   ],
+   "initiative": [
+    2.33,
+    0.64
+   ],
+   "constitution": [
+    2.05,
+    0.64
+   ],
+   "feint": [
+    1.47,
+    0.64
+   ],
+   "sweep": [
+    1.55,
+    0.64
+   ],
+   "riposte": [
+    0.42,
+    0.64
+   ],
+   "slash": [
+    0.0,
+    0.64
+   ],
+   "acrobatics": [
+    0.22,
+    0.64
+   ]
+  }
+ },
+ "THUNDER SEVEN": {
+  "team": "ORCLAND RAIDERS",
+  "arena": "normal",
+  "base_win": 0.448,
+  "next": [
+   "scimitar",
+   "scimitar",
+   "scimitar"
+  ],
+  "queue_now": [
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ],
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ],
+   [
+    "Scimitar (main weapon)",
+    "Train now"
+   ]
+  ],
+  "wasted": [],
+  "measured": {
+   "scimitar": [
+    9.07,
+    0.63
+   ],
+   "dexterity": [
+    2.97,
+    0.64
+   ],
+   "initiative": [
+    1.88,
+    0.64
+   ],
+   "charge": [
+    3.18,
+    0.64
+   ],
+   "cleave": [
+    2.52,
+    0.64
+   ],
+   "acrobatics": [
+    0.37,
+    0.64
+   ],
+   "slash": [
+    0.28,
+    0.64
+   ],
+   "intelligence": [
+    0.23,
+    0.64
+   ],
+   "constitution": [
+    1.5,
+    0.64
+   ],
+   "dodge": [
+    0.58,
+    0.64
+   ],
+   "feint": [
+    2.23,
+    0.64
+   ],
+   "lunge": [
+    0.82,
+    0.64
+   ],
+   "parry": [
+    2.72,
+    0.64
+   ],
+   "strength": [
+    3.0,
+    0.64
+   ]
+  }
+ }
+}

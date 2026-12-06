@@ -1,0 +1,961 @@
+{
+ "races": {
+  "Human": {
+   "hp_bonus": 0,
+   "damage_bonus": 1,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 0,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 0,
+   "dodge_bonus": 3,
+   "dodge_penalty": 0,
+   "parry_bonus": 3,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "trains_stats_faster",
+    "fewer_perms"
+   ],
+   "preferred_weapons": [],
+   "weak_weapons": [],
+   "description": "The adaptable everyman. No extreme strengths or weaknesses, but supremely adaptable. Humans train attributes more easily and suffer fewer permanent injuries."
+  },
+  "Half-Orc": {
+   "hp_bonus": 6,
+   "damage_bonus": 5,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 0,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": -2,
+   "dodge_bonus": 0,
+   "dodge_penalty": 3,
+   "parry_bonus": 0,
+   "parry_penalty": 2,
+   "tiers": {
+    "dex_attack_rate_tiers": {
+     "15": 3,
+     "18": 4,
+     "22": 5
+    },
+    "dex_initiative_tiers": {
+     "15": 1,
+     "18": 3,
+     "22": 4
+    },
+    "dex_dodge_tiers": {
+     "15": 2,
+     "18": 3,
+     "22": 5
+    },
+    "dex_parry_tiers": {
+     "15": 2,
+     "18": 2,
+     "22": 4
+    }
+   },
+   "flags": [],
+   "preferred_weapons": [
+    "War Flail",
+    "Great Axe",
+    "Great Sword",
+    "War Hammer",
+    "Battle Flail",
+    "Halberd",
+    "Great Pick",
+    "Tower Shield"
+   ],
+   "weak_weapons": [],
+   "description": "Pure brute force. Devastating damage and high durability, but slow, clumsy, and easy to outmaneuver. DEX investment unlocks penalties."
+  },
+  "Halfling": {
+   "hp_bonus": 0,
+   "damage_bonus": 1,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 4,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 16,
+   "dodge_bonus": 7,
+   "dodge_penalty": 0,
+   "parry_bonus": 0,
+   "parry_penalty": 3,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "martial_combat_bonus"
+   ],
+   "preferred_weapons": [
+    "Short Sword",
+    "Stiletto",
+    "Hatchet",
+    "Quarterstaff",
+    "Javelin",
+    "Bladed Flail",
+    "Hammer"
+   ],
+   "weak_weapons": [
+    "Maul",
+    "Great Axe",
+    "Great Sword",
+    "Halberd",
+    "Battle Flail",
+    "Ball & Chain"
+   ],
+   "description": "Infuriatingly hard to hit. Extremely fast and mobile, but extremely fragile with very light damage output."
+  },
+  "Dwarf": {
+   "hp_bonus": 8,
+   "damage_bonus": 2,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 0,
+   "attack_rate_penalty": 2,
+   "initiative_bonus": 0,
+   "dodge_bonus": 0,
+   "dodge_penalty": 4,
+   "parry_bonus": 3,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "armor_capacity_bonus",
+    "shield_bonus"
+   ],
+   "preferred_weapons": [
+    "Battle Axe",
+    "Hand Axe",
+    "Great Axe",
+    "Morningstar",
+    "War Hammer",
+    "Boar Spear",
+    "Target Shield",
+    "Net",
+    "Trident"
+   ],
+   "weak_weapons": [
+    "Halberd",
+    "Pole Axe"
+   ],
+   "description": "The ultimate tank. Absorbs massive punishment and parries masterfully, but very slow and poor at dodging."
+  },
+  "Half-Elf": {
+   "hp_bonus": 0,
+   "damage_bonus": 4,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 2,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 0,
+   "dodge_bonus": 4,
+   "dodge_penalty": 0,
+   "parry_bonus": 3,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "bigger_weapons_bonus"
+   ],
+   "preferred_weapons": [
+    "Pole Axe",
+    "Bastard Sword",
+    "Long Sword",
+    "Scimitar",
+    "Battle Flail",
+    "Scythe",
+    "Javelin",
+    "Broadsword"
+   ],
+   "weak_weapons": [],
+   "description": "Versatile and capable. Slight edge in weapon handling with no major weaknesses or strengths."
+  },
+  "Elf": {
+   "hp_bonus": -4,
+   "damage_bonus": 0,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 5,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 0,
+   "dodge_bonus": 4,
+   "dodge_penalty": 0,
+   "parry_bonus": 5,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "dual_weapon_bonus"
+   ],
+   "preferred_weapons": [
+    "Dagger",
+    "Short Sword",
+    "Scimitar",
+    "Scythe",
+    "Flail",
+    "Javelin",
+    "Stiletto",
+    "Epee"
+   ],
+   "weak_weapons": [],
+   "description": "Elusive speed demons. Masters of dual-wielding and evasion, but extremely fragile."
+  },
+  "Goblin": {
+   "hp_bonus": 8,
+   "damage_bonus": 4,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 7,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 5,
+   "dodge_bonus": 7,
+   "dodge_penalty": 0,
+   "parry_bonus": 0,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "thrown_mastery",
+    "scavenger",
+    "heavy_weapon_penalty"
+   ],
+   "preferred_weapons": [
+    "Dagger",
+    "Stiletto",
+    "Short Sword",
+    "Hatchet",
+    "Javelin",
+    "Throwing Knife",
+    "Blowgun",
+    "Shortbow"
+   ],
+   "weak_weapons": [
+    "Great Axe",
+    "Great Sword",
+    "Halberd",
+    "Battle Flail",
+    "Great Pick",
+    "War Flail",
+    "Morning Star",
+    "Maul"
+   ],
+   "description": "Tiny dirty fighters. Extremely fast and tricky with thrown weapons, but very weak and fragile."
+  },
+  "Gnome": {
+   "hp_bonus": 5,
+   "damage_bonus": 0,
+   "damage_penalty": 2,
+   "attack_rate_bonus": 0,
+   "attack_rate_penalty": 1,
+   "initiative_bonus": 0,
+   "dodge_bonus": 2,
+   "dodge_penalty": 0,
+   "parry_bonus": 4,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "trains_stats_faster",
+    "counterstrike_mastery",
+    "tactician_edge"
+   ],
+   "preferred_weapons": [
+    "Short Sword",
+    "Long Sword",
+    "Epee",
+    "Bastard Sword",
+    "Hammer",
+    "Mace",
+    "Morningstar",
+    "War Hammer"
+   ],
+   "weak_weapons": [
+    "Great Axe",
+    "Battle Axe",
+    "Halberd",
+    "Great Pick",
+    "Boar Spear",
+    "Pole Axe",
+    "Pike"
+   ],
+   "description": "Small, surprisingly tough tacticians. Excel at counterstrikes and turning aggression against opponents."
+  },
+  "Lizardfolk": {
+   "hp_bonus": 6,
+   "damage_bonus": 0,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 0,
+   "attack_rate_penalty": 1,
+   "initiative_bonus": 0,
+   "dodge_bonus": 2,
+   "dodge_penalty": 0,
+   "parry_bonus": 0,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "martial_combat_bonus",
+    "natural_armor",
+    "natural_weapon_bonus"
+   ],
+   "preferred_weapons": [
+    "Open Hand",
+    "Dagger",
+    "Stiletto",
+    "Short Sword",
+    "Hatchet",
+    "Hammer",
+    "Mace",
+    "Quarterstaff"
+   ],
+   "weak_weapons": [
+    "Epee",
+    "Rapier",
+    "Long Sword"
+   ],
+   "description": "Savage reptilian predators. Tough, relentless, with natural armor and weapons, but cold-blooded and slower to accelerate."
+  },
+  "Tabaxi": {
+   "hp_bonus": -4,
+   "damage_bonus": 0,
+   "damage_penalty": 0,
+   "attack_rate_bonus": 4,
+   "attack_rate_penalty": 0,
+   "initiative_bonus": 5,
+   "dodge_bonus": 7,
+   "dodge_penalty": 0,
+   "parry_bonus": 0,
+   "parry_penalty": 0,
+   "tiers": {
+    "dex_attack_rate_tiers": {},
+    "dex_initiative_tiers": {},
+    "dex_dodge_tiers": {},
+    "dex_parry_tiers": {}
+   },
+   "flags": [
+    "heavy_weapon_penalty",
+    "acrobatic_advantage",
+    "frenzy_ability",
+    "spear_exception"
+   ],
+   "preferred_weapons": [
+    "Dagger",
+    "Short Sword",
+    "Scimitar",
+    "Epee",
+    "Stiletto",
+    "Hatchet",
+    "Javelin",
+    "Scythe",
+    "Spear"
+   ],
+   "weak_weapons": [
+    "Great Axe",
+    "Great Sword",
+    "Halberd",
+    "Maul",
+    "Battle Flail",
+    "War Flail",
+    "Ball & Chain",
+    "Great Pick"
+   ],
+   "description": "Lightning-quick acrobatic felines. Best evasion in the game, but fragile and tire quickly in long fights."
+  }
+ },
+ "weapons": {
+  "stiletto": {
+   "name": "Stiletto",
+   "weight": 1.0,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "knife": {
+   "name": "Knife",
+   "weight": 1.5,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "dagger": {
+   "name": "Dagger",
+   "weight": 2.0,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "short sword": {
+   "name": "Short Sword",
+   "weight": 3.0,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "epee": {
+   "name": "Epee",
+   "weight": 3.0,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "scimitar": {
+   "name": "Scimitar",
+   "weight": 3.5,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "long sword": {
+   "name": "Long Sword",
+   "weight": 3.2,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "broad sword": {
+   "name": "Broad Sword",
+   "weight": 3.8,
+   "two_hand": false,
+   "category": "Sword/Knife"
+  },
+  "bastard sword": {
+   "name": "Bastard Sword",
+   "weight": 4.8,
+   "two_hand": true,
+   "category": "Sword/Knife"
+  },
+  "great sword": {
+   "name": "Great Sword",
+   "weight": 6.8,
+   "two_hand": true,
+   "category": "Sword/Knife"
+  },
+  "hatchet": {
+   "name": "Hatchet",
+   "weight": 1.8,
+   "two_hand": false,
+   "category": "Axe/Pick"
+  },
+  "hand axe": {
+   "name": "Hand Axe",
+   "weight": 2.5,
+   "two_hand": false,
+   "category": "Axe/Pick"
+  },
+  "battle axe": {
+   "name": "Battle Axe",
+   "weight": 4.5,
+   "two_hand": false,
+   "category": "Axe/Pick"
+  },
+  "great axe": {
+   "name": "Great Axe",
+   "weight": 6.0,
+   "two_hand": true,
+   "category": "Axe/Pick"
+  },
+  "small pick": {
+   "name": "Small Pick",
+   "weight": 2.8,
+   "two_hand": false,
+   "category": "Axe/Pick"
+  },
+  "military pick": {
+   "name": "Military Pick",
+   "weight": 3.5,
+   "two_hand": false,
+   "category": "Axe/Pick"
+  },
+  "pick axe": {
+   "name": "Pick Axe",
+   "weight": 4.8,
+   "two_hand": true,
+   "category": "Axe/Pick"
+  },
+  "hammer": {
+   "name": "Hammer",
+   "weight": 2.0,
+   "two_hand": false,
+   "category": "Hammer/Mace"
+  },
+  "mace": {
+   "name": "Mace",
+   "weight": 3.8,
+   "two_hand": false,
+   "category": "Hammer/Mace"
+  },
+  "morningstar": {
+   "name": "Morningstar",
+   "weight": 4.0,
+   "two_hand": false,
+   "category": "Hammer/Mace"
+  },
+  "war hammer": {
+   "name": "War Hammer",
+   "weight": 4.5,
+   "two_hand": false,
+   "category": "Hammer/Mace"
+  },
+  "maul": {
+   "name": "Maul",
+   "weight": 7.5,
+   "two_hand": true,
+   "category": "Hammer/Mace"
+  },
+  "club": {
+   "name": "Club",
+   "weight": 2.7,
+   "two_hand": false,
+   "category": "Hammer/Mace"
+  },
+  "short spear": {
+   "name": "Short Spear",
+   "weight": 3.0,
+   "two_hand": false,
+   "category": "Polearm/Spear"
+  },
+  "boar spear": {
+   "name": "Boar Spear",
+   "weight": 3.8,
+   "two_hand": false,
+   "category": "Polearm/Spear"
+  },
+  "long spear": {
+   "name": "Long Spear",
+   "weight": 4.2,
+   "two_hand": true,
+   "category": "Polearm/Spear"
+  },
+  "pole axe": {
+   "name": "Pole Axe",
+   "weight": 5.5,
+   "two_hand": true,
+   "category": "Polearm/Spear"
+  },
+  "halberd": {
+   "name": "Halberd",
+   "weight": 7.5,
+   "two_hand": true,
+   "category": "Polearm/Spear"
+  },
+  "flail": {
+   "name": "Flail",
+   "weight": 2.6,
+   "two_hand": false,
+   "category": "Flail"
+  },
+  "bladed flail": {
+   "name": "Bladed Flail",
+   "weight": 4.0,
+   "two_hand": false,
+   "category": "Flail"
+  },
+  "war flail": {
+   "name": "War Flail",
+   "weight": 5.0,
+   "two_hand": false,
+   "category": "Flail"
+  },
+  "battle flail": {
+   "name": "Battle Flail",
+   "weight": 6.5,
+   "two_hand": true,
+   "category": "Flail"
+  },
+  "quarterstaff": {
+   "name": "Quarterstaff",
+   "weight": 3.0,
+   "two_hand": true,
+   "category": "Stave"
+  },
+  "great staff": {
+   "name": "Great Staff",
+   "weight": 5.5,
+   "two_hand": true,
+   "category": "Stave"
+  },
+  "buckler": {
+   "name": "Buckler",
+   "weight": 2.2,
+   "two_hand": false,
+   "category": "Shield"
+  },
+  "target shield": {
+   "name": "Target Shield",
+   "weight": 4.2,
+   "two_hand": false,
+   "category": "Shield"
+  },
+  "tower shield": {
+   "name": "Tower Shield",
+   "weight": 5.5,
+   "two_hand": false,
+   "category": "Shield"
+  },
+  "cestus": {
+   "name": "Cestus",
+   "weight": 1.0,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "trident": {
+   "name": "Trident",
+   "weight": 4.3,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "net": {
+   "name": "Net",
+   "weight": 2.5,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "scythe": {
+   "name": "Scythe",
+   "weight": 3.5,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "great pick": {
+   "name": "Great Pick",
+   "weight": 7.5,
+   "two_hand": true,
+   "category": "Oddball"
+  },
+  "javelin": {
+   "name": "Javelin",
+   "weight": 2.5,
+   "two_hand": false,
+   "category": "Polearm/Spear"
+  },
+  "ball & chain": {
+   "name": "Ball & Chain",
+   "weight": 7.5,
+   "two_hand": true,
+   "category": "Oddball"
+  },
+  "bola": {
+   "name": "Bola",
+   "weight": 3.1,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "heavy barbed whip": {
+   "name": "Heavy Barbed Whip",
+   "weight": 2.5,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "swordbreaker": {
+   "name": "Swordbreaker",
+   "weight": 2.6,
+   "two_hand": false,
+   "category": "Oddball"
+  },
+  "open hand": {
+   "name": "Open Hand",
+   "weight": 0.0,
+   "two_hand": false,
+   "category": "Oddball"
+  }
+ },
+ "armor": {
+  "Cloth": {
+   "name": "Cloth",
+   "weight": 8.0,
+   "defense": 1,
+   "helm": false,
+   "ap": false,
+   "dex": 0
+  },
+  "Leather": {
+   "name": "Leather",
+   "weight": 12.0,
+   "defense": 2,
+   "helm": false,
+   "ap": false,
+   "dex": 0
+  },
+  "Cuir Boulli": {
+   "name": "Cuir Boulli",
+   "weight": 17.0,
+   "defense": 3,
+   "helm": false,
+   "ap": false,
+   "dex": 0
+  },
+  "Brigandine": {
+   "name": "Brigandine",
+   "weight": 24.0,
+   "defense": 4,
+   "helm": false,
+   "ap": false,
+   "dex": 1
+  },
+  "Scale": {
+   "name": "Scale",
+   "weight": 35.0,
+   "defense": 5,
+   "helm": false,
+   "ap": true,
+   "dex": 2
+  },
+  "Chain": {
+   "name": "Chain",
+   "weight": 44.0,
+   "defense": 6,
+   "helm": false,
+   "ap": true,
+   "dex": 2
+  },
+  "Half-Plate": {
+   "name": "Half-Plate",
+   "weight": 63.0,
+   "defense": 8,
+   "helm": false,
+   "ap": true,
+   "dex": 3
+  },
+  "Full Plate": {
+   "name": "Full Plate",
+   "weight": 80.0,
+   "defense": 10,
+   "helm": false,
+   "ap": true,
+   "dex": 5
+  },
+  "Leather Cap": {
+   "name": "Leather Cap",
+   "weight": 1.0,
+   "defense": 1,
+   "helm": true,
+   "ap": false,
+   "dex": 0
+  },
+  "Steel Cap": {
+   "name": "Steel Cap",
+   "weight": 3.0,
+   "defense": 2,
+   "helm": true,
+   "ap": false,
+   "dex": 0
+  },
+  "Helm": {
+   "name": "Helm",
+   "weight": 5.0,
+   "defense": 3,
+   "helm": true,
+   "ap": false,
+   "dex": 1
+  },
+  "Camail": {
+   "name": "Camail",
+   "weight": 7.0,
+   "defense": 4,
+   "helm": true,
+   "ap": false,
+   "dex": 1
+  },
+  "Full Helm": {
+   "name": "Full Helm",
+   "weight": 9.0,
+   "defense": 5,
+   "helm": true,
+   "ap": true,
+   "dex": 2
+  },
+  "None": {
+   "name": "None",
+   "weight": 0.0,
+   "defense": 0,
+   "helm": false,
+   "ap": false,
+   "dex": 0
+  }
+ },
+ "armor_tiers": [
+  "Cloth",
+  "Leather",
+  "Cuir Boulli",
+  "Brigandine",
+  "Scale",
+  "Chain",
+  "Half-Plate",
+  "Full Plate"
+ ],
+ "helm_tiers": [
+  "Leather Cap",
+  "Steel Cap",
+  "Helm",
+  "Camail",
+  "Full Helm"
+ ],
+ "armor_cap": {
+  "3": 0.0,
+  "4": 10.0,
+  "5": 11.5,
+  "6": 13.0,
+  "7": 15.0,
+  "8": 18.0,
+  "9": 21.0,
+  "10": 23.5,
+  "11": 26.0,
+  "12": 29.0,
+  "13": 33.0,
+  "14": 38.0,
+  "15": 41.5,
+  "16": 45.0,
+  "17": 50.0,
+  "18": 56.0,
+  "19": 65.0,
+  "20": 68.5,
+  "21": 72.0,
+  "22": 76.0,
+  "23": 80.0,
+  "24": 84.0,
+  "25": 88.0
+ },
+ "train": {
+  "base": {
+   "3": 28,
+   "4": 28,
+   "5": 29,
+   "6": 31,
+   "7": 32,
+   "8": 34,
+   "9": 36,
+   "10": 38,
+   "11": 40,
+   "12": 43,
+   "13": 46,
+   "14": 48,
+   "15": 52,
+   "16": 55,
+   "17": 58,
+   "18": 62,
+   "19": 65,
+   "20": 69,
+   "21": 73,
+   "22": 77,
+   "23": 81,
+   "24": 86,
+   "25": 90
+  },
+  "mult": [
+   1.0,
+   0.90625,
+   0.8125,
+   0.71875,
+   0.625,
+   0.53125,
+   0.4375,
+   0.34375,
+   0.25
+  ]
+ },
+ "min_str": {
+  "0": 3,
+  "1": 4,
+  "2": 4,
+  "3": 5,
+  "4": 7,
+  "5": 9,
+  "6": 10,
+  "7": 12,
+  "8": 13,
+  "9": 14,
+  "10": 15,
+  "11": 15,
+  "12": 16,
+  "13": 17,
+  "14": 17,
+  "15": 17,
+  "16": 25,
+  "17": 25,
+  "18": 25,
+  "19": 25,
+  "20": 25,
+  "21": 25,
+  "22": 25,
+  "23": 25,
+  "24": 25,
+  "25": 25,
+  "26": 25,
+  "27": 25,
+  "28": 25,
+  "29": 25,
+  "30": 25,
+  "31": 25,
+  "32": 25,
+  "33": 25,
+  "34": 25,
+  "35": 25,
+  "36": 25,
+  "37": 25,
+  "38": 25,
+  "39": 25,
+  "40": 25
+ },
+ "min_str_two": {
+  "0": 3,
+  "1": 3,
+  "2": 3,
+  "3": 4,
+  "4": 4,
+  "5": 5,
+  "6": 7,
+  "7": 9,
+  "8": 10,
+  "9": 12,
+  "10": 13,
+  "11": 14,
+  "12": 15,
+  "13": 15,
+  "14": 16,
+  "15": 17,
+  "16": 17,
+  "17": 17,
+  "18": 25,
+  "19": 25,
+  "20": 25,
+  "21": 25,
+  "22": 25,
+  "23": 25,
+  "24": 25,
+  "25": 25,
+  "26": 25,
+  "27": 25,
+  "28": 25,
+  "29": 25,
+  "30": 25,
+  "31": 25,
+  "32": 25,
+  "33": 25,
+  "34": 25,
+  "35": 25,
+  "36": 25,
+  "37": 25,
+  "38": 25,
+  "39": 25,
+  "40": 25
+ }
+}

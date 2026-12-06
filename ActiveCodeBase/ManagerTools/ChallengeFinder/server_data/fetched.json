@@ -1,0 +1,12 @@
+{
+  "turn": 76,
+  "fetched": "2026-12-05 23:35:58",
+  "server_generated": "2026-12-05 23:35:47",
+  "files": 415,
+  "bytes": 3839710,
+  "turns": {
+    "normal": 76,
+    "elite": 17,
+    "veteran": 17
+  }
+}

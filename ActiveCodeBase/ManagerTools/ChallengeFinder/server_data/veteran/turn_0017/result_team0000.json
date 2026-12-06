@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "veteran",
+  "team_id": 0,
+  "team_name": "The Peasants",
+  "manager_name": "The Arena",
+  "bouts": [
+    {
+      "warrior_name": "The Redmasked Madman",
+      "opponent_name": "DEDICATED TO CHAOS",
+      "result": "LOSS",
+      "minutes": 1,
+      "fight_id": 65,
+      "wins": 0,
+      "losses": 0,
+      "kills": 0,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "peasant"
+    }
+  ],
+  "fight_logs": {
+    "65": "============================================================================\nDEDICATED TO CHAOS                   vs                 THE REDMASKED MADMAN\n38-23-8                              vs                                0-0-0\nTEAM: OPERATION: MINDCRIME           vs                   TEAM: THE PEASANTS\nMANAGER: SLEAZEE P MARTINEE          vs                   MANAGER: THE ARENA\nHuman Male                           vs                         Peasant Male\n============================================================================\n\nDEDICATED TO CHAOS is 5'10\"\nDEDICATED TO CHAOS weighs 226 lbs.\nDEDICATED TO CHAOS Known To The Crowd. (pop. 41)\nDEDICATED TO CHAOS enters the arena in CHAIN and will wear a FULL HELM.\nDEDICATED TO CHAOS fights using a SHORT SWORD with an off-hand SHORT SWORD.\n\nTHE REDMASKED MADMAN is 5'9\"\nTHE REDMASKED MADMAN weighs 175 lbs.\nTHE REDMASKED MADMAN Largely Unknown. (pop. 0)\nTHE REDMASKED MADMAN enters the arena in LEATHER and wears no helm.\nTHE REDMASKED MADMAN fights using a SHORT SWORD.\n\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\nD: Always (Default Loop)                  Strike                  5  Chest           Chest\n2: You are on the ground                  Wall of Steel           5  Chest           Chest\n3: You have taken heavy damage            Engage & Withdraw       6  Chest           Chest\n\n============================================================================\n\nThe very ground groans as the warriors step forward. Welcome to the Soul Spire.\n\n\nMINUTE 1\nThe crowd jeers as the combatants approach each other\nThe pit falls silent as the dance of death begins!\nThe Redmasked Madman shouts: \"AFTER THIS FIGHT, I'LL BE MAKING ROUGH LOVE TO A TREE!  WAAAAHAHAHAHAOOOOOO!\"\n * THE REDMASKED MADMAN switches to strategy D\nDEDICATED TO CHAOS relentlessly targets THE REDMASKED MADMAN's throat with his short sword\nDEDICATED TO CHAOS steps close and thrusts his short sword deep!\nDEDICATED TO CHAOS's short sword snaps forward quick and businesslike. The arena recognizes this as DEDICATED TO CHAOS's favorite blade.\n   Half the shoulder is sheared away, exposing the dry workings of the joint!\nDEDICATED TO CHAOS drives an endless tempest of strikes\nDEDICATED TO CHAOS thrusts at THE REDMASKED MADMAN's face with his short sword\nTHE REDMASKED MADMAN's stance is perfect for catching the blow!\nThe attack finds a gap in the defense!\nDEDICATED TO CHAOS's short sword finds THE REDMASKED MADMAN's head!\n   Dried sinew snaps under the edge and the limb hangs by threads, yet the dead thing fights on!\nTHE REDMASKED MADMAN is limping, his body crying out in protest!\nDEDICATED TO CHAOS shouts: \"!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\"\nDEDICATED TO CHAOS presses forward in an unyielding wave\nDEDICATED TO CHAOS attacks relentlessly at THE REDMASKED MADMAN's skull with his short sword\nThe raw intensity of DEDICATED TO CHAOS's assault is wearing THE REDMASKED MADMAN down mentally!\nDEDICATED TO CHAOS delivers repeated strikes with his short sword!\n   The blade opens the carcass wide, spilling congealed gore that no longer flows!\n   A warm red mist drifts into the crowd!\nTHE REDMASKED MADMAN signals surrender, pleading for the bout to be called!\nThe Soul Keeper calls an end to the bout!\n\nThe Soul Keeper raises DEDICATED TO CHAOS's arm in victory!\n\nThe aftermath of violence hangs in the fetid air. Another day passes in this cursed place.\n\nDEDICATED TO CHAOS has trained in Skill"
+  }
+}

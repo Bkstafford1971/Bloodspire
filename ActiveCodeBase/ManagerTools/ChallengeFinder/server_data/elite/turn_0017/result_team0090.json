@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "elite",
+  "team_id": 90,
+  "team_name": "PIXEL VILLAINS",
+  "manager_name": "Darian Dargard",
+  "bouts": [
+    {
+      "warrior_name": "DHALSIM",
+      "opponent_name": "BOOTS",
+      "result": "WIN",
+      "minutes": 1,
+      "fight_id": 14,
+      "wins": 27,
+      "losses": 26,
+      "kills": 4,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "standard"
+    }
+  ],
+  "fight_logs": {
+    "14": "============================================================================\nDHALSIM                              vs                                BOOTS\n26-26-4                              vs                              24-29-1\nTEAM: PIXEL VILLAINS                 vs                   TEAM: ON THE PROWL\nMANAGER: DARIAN DARGARD              vs                MANAGER: GREY PHANTOM\nHuman Male                           vs                          Tabaxi Male\n============================================================================\n\nDHALSIM is 5'3\"\nDHALSIM weighs 146 lbs.\nDHALSIM Mostly Ignored. (pop. 26)\nDHALSIM enters the arena in SCALE and will wear a HELM.\nDHALSIM fights using a WAR HAMMER with an off-hand TARGET SHIELD.\nDHALSIM has a WAR HAMMER hanging from his belt.\n\nBOOTS is 5'6\"\nBOOTS weighs 151 lbs.\nBOOTS Generally Disliked. (pop. 15)\nBOOTS enters the arena in BRIGANDINE and will wear a STEEL CAP.\nBOOTS fights using a SHORT SWORD with an off-hand TARGET SHIELD.\nBOOTS wears a SHORT SWORD at his side.\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You are very tired                     Engage & Withdraw       4  None            None\n2: You have taken heavy damage            Wall of Steel           6  None            None\nD: Always (Default Loop)                  Counterstrike           3  None            None\n\n============================================================================\n\nBanners unfurl above the center stage. The crowd knows both these warriors' names.\n\n\nMINUTE 1\nA hush falls over the arena\nTension builds as the fighters draw ever closer!\nThe crowd recognizes BOOTS's superior skill on display.\n\nBOOTS slashes at DHALSIM's body with his short sword\nDHALSIM sets his feet and prepares to deflect!\nBOOTS's blow barely grazes DHALSIM!\nDHALSIM waits for an opening and attacks BOOTS's torso with his war hammer\nA weapon built for breaking armor, DHALSIM wields it masterfully!\nDHALSIM's war hammer falls like divine judgment on the unworthy. DHALSIM's true favorite.\n   A crushing blow is struck!\n * BOOTS switches to strategy 3\nBOOTS hacks at DHALSIM's midsection with his short sword\nDHALSIM eyes the incoming strike carefully!\nDHALSIM sees right through BOOTS's deception!\nDHALSIM meets the blow head-on and stands firm!\nDHALSIM wastes no time, unleashing a counter at full commitment!\nDHALSIM's counterstrike misses!\nBOOTS cuts at DHALSIM's midsection with his short sword\nDHALSIM braces for impact, every muscle tensed!\nDHALSIM sees the trap and refuses to take the bait!\nDHALSIM makes an extraordinary effort, and parries the strike!\nDHALSIM strikes with all his force, punishing BOOTS's defensive stance!\nDHALSIM rips the war hammer through BOOTS's guard!\nDHALSIM's war hammer smashes into BOOTS's torso!\n   A sickening thud is heard!\nBOOTS drives a blow toward DHALSIM's torso with his short sword\nDHALSIM settles into a perfect defensive stance!\nDHALSIM is too clever to fall for such a simple trick!\nDHALSIM deflects with practiced ease!\nDHALSIM pivots smoothly and drives a counter-strike home!\nDHALSIM's war hammer crashes into BOOTS's body!\n   Flesh is crushed under the blow!\n * BOOTS switches to strategy 2\nA moment of pure savagery flashes across BOOTS's face before he quells it.\nBOOTS thrusts at DHALSIM's torso with his short sword\nDHALSIM is eagerly defending!\nDHALSIM turns the blow aside with skill!\nDHALSIM turns the tables, striking before BOOTS can recover!\nDHALSIM's war hammer crunches into BOOTS's armor!\n   The blow hammers the body!\nBOOTS raises a hand, calling for mercy in a strained voice!\nThe referee shows mercy and halts the onslaught!\n\nDHALSIM stands victorious over the fallen BOOTS!\n\nDHALSIM has trained in nothing\nBOOTS has trained in Skill and Skill"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "bloodspire_utility_bundle",
+  "format": 1,
+  "server_version": "4.0.0",
+  "generated": "2026-12-05 23:35:47",
+  "current_turn": 76,
+  "turns": {
+    "normal": 76,
+    "elite": 17,
+    "veteran": 17
+  },
+  "counts": {
+    "teams": 116,
+    "elite_teams": 33,
+    "veteran_teams": 61,
+    "latest_turn_files": 200
+  }
+}

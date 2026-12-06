@@ -1,0 +1,27 @@
+{
+  "saves_dir": "C:\\BloodspireTestEnv\\ManagerTools\\ChallengeFinder\\server_data",
+  "my_names": "Ilneval",
+  "scope": "blend",
+  "min_fights": 5,
+  "mine_weight": 3.0,
+  "w_win": 1.0,
+  "w_kills": 1.0,
+  "w_length": 1.0,
+  "extra_dirs": [
+    "C:\\BloodspireArena",
+    "C:\\Bloodspire Managers\\DarianDargard",
+    "C:\\Bloodspire Managers\\CyrusTheVirus"
+  ],
+  "engine_dir": "C:\\BloodspireTestEnv",
+  "race": "Tabaxi",
+  "any_race": true,
+  "count": 10,
+  "roll": [
+    8,
+    11,
+    6,
+    15,
+    9,
+    6
+  ]
+}

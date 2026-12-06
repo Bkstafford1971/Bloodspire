@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "elite",
+  "team_id": 97,
+  "team_name": "CRIMSON LEGION",
+  "manager_name": "Grey Phantom",
+  "bouts": [
+    {
+      "warrior_name": "TINK RAZORSTEP",
+      "opponent_name": "KARINA LIGHTFOOT",
+      "result": "LOSS",
+      "minutes": 1,
+      "fight_id": 17,
+      "wins": 33,
+      "losses": 22,
+      "kills": 2,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "standard"
+    }
+  ],
+  "fight_logs": {
+    "17": "============================================================================\nTINK RAZORSTEP                       vs                     KARINA LIGHTFOOT\n33-21-2                              vs                              33-23-6\nTEAM: CRIMSON LEGION                 vs                          TEAM: ALPHA\nMANAGER: GREY PHANTOM                vs            MANAGER: NALKOR IRONSIDES\nGnome Male                           vs                         Human Female\n============================================================================\n\nTINK RAZORSTEP is 3'6\"\nTINK RAZORSTEP weighs 76 lbs.\nTINK RAZORSTEP Has A Few Fans. (pop. 40)\nTINK RAZORSTEP enters the arena in SCALE and will wear a FULL HELM.\nTINK RAZORSTEP fights using a LONG SWORD with an off-hand TARGET SHIELD.\nTINK RAZORSTEP wears a LONG SWORD at his side.\n\nKARINA LIGHTFOOT is 4'11\"\nKARINA LIGHTFOOT weighs 170 lbs.\nKARINA LIGHTFOOT Known To The Crowd. (pop. 44)\nKARINA LIGHTFOOT enters the arena in CHAIN and will wear a HELM.\nKARINA LIGHTFOOT fights using a WAR HAMMER with an off-hand TOWER SHIELD.\nKARINA LIGHTFOOT carries a WAR HAMMER looped at her hip.\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You are very tired                     Counterstrike           1  None            None\n2: You have taken heavy damage            Parry                   2  None            None\n3: You have taken medium damage           Engage & Withdraw       4  None            None\nD: Always (Default Loop)                  Counterstrike           2  None            None\n\n============================================================================\n\nBanners unfurl above the center stage. The crowd knows both these warriors' names.\n\n\nMINUTE 1\nThe stage is set for glory, or oblivion!\nA low growl of anticipation rolls through the stands\nThe crowd recognizes TINK RAZORSTEP's superior skill on display.\n\nKARINA LIGHTFOOT looks to crack bone through the layered scale armor\nKARINA LIGHTFOOT hammers away at TINK RAZORSTEP's torso with her war hammer\nTINK RAZORSTEP settles into a perfect defensive stance!\nThe position TINK RAZORSTEP held pays off instantly!\n   Nothing Tink Razorstep raises can stop the impact, which pounds into the body!\n   The target is hurled backwards from the impact!\n   Tink Razorstep gasps as the air is driven from the lungs!\n   TINK RAZORSTEP is driven to the sand!\n * TINK RAZORSTEP switches to strategy 3\n * KARINA LIGHTFOOT switches to strategy 4\nKARINA LIGHTFOOT hammers at TINK RAZORSTEP's midsection with her war hammer\nTINK RAZORSTEP's plan is not to get hit!\nBut TINK RAZORSTEP's timing is just off!\nKARINA LIGHTFOOT slips the war hammer through TINK RAZORSTEP's defense!\nKARINA LIGHTFOOT's war hammer smashes into TINK RAZORSTEP's torso!\nKARINA LIGHTFOOT's war hammer swings with devastating concentrated power. The pit knows this is KARINA LIGHTFOOT's favorite.\n   The impact splits the skin open!\n * TINK RAZORSTEP switches to strategy 2\n * KARINA LIGHTFOOT switches to strategy 3\nTINK RAZORSTEP is breathing harder now!\nTINK RAZORSTEP fights through the onslaught and regains their footing!\nKARINA LIGHTFOOT bashes at TINK RAZORSTEP's torso with her war hammer\nThe attack crumbles against TINK RAZORSTEP's prepared guard!\n   Tink Razorstep's guard is smashed open as the weapon hammers into the body!\n   A sickening crunch echoes as bone breaks!\n   Tink Razorstep reels, winded by the crushing force!\nTINK RAZORSTEP makes one last plea for mercy to the referee!\nThe ref saves the pitiable TINK RAZORSTEP!\n\nResounding cheers wash over KARINA LIGHTFOOT, the undisputed master of this day!\n\nTINK RAZORSTEP has trained in Feint\nKARINA LIGHTFOOT has trained in nothing"
+  }
+}

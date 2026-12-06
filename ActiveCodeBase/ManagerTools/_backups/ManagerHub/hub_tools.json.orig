@@ -1,0 +1,59 @@
+{
+  "tools": [
+    {
+      "id": "optimizer",
+      "name": "Warrior Optimizer",
+      "description": "Find the best challenge targets, plan a team's turn, and test gear and strategy in the Loadout Lab.",
+      "cwd": "ChallengeFinder",
+      "cmd": [
+        "challenge_finder.py"
+      ],
+      "gui": true,
+      "icon": "swords"
+    },
+    {
+      "id": "replacement",
+      "name": "Replacement Builder",
+      "description": "Enter a new warrior's 55-point roll and get graded builds, gear and a training plan.",
+      "cwd": "ReplacementBuilder",
+      "cmd": [
+        "replacement_builder.py"
+      ],
+      "gui": true,
+      "icon": "scroll"
+    },
+    {
+      "id": "managertools",
+      "name": "Manager Tools",
+      "description": "Promotion, training, fights, league intel and a what-if simulator, as a report in your browser.",
+      "cwd": "PlayerTools",
+      "cmd": [
+        "app.py"
+      ],
+      "gui": true,
+      "icon": "quill"
+    },
+    {
+      "id": "dossier",
+      "name": "Rival Dossier",
+      "description": "Profile any rival manager: roster, styles, challenge habits, avoid lists, form, threats to your warriors, and a one-click counter-pick.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "rival_dossier.py"
+      ],
+      "gui": true,
+      "icon": "eye"
+    },
+    {
+      "id": "advisor",
+      "name": "Strategy Advisor",
+      "description": "Test your warrior's strategy table against everyone it can challenge, or counter-pick against one opponent, and see which style or activity changes really help, re-tested on fresh fights.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "strategy_advisor.py"
+      ],
+      "gui": true,
+      "icon": "shield"
+    }
+  ]
+}

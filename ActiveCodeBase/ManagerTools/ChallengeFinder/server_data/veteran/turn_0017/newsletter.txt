@@ -1,0 +1,428 @@
+Date: December 02, 2026
+[1;999mTHE SOUL SPIRE[0m[1;998mTurn - 17[0m
+
+
+[1;99mThe Top Teams  [0mTHE SOUL SPIRE CAREER STANDINGS
+===============================================================================================
+POS   Team Name                        (Manager)                   W    L    K       %
+===============================================================================================
+1     KEL VENGEANCE                    [1;31m(ELCROUEL)              [0m     2    0    1  100.0%
+2     BREAKING SAD BOZOS               [1;31m(Bloodied Entrails)     [0m    12    2    2   85.7%
+3     LOUPS DE MONTREAL                [1;31m(Celtis)                [0m     5    1    0   83.3%
+4     FASHION BY CARNAGE               [1;31m(Modofo)                [0m    16    4    4   80.0%
+5     JUST SAY IT                      [1;31m(B4youwereborn)         [0m    10    3    0   76.9%
+6     RIEKLAND REAVERS                 [1;31m(Ilneval)               [0m    37   14    1   72.5%
+7     BOZOS FROM DOWN THE STREET       [1;31m(Bloodied Entrails)     [0m    13    5    1   72.2%
+8     THE PANTHEON OF STEEL            [1;31m(The Chosen One)        [0m    12    5    3   70.6%
+9     BLOOD AND CIRCUSES               [1;31m(Modofo)                [0m    26   12    3   68.4%
+10    LES BS                           [1;31m(ELCROUEL)              [0m    28   13    3   68.3%
+11    MONSTRES DE LA TN                [1;31m(ELCROUEL)              [0m    23   11    7   67.6%
+12    HITCHHIKERS                      [1;31m(B4youwereborn)         [0m     2    1    1   66.7%
+13    CRIMSON STRIX                    [1;31m(Darian Dargard)        [0m    35   18    5   66.0%
+14    LES MULTIKILTURS                 [1;31m(ELCROUEL)              [0m    15    8    2   65.2%
+15    PROFITS OF DOOM                  [1;31m(Sleazee P Martinee)    [0m    22   12    4   64.7%
+16    THE MARONIC BOZOS                [1;31m(Bloodied Entrails)     [0m    11    6    3   64.7%
+17    VESTIAN RENEGADES                [1;31m(Ilneval)               [0m    20   12    4   62.5%
+18    LEGION OF DENIAL                 [1;31m(Modofo)                [0m    13    8    2   61.9%
+19    SONGS OF TORMENT                 [1;31m(Modofo)                [0m    27   18    4   60.0%
+20    WEIRD AND SMOOCHES               [1;31m(Modofo)                [0m    15   10    4   60.0%
+21    OPERATION: MINDCRIME             [1;31m(Sleazee P Martinee)    [0m    53   37    5   58.9%
+22    LAST COMMAND                     [1;31m(Ilneval)               [0m    20   14    1   58.8%
+23    AT SEA                           [1;31m(Darian Dargard)        [0m    37   27    8   57.8%
+24    SPIRITUAL ENTITIES               [1;31m(Grey Phantom)          [0m    57   43    5   57.0%
+25    THE SHADOW SYNDICATE             [1;31m(Darian Dargard)        [0m    27   21    5   56.2%
+26    ECLIPSE                          [1;31m(The Chosen One)        [0m    28   22    2   56.0%
+27    PIXEL HEROES                     [1;31m(Darian Dargard)        [0m    38   30    7   55.9%
+28    SILENT RAGE                      [1;31m(Ilneval)               [0m    19   15    5   55.9%
+29    REJECT CANDY HEARTS              [1;31m(B4youwereborn)         [0m    10    8    0   55.6%
+30    ORCLAND RAIDERS                  [1;31m(Ilneval)               [0m    34   29    6   54.0%
+31    BANDE DE VERTE-BRUME             [1;31m(Celtis)                [0m    16   16    2   50.0%
+32    ILLITERATES                      [1;31m(B4youwereborn)         [0m    12   12    1   50.0%
+33    LUDUS MATUTINUS                  [1;31m(Lanista Rhegar)        [0m     1    1    0   50.0%
+34    MISFIT BOZOS                     [1;31m(Bloodied Entrails)     [0m     8    9    0   47.1%
+35    SUFFER SYSTEM                    [1;31m(Sanguine Savior)       [0m    22   29    2   43.1%
+36    YO JOE!                          [1;31m(Cyrus The Virus)       [0m    12   16    0   42.9%
+37    PIXEL VILLAINS                   [1;31m(Darian Dargard)        [0m     5    7    0   41.7%
+38    THE HOWL OF WAR                  [1;31m(The Chosen One)        [0m    31   44    4   41.3%
+39    GLADIATOR SANDWICH               [1;31m(D-man)                 [0m    14   20    1   41.2%
+40    HARD N' HEAVY                    [1;31m(The Chosen One)        [0m    20   29    2   40.8%
+41    CRIMSON LEGION                   [1;31m(Grey Phantom)          [0m    15   22    1   40.5%
+42    ALPHA                            [1;31m(Nalkor Ironsides)      [0m    12   19    1   38.7%
+43    THE ETERNAL BLADES               [1;31m(The Chosen One)        [0m    31   50    5   38.3%
+44    DIMWITTED BOZOS                  [1;31m(Bloodied Entrails)     [0m    13   21    4   38.2%
+45    WARLORDS                         [1;31m(Grey Phantom)          [0m    13   21    0   38.2%
+46    ON THE PROWL                     [1;31m(Grey Phantom)          [0m    19   32    2   37.3%
+47    COME OUT AND PLAY                [1;31m(Sanguine Savior)       [0m     7   14    0   33.3%
+48    UNINTELLIGENT DECISION           [1;31m(Sanguine Savior)       [0m    22   46    0   32.4%
+49    The Replacments                  [1;31m(Nalkor Ironsides)      [0m     5   12    0   29.4%
+50    BENEATH THE REMAINS              [1;31m(Sleazee P Martinee)    [0m     5   12    0   29.4%
+51    BETA                             [1;31m(Nalkor Ironsides)      [0m     9   25    2   26.5%
+52    THE APEX LEGION                  [1;31m(Grey Phantom)          [0m     5   15    0   25.0%
+53    NEGATIVE EVIL                    [1;31m(Sanguine Savior)       [0m     8   25    1   24.2%
+54    ENSANGUINE                       [1;31m(Sanguine Savior)       [0m     4   13    2   23.5%
+55    HUMAN BEANS                      [1;31m(D-man)                 [0m     2    7    0   22.2%
+56    WARRIORS OF DEATH                [1;31m(Sleazee P Martinee)    [0m     1    7    0   12.5%
+57    AS I SEE IT                      [1;31m(The Lurker)            [0m     2   15    0   11.8%
+58    GO ON, GIT!                      [1;31m(D-man)                 [0m     1   14    1    6.7%
+59    THE FIST OF DISSENT              [1;31m(Sleazee P Martinee)    [0m     0    1    0    0.0%
+60    STEEL REIGN                      [1;31m(The Punisher)          [0m     0    2    0    0.0%
+===============================================================================================
+
+
+[1;99mThe Top Managers This Turn (17)                                   [0m                    [1;99mThe Top Managers Career[0m
+  MANAGER                               W     L    K      % TOTAL                      MANAGER                               W     L    K      % TOTAL
+======================================================================================================================================================
+ Lanista Rhegar                         1     0    0 100.0%     1                     ELCROUEL                              68    32   13  68.0%   100
+ The Lurker                             1     0    0 100.0%     1                     Modofo                                97    52   17  65.1%   149
+ ELCROUEL                               6     2    3  75.0%     8                     Darian Dargard                       122    82   21  59.8%   204
+ Modofo                                11     4    0  73.3%    15                     Ilneval                              118    81   15  59.3%   199
+ Celtis                                 2     1    0  66.7%     3                     Bloodied Entrails                     57    43   10  57.0%   100
+ Ilneval                                9     5    0  64.3%    14                     Celtis                                21    17    2  55.3%    38
+ B4youwereborn                          3     2    0  60.0%     5                     Sleazee P Martinee                    75    65    8  53.6%   140
+ Darian Dargard                         8     6    0  57.1%    14                     B4youwereborn                         24    21    2  53.3%    45
+ Grey Phantom                           8     7    0  53.3%    15                     Lanista Rhegar                         1     1    0  50.0%     2
+ Sleazee P Martinee                     5     5    0  50.0%    10                     The Chosen One                       109   119   14  47.8%   228
+ Bloodied Entrails                      3     4    0  42.9%     7                     Grey Phantom                         104   124    8  45.6%   228
+ The Chosen One                         5     8    0  38.5%    13                     Cyrus The Virus                       12    16    0  42.9%    28
+ Nalkor Ironsides                       1     3    0  25.0%     4                     Sanguine Savior                       58   115    5  33.5%   173
+ Sanguine Savior                        2    10    0  16.7%    12                     Nalkor Ironsides                      21    47    2  30.9%    68
+ The Punisher                           0     1    0   0.0%     1                     D-man                                 17    41    2  29.3%    58
+ D-man                                  0     4    0   0.0%     4                     The Lurker                             2    15    0  11.8%    17
+ Cyrus The Virus                        0     2    0   0.0%     2                     The Punisher                           0     2    0   0.0%     2
+
+
+[1;31;98mArena Happenings[0m
+
+Turn 17 at THE SOUL SPIRE has produced the particular irony of the soul realm: warriors who are already dead, dying again. The curse is handling it.
+
+The Soul Keeper has watched HIN'TAL GLAIST of THE ETERNAL BLADES fight many times. They are no longer surprised by the outcome. That is the highest form of reputation.
+
+RAZORBLADE SMILE is not the first warrior in THE SOUL SPIRE to discover that experience in the soul realm counts for more than it appears to. REENK BLOODEYE has a great deal of it. BUMBLEBLUNDER handled CHOW BOX with the efficiency of a soul who has had a great deal of practice at this sort of thing. CHESTNUT BALLOON KNOT lasted 1 minute against ELFARAN LE COQUINOU. In the soul realm, a minute is a long time to wish you were somewhere else. The realm beyond has seen faster fights than THE VOICE INSIDE over ERGLAMAN GRIMMORT. Not many, but some. The record stands regardless.
+
+Some fights in THE SOUL SPIRE end. Others conclude. TANNER THE TERRIBLE over WARSPITE after 4 minutes was the latter. The dead are stubborn. ABSOLUTION and PRASHIA NOOLONG proved this over 4 minutes before ABSOLUTION finally proved it slightly more. I have watched many fights in THE SOUL SPIRE. VINTOR ASHBEARD and MIDNITE GRIND over 4 minutes belongs among the ones worth watching twice.
+
+There are no guarantees in THE SOUL SPIRE. RAZORBLADE SMILE's record suggested one. REENK BLOODEYE declined to honor the suggestion. YULE TIDE GREETINGS arrived at turn 17 with a stronger record than KHIDELL LUFIR. KHIDELL LUFIR arrived with the fight itself, which proved sufficient. I noted ERGLAMAN GRIMMORT's record before the fight. I noted THE VOICE INSIDE's outcome after it. The distance between the two is what the soul realm calls a turn.
+
+Familiarity is supposed to favour the loser of an earlier fight. CHESTNUT BALLOON KNOT found, once again, that it favours ELFARAN LE COQUINOU. That makes 4 meetings between ELFARAN LE COQUINOU and CHESTNUT BALLOON KNOT in the Spire, and ELFARAN LE COQUINOU now leads the series 3 to 1. These two have met before, and THE VOICE INSIDE won then, too. ERGLAMAN GRIMMORT came back with a plan. The plan did not survive contact with THE VOICE INSIDE. The fourth fight between these two, and THE VOICE INSIDE now stands 2 to 2 over ERGLAMAN GRIMMORT. The series is not finished, but it is leaning.
+
+A streak of 12 is a rare thing in THE SOUL SPIRE. KELFARCE is currently living through one. 11 consecutive wins for DEDICATED TO CHAOS. The rest of the circuit has begun looking at the schedule with some concern.
+
+From the living sands to the soul realm: RAZORBLADE SMILE of THE FIST OF DISSENT, 13-7 before the crossing and starting over now. The opening bout went to REENK BLOODEYE, who beat RAZORBLADE SMILE. The realm has a new name on its roster. YULE TIDE GREETINGS of BOZOS FROM DOWN THE STREET carries 13-8 from the old arena. The opening bout went to KHIDELL LUFIR, who beat YULE TIDE GREETINGS. FENGAR of ORCLAND RAIDERS has crossed the veil. The mortal ledger closes at 19-8, and a new one opens here. The opening bout went to FENGAR, over HEAVY BONES.
+
+The death of a soul at THE SOUL SPIRE is noteworthy not because it is unusual but because of what it costs. FARLYN METALFORGE lost not just the fight but the rest of the turn. FELENILL LA GRACIEUSE saw to that. ELFARAN LE COQUINOU of LES MULTIKILTURS put CHESTNUT BALLOON KNOT down for good, as far as the sand was concerned. The Soul Keeper will have other opinions by the next turn. BOF of LES BS killed BOTCH THE FLY this turn. In the soul realm that sentence carries a strange weight. BOTCH THE FLY was already dead once. The tally of BOTCH THE FLY's deaths in THE SOUL SPIRE now stands at 3. No one has found a number that keeps BOTCH THE FLY down.
+
+The realm owes the fallen nothing, and pays it in full anyway.
+
+Among all the information the soul realm keeps, the current standings may be the most contested. ORCLAND RAIDERS leads. Not everyone agrees with the arrangement.
+
+The chronicle of THE SOUL SPIRE continues. I am its keeper, for whatever that is worth in the realm beyond. I will see you at turn 18. - Ossian Coldreach, The Departed Chronicle
+
+
+[1;31;98mWARRIOR RANKINGS[0m
+
+[1;31;99mWRAITHLORD[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+HIN'TAL GLAIST                  30  15   6   46  THE ETERNAL BLADES
+
+[1;31;99mSOULWARDENS[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+KELFARCE                        28   5   5   59  MONSTRES DE LA TN
+
+[1;31;99mSOULBLADES[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+MY RED THUMB                    25   8   4   49  FASHION BY CARNAGE
+A SHOGUN NAMED MARCUS           27  11   7   49  PROFITS OF DOOM
+WARSPITE                        22   9   5   49  AT SEA
+DAIN IRONFOOT                   29   8   3   47  LAST COMMAND
+TRISTAN                         23   8   5   47  BANDE DE VERTE-BRUME
+KALTRUS HILLWALKER              29  11   4   47  THE PANTHEON OF STEEL
+SURGICAL STRIKE                 30   7   4   45  OPERATION: MINDCRIME
+ERGLAMAN GRIMMORT               24   6   5   45  CRIMSON STRIX
+TANNER THE TERRIBLE             27   9   2   45  BOZOS FROM DOWN THE STREET
+GLIPPY THE GULLIBLE             29  16   5   45  THE MARONIC BOZOS
+VARNAK CINDERSPUR               28   6   3   43  THE SHADOW SYNDICATE
+CHUN LI                         25   6   2   43  PIXEL HEROES
+ALISTER TEAGARDEN               26  10   5   43  THE SHADOW SYNDICATE
+BLACK CATTICUS                  24  10   3   43  BLOOD AND CIRCUSES
+ELFARAN LE COQUINOU             20   9   3   43  LES MULTIKILTURS
+ABSOLUTION                      21  10   1   43  ORCLAND RAIDERS
+KAIN HIGHWIND                   20  12   2   43  PIXEL HEROES
+KIK TRACEE                      23  15   6   43  SILENT RAGE
+HUBERT THE HUGGABLE             28  15   3   42  BREAKING SAD BOZOS
+ALDWULF CROSS                   28   9   2   41  RIEKLAND REAVERS
+VORACIOUS SOUL                  24  13   2   41  RIEKLAND REAVERS
+PHANTASM                        28  16   3   41  SPIRITUAL ENTITIES
+BREAD CHEESE BACON              27  17   3   41  GLADIATOR SANDWICH
+ECTOPLASM                       20  13   3   41  SPIRITUAL ENTITIES
+VEXRA THE HUNTRESS              26  17   4   41  THE HOWL OF WAR
+
+[1;31;99mSOULGUARD[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+DEDICATED TO CHAOS              39  23   8   40  OPERATION: MINDCRIME
+LARA CROFT                      25  14   2   39  PIXEL HEROES
+SPECTER                         26  16   3   39  SPIRITUAL ENTITIES
+SAKKRAD                         19  12   3   39  SILENT RAGE
+SALVATION                       19  17   3   39  ORCLAND RAIDERS
+GROMMASH SHADOWSCAR             28   5   4   38  CRIMSON STRIX
+BOF                             26   6   3   38  LES BS
+REJ CHYLDE                      24  13   1   37  ECLIPSE
+POLTERGEIST                     22  14   2   37  SPIRITUAL ENTITIES
+SILENT LUCIDITY                 29  19   2   37  OPERATION: MINDCRIME
+SMALL ONE                       20  14   2   37  REJECT CANDY HEARTS
+BLAST TYRANT                    18  13   4   37  PROFITS OF DOOM
+GARFIELD                        19  14   2   37  ON THE PROWL
+MIDNITE GRIND                   22  17   3   37  VESTIAN RENEGADES
+GROLLA GERTH                    28  22   4   37  ECLIPSE
+SCHARNHORST                     18  16   3   37  AT SEA
+LADY MARWEN                     23  18   3   36  ECLIPSE
+THE VOICE INSIDE                19  10   2   35  OPERATION: MINDCRIME
+CORNELIUS WEINERBOTTOM          23  14   4   35  SUFFER SYSTEM
+TAILCHASER                      25  17   4   35  ON THE PROWL
+VLAD TEPES                      21  15   0   35  WARLORDS
+VENTDUNORD                      22  16   4   35  MONSTRES DE LA TN
+DEEP-SIX                        29  24   4   35  YO JOE!
+GHOST                           17  15   3   35  SPIRITUAL ENTITIES
+BLOODBATH                       17  17   2   35  SONGS OF TORMENT
+BOB THE BOZO                    22  25   5   35  DIMWITTED BOZOS
+BOEUF                           25  11   2   33  LES BS
+CARRY LIGHTNING                 24  15   3   33  WEIRD AND SMOOCHES
+TRIVIUM                         20  13   3   33  HARD N' HEAVY
+BABYBLOOD SMOOTHIE              19  14   3   33  SUFFER SYSTEM
+VERNON THE VILE                 19  16   0   33  MISFIT BOZOS
+TUNG LASHOR                     18  16   0   33  THE ETERNAL BLADES
+TUB E TANNER                    16  17   1   33  DIMWITTED BOZOS
+BAFFE                           22  11   2   32  LES BS
+MORGANA LEFEY                   25   9   2   31  HARD N' HEAVY
+DISEMBODIED VOICE               24  15   1   31  SPIRITUAL ENTITIES
+CANDY WHOMPASS                  19  13   1   31  SUFFER SYSTEM
+DR KENNETH NOISEWATER           16  11   2   31  UNINTELLIGENT DECISION
+EXCELSIOR                       29  23   1   31  AT SEA
+HERESY                          21  17   3   31  ORCLAND RAIDERS
+LAWRENCE OF A LABIA             18  15   0   31  UNINTELLIGENT DECISION
+EREVAN ILESERE                  22  19   3   31  THE HOWL OF WAR
+KRUSHER NOLAST                  16  17   2   31  ALPHA
+TROMODON                        34  14   2   30  RIEKLAND REAVERS
+BEZOAR ACK                      24  16   4   30  SONGS OF TORMENT
+GIGGLIUS CHUCKLER               31   8   3   29  BLOOD AND CIRCUSES
+EMBER SHARD                     32  15   5   29  CRIMSON LEGION
+ZAROTH                          19  13   1   29  THE ETERNAL BLADES
+PESTILENCE                      16  14   0   29  THE HOWL OF WAR
+JACK ACTION                     19  18   1   29  LAST COMMAND
+VINTOR ASHBEARD                 20  19   1   29  CRIMSON LEGION
+PIMPLE FARMER                   21  21   2   29  ENSANGUINE
+WILEM DRAKSTOR                  16  17   2   29  BETA
+CACKLE HAG                      24  20   5   28  NEGATIVE EVIL
+SLIK TOXIK                      27  19   2   27  ORCLAND RAIDERS
+B C R U                         18  13   1   27  ILLITERATES
+SLACKER MCGOBLIN                18  16   3   27  BETA
+PRASHIA NOOLONG                 14  17   3   27  The Replacments
+MONSTERROR                      14  19   2   27  UNINTELLIGENT DECISION
+MEOWTHAS FELINDRA               23  14   1   26  CRIMSON STRIX
+
+[1;31;99mSOULBOUND[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+HANNIBAL                        18  21   1   25  WARLORDS
+OUT OF THE BLACK                13  19   3   25  OPERATION: MINDCRIME
+BOTCH THE FLY                   19  13   4   24  BLOOD AND CIRCUSES
+ASKAAN JURDAAN                  22  17   3   24  CRIMSON STRIX
+COVFEFE                         26   6   3   23  ILLITERATES
+QUEEN TEEFS                     16  17   1   23  LEGION OF DENIAL
+PIPI LONGSTALKER                13  18   3   23  NEGATIVE EVIL
+SCISSORBALLS                    12  21   0   23  UNINTELLIGENT DECISION
+REUBEN                          13  23   1   23  GLADIATOR SANDWICH
+MADCAP                          21   4   3   21  SONGS OF TORMENT
+JOLLY ALL ALONE                 26  10   3   21  WEIRD AND SMOOCHES
+ESTEE DIZEZEE                   31  12   3   21  SONGS OF TORMENT
+GRUDU                           16  18   0   21  BANDE DE VERTE-BRUME
+HEATHCLIFF                      18  26   2   21  ON THE PROWL
+SHARP EYES                      15  22   2   21  AS I SEE IT
+SCRAM                           17  27   2   19  GO ON, GIT!
+GUNG-HO                         23  23   4   17  YO JOE!
+OMEGA                           31   4   3   16  LOUPS DE MONTREAL
+DUCK DODGERS                    21   5   1   15  RIEKLAND REAVERS
+HALLIS WINTERTHORN              25  18   5   15  THE SHADOW SYNDICATE
+KAMAITACHI                      15  11   3   15  BENEATH THE REMAINS
+BUMBLEBLUNDER                   26   3   5   14  LEGION OF DENIAL
+EVERYTHING JEN                  31  12   3   14  LEGION OF DENIAL
+NORK LE PETIT                   22  14   1   14  LES MULTIKILTURS
+HEAVY BONES                     13  15   2   14  HARD N' HEAVY
+ANKO                            25  22   0   13  HUMAN BEANS
+
+[1;31;99mNEWDEAD[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+BLOODERCUP                      23   7   1   11  FASHION BY CARNAGE
+REENK BLOODEYE                  11   8   1   11  CRIMSON LEGION
+- SANDOVAL LONGBEARD            12  12   0   11  THE SHADOW SYNDICATE
+- JANOS SLYNT                   14  15   0   11  THE ETERNAL BLADES
+KAMAITACHI                      21  19   4   10  WARRIORS OF DEATH
+- NATASHA FATALE                12  16   0   10  THE HOWL OF WAR
+DADDY LOPCHOP                   29  13   3    9  WEIRD AND SMOOCHES
+ZAPHOD                          18  12   2    9  HITCHHIKERS
+- BRAXX GNALFOR                  9  15   1    9  THE ETERNAL BLADES
+FELENILL LA GRACIEUSE           18   9   3    8  KEL VENGEANCE
+JULIUS UF CAESAR                27  20   3    8  COME OUT AND PLAY
+GAIAS JUNICUS                   18  21   1    6  THE APEX LEGION
+KHIDELL LUFIR                   12  10   0    4  LUDUS MATUTINUS
+FENGAR                          20   8   5    3  ORCLAND RAIDERS
+MS. PACMAN                      15  15   1    3  PIXEL HEROES
+FARLYN METALFORGE               16   9   3    2  STEEL REIGN
+CHOW BOX                        19  11   3    1  REJECT CANDY HEARTS
+RAZORBLADE SMILE                13   8   0    1  THE FIST OF DISSENT
+YULE TIDE GREETINGS             13   9   0    1  BOZOS FROM DOWN THE STREET
+
+(-) denotes a warrior that did not fight this turn
+
+
+[1;31;98mLAST TURN'S FIGHTS[0m
+===============================================================================================
+[1;31;99mIMMORTAL ARENA MATCHUPS[0m
+===============================================================================================
+REENK BLOODEYE crushed RAZORBLADE SMILE in a 1 minute decisive standard bout.
+KHIDELL LUFIR slimly defeated YULE TIDE GREETINGS in a 2 minute solid standard bout.
+MADCAP edged out DR KENNETH NOISEWATER in a 2 minute competent standard bout.
+FELENILL LA GRACIEUSE mutilated FARLYN METALFORGE in a 2 minute competent standard bout.
+DUCK DODGERS barely defeated KAMAITACHI in a 2 minute clean standard bout.
+FENGAR narrowly defeated HEAVY BONES in a 2 minute clean standard bout.
+BUMBLEBLUNDER narrowly defeated CHOW BOX in a 1 minute decisive standard bout.
+ELFARAN LE COQUINOU eviscerated CHESTNUT BALLOON KNOT in a 1 minute swift standard bout.
+THE VOICE INSIDE soundly defeated ERGLAMAN GRIMMORT in a 1 minute crushing standard bout.
+BLOODERCUP outclassed MS. PACMAN in a 1 minute swift standard bout.
+CHUN LI vanquished PESTILENCE in a 1 minute decisive standard bout.
+ZAPHOD firmly defeated PIPI LONGSTALKER in a 2 minute solid standard bout.
+SAKKRAD soundly defeated B C R U in a 1 minute swift standard bout.
+TRISTAN soundly defeated BLAST TYRANT in a 1 minute one-sided standard bout.
+TANNER THE TERRIBLE just outlasted WARSPITE in a 4 minute contested standard bout.
+ABSOLUTION barely outlasted PRASHIA NOOLONG in a 4 minute hard-fought standard bout.
+ZAROTH overpowered GHOST in a 1 minute decisive standard bout.
+BOF slew BOTCH THE FLY in a 2 minute solid standard bout.
+KAIN HIGHWIND slimly defeated CANDY WHOMPASS in a 2 minute competent standard bout.
+COVFEFE obliterated TUB E TANNER in a 1 minute swift standard bout.
+OUT OF THE BLACK outclassed KRUSHER NOLAST in a 1 minute swift standard bout.
+BAFFE slimly defeated LAWRENCE OF A LABIA in a 2 minute solid standard bout.
+KELFARCE bested MY RED THUMB in a 1 minute decisive standard bout.
+GROMMASH SHADOWSCAR decimated MONSTERROR in a 1 minute decisive standard bout.
+ECTOPLASM eked out a win against TRIVIUM in a 1 minute one-sided standard bout.
+BABYBLOOD SMOOTHIE slimly defeated WILEM DRAKSTOR in a 2 minute competent standard bout.
+GARFIELD crushed SCISSORBALLS in a 2 minute clean standard bout.
+SLACKER MCGOBLIN bested QUEEN TEEFS in a 1 minute swift standard bout.
+BLACK CATTICUS slimly defeated TUNG LASHOR in a 1 minute swift standard bout.
+MORGANA LEFEY eked out a win against VARNAK CINDERSPUR in a 1 minute crushing standard bout.
+SMALL ONE demolished BLOODBATH in a 2 minute clean standard bout.
+SCHARNHORST obliterated GRUDU in a 1 minute crushing standard bout.
+OMEGA handily defeated VERNON THE VILE in a 2 minute solid standard bout.
+SALVATION narrowly overcame VLAD TEPES in a 3 minute competent standard bout.
+POLTERGEIST obliterated BOEUF in a 1 minute decisive standard bout.
+ALISTER TEAGARDEN barely defeated CORNELIUS WEINERBOTTOM in a 2 minute competent standard bout.
+JOLLY ALL ALONE overpowered REUBEN in a 1 minute one-sided standard bout.
+NORK LE PETIT edged out MEOWTHAS FELINDRA in a 2 minute competent standard bout.
+SHARP EYES soundly defeated REJ CHYLDE in a 2 minute solid standard bout.
+SURGICAL STRIKE overpowered JACK ACTION in a 1 minute crushing standard bout.
+A SHOGUN NAMED MARCUS obliterated VORACIOUS SOUL in a 1 minute one-sided standard bout.
+ALDWULF CROSS squeaked past VENTDUNORD in a 3 minute solid standard bout.
+DAIN IRONFOOT barely defeated KALTRUS HILLWALKER in a 2 minute solid standard bout.
+HIN'TAL GLAIST slimly defeated KIK TRACEE in a 2 minute clean standard bout.
+LARA CROFT narrowly defeated HERESY in a 1 minute swift standard bout.
+VINTOR ASHBEARD barely outlasted MIDNITE GRIND in a 4 minute hard-fought standard bout.
+GIGGLIUS CHUCKLER narrowly defeated DISEMBODIED VOICE in a 2 minute solid standard bout.
+CARRY LIGHTNING vanquished LADY MARWEN in a 1 minute one-sided standard bout.
+ASKAAN JURDAAN demolished GAIAS JUNICUS in a 1 minute crushing standard bout.
+BEZOAR ACK decimated HANNIBAL in a 1 minute swift standard bout.
+ESTEE DIZEZEE outclassed KAMAITACHI in a 1 minute decisive standard bout.
+EREVAN ILESERE vanquished TAILCHASER in a 1 minute swift standard bout.
+DADDY LOPCHOP overpowered HEATHCLIFF in a 1 minute one-sided standard bout.
+SPECTER demolished PIMPLE FARMER in a 1 minute swift standard bout.
+VEXRA THE HUNTRESS overpowered HALLIS WINTERTHORN in a 1 minute decisive standard bout.
+EVERYTHING JEN bested SCRAM in a 2 minute solid standard bout.
+HUBERT THE HUGGABLE decimated CACKLE HAG in a 1 minute decisive standard bout.
+PHANTASM overcame BREAD CHEESE BACON in a 3 minute solid standard bout.
+EMBER SHARD barely defeated GUNG-HO in a 1 minute decisive standard bout.
+SLIK TOXIK eked out a win against BOB THE BOZO in a 2 minute solid standard bout.
+JULIUS UF CAESAR soundly defeated ANKO in a 1 minute crushing standard bout.
+TROMODON barely defeated SILENT LUCIDITY in a 1 minute decisive standard bout.
+EXCELSIOR demolished GROLLA GERTH in a 1 minute one-sided standard bout.
+GLIPPY THE GULLIBLE edged out DEEP-SIX in a 1 minute swift standard bout.
+DEDICATED TO CHAOS demolished The Redmasked Madman in a 1 minute decisive peasant bout.
+
+
+[1;31;98mTHE DEAD[0m
+NAME                             W   L   K  TEAM                          SLAIN BY                       TURN
+=============================================================================================================
+FARLYN METALFORGE               16   9   3  STEEL REIGN                   FELENILL LA GRACIEUSE            17
+CHESTNUT BALLOON KNOT           15  14   1  COME OUT AND PLAY             ELFARAN LE COQUINOU              17
+BOTCH THE FLY                   19  13   4  BLOOD AND CIRCUSES            BOF                              17
+
+
+[1;31;98mTHE GODS' JUDGMENT[0m
+===============================================================================================
+[1;31;99mASCENDED TO THE ELITE SPIRE[0m
+TROMODON (RIEKLAND REAVERS) -- 34-14-2
+The Soul Spire gave TROMODON a second chance, and they turned it into legend. The gods grant a third gift, a body renewed and free of every wound, and a place in the Elite Spire.
+
+[1;31;99mASCENDED TO THE ELITE SPIRE[0m
+HUBERT THE HUGGABLE (BREAKING SAD BOZOS) -- 28-15-3
+They were forgotten by the living and tested by the dead. Now the gods proclaim that HUBERT THE HUGGABLE has proven worthy. Flesh is restored, strength is returned, and the Elite Spire welcomes its newest immortal.
+
+[1;31;99mCLAIMED BY THE LAND OF THE DEAD[0m
+CHESTNUT BALLOON KNOT (COME OUT AND PLAY) -- 15-14-1, slain by ELFARAN LE COQUINOU
+CHESTNUT BALLOON KNOT was called back from the dark once and could not hold the light. The dark takes them again, this time without end.
+
+
+
+                      [1;31;98mBATTLE REPORT[0m
+
+MOST POPULAR RACE          RECORD IN THE SOUL SPIRE              
+===========================================================================
+|RACE              FIGHTS  RACE                  W -    L -    K  PERCENT|
+===========================================================================
+|Gnome                440  Gnome               290 -  150 -   39      65%|
+|Elf                  267  Elf                 143 -  124 -   23      53%|
+|Dwarf                260  Dwarf               144 -  116 -   20      55%|
+|Tabaxi               221  Tabaxi              109 -  112 -   13      49%|
+|Lizardfolk           132  Lizardfolk           44 -   88 -    3      33%|
+|Human                125  Human                57 -   68 -    7      45%|
+|Half-Orc             117  Half-Orc             37 -   80 -    5      31%|
+|Goblin               108  Goblin               34 -   74 -    2      31%|
+|Halfling              66  Halfling             29 -   37 -    5      43%|
+|Half-Elf              43  Half-Elf             19 -   24 -    2      44%|
+===========================================================================
+
+
+
+                      [1;31;98mTOP WARRIOR by MANAGER[0m
+
+MANAGER               WARRIOR                          W   L  K  TEAM NAME
+=====================================================================================
+B4youwereborn         SMALL ONE                       10   7  0  REJECT CANDY HEARTS
+Bloodied Entrails     HUBERT THE HUGGABLE             12   2  2  BREAKING SAD BOZOS
+Celtis                TRISTAN                         13   4  2  BANDE DE VERTE-BRUME
+Cyrus The Virus       DEEP-SIX                         9   8  0  YO JOE!
+D-man                 BREAD CHEESE BACON              11   6  1  GLADIATOR SANDWICH
+Darian Dargard        WARSPITE                        12   5  4  AT SEA
+ELCROUEL              KELFARCE                        16   1  5  MONSTRES DE LA TN
+Grey Phantom          PHANTASM                        11   6  1  SPIRITUAL ENTITIES
+Ilneval               DAIN IRONFOOT                   14   3  1  LAST COMMAND
+Lanista Rhegar        KHIDELL LUFIR                    1   1  0  LUDUS MATUTINUS
+Modofo                MY RED THUMB                    13   4  3  FASHION BY CARNAGE
+Nalkor Ironsides      KRUSHER NOLAST                   7  10  0  ALPHA
+Sanguine Savior       CORNELIUS WEINERBOTTOM           8   9  1  SUFFER SYSTEM
+Sleazee P Martinee    A SHOGUN NAMED MARCUS           14   3  2  PROFITS OF DOOM
+The Chosen One        KALTRUS HILLWALKER              12   5  3  THE PANTHEON OF STEEL
+The Lurker            SHARP EYES                       2  15  0  AS I SEE IT
+The Punisher          FARLYN METALFORGE                0   2  0  STEEL REIGN
+
+
+[1;31;98mHALL OF CHAMPIONS[0m
+===============================================================================================
+
+[1;31;99mPrevious Reigns[0m
+SILENT LUCIDITY (OPERATION: MINDCRIME) — Turns 15-15 (1T), 3 defenses
+EMBER SHARD (CRIMSON LEGION) — Turns 11-11 (1T), 3 defenses
+BOB THE BOZO (DIMWITTED BOZOS) — Turns 7-7 (1T), 1 defenses
+
+===============================================================================================

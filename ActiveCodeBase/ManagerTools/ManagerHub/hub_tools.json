@@ -1,0 +1,112 @@
+{
+  "tools": [
+    {
+      "id": "optimizer",
+      "name": "Warrior Optimizer",
+      "description": "Find the best challenge targets, plan a team's turn, and test gear and strategy in the Loadout Lab.",
+      "cwd": "ChallengeFinder",
+      "cmd": [
+        "challenge_finder.py"
+      ],
+      "gui": true,
+      "icon": "swords",
+      "group": "Plan and optimize"
+    },
+    {
+      "id": "replacement",
+      "name": "Replacement Builder",
+      "description": "Enter a new warrior's 55-point roll and get graded builds, gear and a training plan.",
+      "cwd": "ReplacementBuilder",
+      "cmd": [
+        "replacement_builder.py"
+      ],
+      "gui": true,
+      "icon": "scroll",
+      "group": "Plan and optimize"
+    },
+    {
+      "id": "managertools",
+      "name": "Manager Tools",
+      "description": "Promotion, training, fights, league intel and a what-if simulator, as a report in your browser.",
+      "cwd": "PlayerTools",
+      "cmd": [
+        "app.py"
+      ],
+      "gui": true,
+      "icon": "quill",
+      "group": "Reports"
+    },
+    {
+      "id": "dossier",
+      "name": "Rival Dossier",
+      "description": "Profile any rival manager: roster, styles, challenge habits, avoid lists, form, threats to your warriors, and a one-click counter-pick.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "rival_dossier.py"
+      ],
+      "gui": true,
+      "icon": "eye",
+      "group": "Scout your rivals"
+    },
+    {
+      "id": "advisor",
+      "name": "Strategy Advisor",
+      "description": "Test your warrior's strategy table against everyone it can challenge, or counter-pick against one opponent, and see which style or activity changes really help, re-tested on fresh fights.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "strategy_advisor.py"
+      ],
+      "gui": true,
+      "icon": "shield",
+      "group": "Plan and optimize"
+    },
+    {
+      "id": "scout",
+      "name": "Scout Desk",
+      "description": "Make a scouting report on any warrior in your saves, any time, without running a turn. Reports are kept in your scout library.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "scout_desk.py"
+      ],
+      "gui": true,
+      "icon": "spyglass",
+      "group": "Scout your rivals"
+    },
+    {
+      "id": "scoutdossiers",
+      "name": "Scout Dossiers",
+      "description": "Gather every saved scout report into a dossier for each manager and their warriors, as pages in your browser.",
+      "cwd": "OpponentIntel",
+      "cmd": [
+        "scout_dossiers.py"
+      ],
+      "gui": true,
+      "icon": "scroll",
+      "group": "Scout your rivals"
+    },
+    {
+      "id": "trainingadvisor",
+      "name": "Training Advisor",
+      "description": "See what each warrior should train next, and what training is wasted for their build: weapon family, strategy table, strength limits and the game's own training odds, read from the game files.",
+      "cwd": "TrainingAdvisor",
+      "cmd": [
+        "training_advisor.py"
+      ],
+      "gui": true,
+      "icon": "anvil",
+      "group": "Plan and optimize"
+    },
+    {
+      "id": "charactersheets",
+      "name": "Character Sheets",
+      "description": "Build a printable HTML character sheet for every warrior in your saves (Regular, Elite and Soul Spire), and open the saved sheets folder from inside the tool.",
+      "cwd": "CharacterSheets",
+      "cmd": [
+        "character_sheet_app.py"
+      ],
+      "gui": true,
+      "icon": "scroll",
+      "group": "Reports"
+    }
+  ]
+}

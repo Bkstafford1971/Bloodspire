@@ -1,0 +1,18 @@
+{
+  "sims": 30,
+  "workers": 6,
+  "saves_dir": "C:\\BloodspireTestEnv\\ManagerTools\\ChallengeFinder\\server_data",
+  "engine_dir": "C:\\BloodspireTestEnv",
+  "my_manager": "Ilneval",
+  "adv_sims": 100,
+  "adv_cap": 50,
+  "roster_arena": "Same arena as my warrior",
+  "adv_newseed": true,
+  "adv_arena": "Regular Arena",
+  "scout_name": "Brix Nails",
+  "scout_mistakes": false,
+  "scout_default_row": true,
+  "scout_autosave": true,
+  "scout_library_dir": "C:\\BloodspireTestEnv\\ManagerTools\\OpponentIntel\\scout_library",
+  "scout_open_after_bulk": false
+}

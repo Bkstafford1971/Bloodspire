@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "elite",
+  "team_id": 67,
+  "team_name": "HITCHHIKERS",
+  "manager_name": "B4youwereborn",
+  "bouts": [
+    {
+      "warrior_name": "ARTHUR",
+      "opponent_name": "GLURB THE GOLDEN",
+      "result": "WIN",
+      "minutes": 1,
+      "fight_id": 20,
+      "wins": 32,
+      "losses": 31,
+      "kills": 2,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "standard"
+    }
+  ],
+  "fight_logs": {
+    "20": "============================================================================\nGLURB THE GOLDEN                     vs                               ARTHUR\n50-11-3                              vs                              31-31-2\nTEAM: BOZOS FROM DOWN THE STREET     vs                    TEAM: HITCHHIKERS\nMANAGER: BLOODIED ENTRAILS           vs               MANAGER: B4YOUWEREBORN\nGnome Male                           vs                           Human Male\n============================================================================\n\nGLURB THE GOLDEN is 3'2\"\nGLURB THE GOLDEN weighs 80 lbs.\nGLURB THE GOLDEN A Legendary Hero. (pop. 98)\nGLURB THE GOLDEN enters the arena in HALF-PLATE and will wear a HELM.\nGLURB THE GOLDEN fights using a WAR HAMMER with an off-hand BUCKLER.\nGLURB THE GOLDEN has a WAR HAMMER strapped to his back.\n\nARTHUR is 5'7\"\nARTHUR weighs 182 lbs.\nARTHUR Known To The Crowd. (pop. 47)\nARTHUR enters the arena in HALF-PLATE and will wear a FULL HELM.\nARTHUR fights using a MILITARY PICK.\nARTHUR carries a MILITARY PICK over his shoulder.\n\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You are very tired                     Strike                  4  None            None\n2: You have taken heavy damage            Counterstrike           3  None            None\n3: You have taken medium damage           Wall of Steel           8  None            None\nD: Always (Default Loop)                  Counterstrike           2  None            None\n\n============================================================================\n\nCheers and applause fill the Elite Spire as the fighters take their places. This is where champions are tested.\n\n\nMINUTE 1\nThe roar of the crowd fades to an ominous silence!\nThe warriors circle each other, seeking advantage!\nThat is the kind of move that separates the elite from the rest.\n\nARTHUR tracks the arc of GLURB THE GOLDEN's stance, biding time for a fatal mistake\nARTHUR prepares a measured blow at GLURB THE GOLDEN's torso with his military pick\nGLURB THE GOLDEN watches like a hawk for the attack!\nThe attack is simply too strong to stop!\nARTHUR's military pick drives into GLURB THE GOLDEN's armor!\nARTHUR's military pick seeks to punch through steel. A weapon made for war. ARTHUR's weapon of choice.\n   The stab leaves a wound that gushes!\n   Gore flecks the cheering crowd!\n * GLURB THE GOLDEN switches to strategy 2\nGLURB THE GOLDEN settles into a still guard, waiting for the mistake\nGLURB THE GOLDEN prepares a measured blow at ARTHUR's torso with his war hammer\nARTHUR was prepared for exactly this attack!\nARTHUR pounces on the moment with immediate, brutal retaliation!\nARTHUR's military pick buries itself in GLURB THE GOLDEN's torso!\n   A ruinous hole is opened in the body!\nGLURB THE GOLDEN anchors himself, coiled and ready to explode\nGLURB THE GOLDEN strikes carefully at ARTHUR's midsection with his war hammer\nARTHUR commits fully to a solid defensive posture!\nYears of experience show as ARTHUR deflects precisely!\nARTHUR reads the parry and attacks into the gap immediately!\nARTHUR's military pick thrusts into GLURB THE GOLDEN's torso!\n   The steel bores a ghastly hole!\nGLURB THE GOLDEN bides his time, preparing to reverse the tide\nGLURB THE GOLDEN bashes at ARTHUR's torso with his war hammer\nARTHUR prepares a rock-solid parry!\nARTHUR turns the weapon aside without breaking stride!\nARTHUR capitalizes on the opening with a vicious counter-attack!\nARTHUR's military pick punches into GLURB THE GOLDEN's body!\n   The weapon is torn free from a gushing wound!\nGLURB THE GOLDEN appeals to his opponent to yield, or to the ref to stop it!\nMercy is shown! The crowd boos, but the fight ends!\n\nARTHUR has dominated the competition and earned his rightful victory!\n\nARTHUR has trained in Bash\nGLURB THE GOLDEN has trained in nothing"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "saves_dir": "C:\\BloodspireTestEnv\\ManagerTools\\ChallengeFinder\\server_data",
+  "engine_dir": "C:\\BloodspireTestEnv",
+  "sims": 100,
+  "top": 25,
+  "workers": 6,
+  "templates_dir": "C:\\BloodspireArena",
+  "planner_arena": "normal",
+  "planner_manager": "-Vandal-",
+  "server_url": "https://bloodspirearena.dpdns.org",
+  "planner_exclude": [
+    "-Vandal-",
+    "B4youwereborn",
+    "Brother BRAV",
+    "D-man",
+    "Sanguine Savior",
+    "Sleazee P Martinee",
+    "Test User",
+    "Trap Lord Jesus"
+  ],
+  "planner_min_pct": 75,
+  "planner_skip_new": true,
+  "planner_xp_mode": "Prefer",
+  "planner_gap_low": 4,
+  "planner_gap_high": 10,
+  "planner_rot_mode": "Prefer",
+  "planner_rot_turns": 3
+}

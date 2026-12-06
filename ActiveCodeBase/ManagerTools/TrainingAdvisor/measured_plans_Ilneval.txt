@@ -1,0 +1,1360 @@
+[RIEKLAND REAVERS, veteran, base win rate 75% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: ALDWULF CROSS  (Dwarf, INT 15 / CON 18)
+Main weapon Great Axe; off-hand Open Hand
+Styles used: Counterstrike 67%, Wall of Steel 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 17, 62% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  2. Dexterity  (now level 17.6, 62% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Dexterity  (now level 18.2, 62% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Great Axe (main weapon): 11 sessions, level 7 to about 8.6
+  Dexterity: 10 sessions, level 17 to about 21.8
+  Cleave: 6 sessions, level 5 to about 6.4
+  Intelligence: 3 sessions, level 15 to about 16.6
+
+==============================================================================
+
+[RIEKLAND REAVERS, veteran, base win rate 57% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: DUCK DODGERS  (Gnome, INT 15 / CON 15)
+Main weapon Mace; off-hand Target Shield
+Styles used: Counterstrike 50%, Parry 25%, Wall of Steel 25%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Mace (main weapon)  (now level 6, 29% chance)
+       +5 attack and +1 damage on every swing
+  2. Mace (main weapon)  (now level 6.3, 29% chance)
+       +5 attack and +1 damage on every swing
+  3. Mace (main weapon)  (now level 6.6, 29% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Mace (main weapon): 13 sessions, level 6 to about 9
+  Strength: 7 sessions, level 16 to about 18.7
+  Dexterity: 5 sessions, level 15 to about 17.7
+  Constitution: 3 sessions, level 15 to about 16.7
+  Parry: 2 sessions, level 7 to about 7.5
+
+==============================================================================
+
+[RIEKLAND REAVERS, elite, base win rate 98% over 3 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: FERAS BASI  (Gnome, INT 21 / CON 21)
+Main weapon Mace; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Sure Strike 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Constitution  (now level 21, 32% chance)
+       +4.5 HP per point and more endurance
+  2. Constitution  (now level 21.3, 32% chance)
+       +4.5 HP per point and more endurance
+  3. Constitution  (now level 21.6, 32% chance)
+       +4.5 HP per point and more endurance
+
+CURRENT QUEUE:
+  - Disarm: Low value: better uses exist
+  - Disarm: Low value: better uses exist
+  - Disarm: Low value: better uses exist
+
+ALREADY WASTED (cannot work for this build):
+  - Strike level 9: about 19 sessions spent. Mace is not a strike weapon, so Strike does nothing (it is: Bash)
+  - Charge level 7: about 13 sessions spent. Mace is not a thrust weapon or shield, and you are not fighting unarmed in Martial Combat, so Charge does nothing
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Constitution: 12 sessions, level 21 to about 25.1
+  Strength: 9 sessions, level 21 to about 24.1
+  Dexterity: 8 sessions, level 18 to about 20.8
+  Brawl: 1 sessions, level 0 to about 0.8
+
+==============================================================================
+
+[RIEKLAND REAVERS, normal, base win rate 62% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: KASHAW VESH  (Dwarf, INT 18 / CON 22)
+Main weapon Mace; off-hand Target Shield
+Styles used: Parry 50%, Sure Strike 17%, Counterstrike 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Riposte  (now level 0, 62% chance)
+       Counterattack chance after a strong parry
+  2. Riposte  (now level 0.6, 62% chance)
+       Counterattack chance after a strong parry
+  3. Riposte  (now level 1.2, 62% chance)
+       Counterattack chance after a strong parry
+
+CURRENT QUEUE:
+  - Mace (main weapon): Train now
+  - Mace (main weapon): Train now
+  - Mace (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Riposte: 13 sessions, level 0 to about 5.7
+  Mace (main weapon): 9 sessions, level 1 to about 5
+  Parry: 4 sessions, level 3 to about 4.6
+  Dexterity: 2 sessions, level 7 to about 8.5
+  Intelligence: 2 sessions, level 18 to about 19.5
+
+==============================================================================
+
+[RIEKLAND REAVERS, normal, base win rate 83% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: R'SHANN  (Gnome, INT 16 / CON 13)
+Main weapon Short Sword; off-hand Target Shield
+Styles used: Counterstrike 67%, Wall of Steel 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Short Sword (main weapon)  (now level 6, 31% chance)
+       +5 attack and +1 damage on every swing
+  2. Short Sword (main weapon)  (now level 6.3, 31% chance)
+       +5 attack and +1 damage on every swing
+  3. Short Sword (main weapon)  (now level 6.6, 31% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Short Sword (main weapon): Train now
+  - Short Sword (main weapon): Train now
+  - Short Sword (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Sword (main weapon): 12 sessions, level 6 to about 9
+  Dexterity: 6 sessions, level 17 to about 19.8
+  Charge: 5 sessions, level 0 to about 2.8
+  Strength: 4 sessions, level 13 to about 15
+  Constitution: 3 sessions, level 13 to about 14.5
+
+==============================================================================
+
+[RIEKLAND REAVERS, normal, base win rate 50% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SARAYA  (Dwarf, INT 17 / CON 17)
+Main weapon Short Spear; off-hand Target Shield
+Styles used: Counterstrike 50%, Parry 17%, Decoy 17%, Lunge 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Short Spear (main weapon)  (now level 2, 47% chance)
+       +5 attack and +1 damage on every swing
+  2. Short Spear (main weapon)  (now level 2.5, 47% chance)
+       +5 attack and +1 damage on every swing
+  3. Short Spear (main weapon)  (now level 2.9, 47% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Short Spear (main weapon): Train now
+  - Short Spear (main weapon): Train now
+  - Short Spear (main weapon): Train now
+
+ALREADY WASTED (cannot work for this build):
+  - Battle Axe (not carried) level 1: about 2 sessions spent. You do not carry a Battle Axe; that skill is not used
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Spear (main weapon): 13 sessions, level 2 to about 6.4
+  Intelligence: 8 sessions, level 17 to about 20.8
+  Strength: 5 sessions, level 12 to about 14.3
+  Charge: 3 sessions, level 0 to about 1.6
+  Dexterity: 1 sessions, level 11 to about 11.5
+
+==============================================================================
+
+[RIEKLAND REAVERS, elite, base win rate 34% over 3 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: STERRENHEMEL  (Elf, INT 17 / CON 17)
+Main weapon Dagger; off-hand Dagger
+Styles used: Wall of Steel 50%, Sure Strike 17%, Slash 17%, Counterstrike 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 58% chance)
+       +3 attack and +1/3 damage per level with Dagger
+  2. Dexterity  (now level 17, 58% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Charge  (now level 0.6, 58% chance)
+       +3 attack and +1/3 damage per level with Dagger
+
+CURRENT QUEUE:
+  - Dagger (main weapon): Train now
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 9 sessions, level 0 to about 4.2
+  Dexterity: 8 sessions, level 17 to about 20.8
+  Dagger (main weapon): 6 sessions, level 8 to about 9.1
+  Feint: 5 sessions, level 1 to about 3.3
+  Constitution: 2 sessions, level 17 to about 18.1
+
+==============================================================================
+
+[RIEKLAND REAVERS, elite, base win rate 36% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: TRIGARD  (Dwarf, INT 15 / CON 16)
+Main weapon Broad Sword; off-hand Target Shield
+Styles used: Defend 67%, Parry 33%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+Note: This warrior uses a separate challenge strategy table; this analysis reads the normal table.
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 16, 55% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Strength  (now level 16.6, 55% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  3. Strength  (now level 17.1, 55% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+  - Parry: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 13 sessions, level 16 to about 21.3
+  Broad Sword (main weapon): 9 sessions, level 7 to about 8.4
+  Charge: 4 sessions, level 0 to about 1.9
+  Constitution: 3 sessions, level 16 to about 17.4
+  Dexterity: 1 sessions, level 14 to about 14.4
+
+==============================================================================
+
+[RIEKLAND REAVERS, veteran, base win rate 79% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: TROMODON  (Gnome, INT 16 / CON 15)
+Main weapon Mace; off-hand Target Shield
+Styles used: Counterstrike 67%, Decoy 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 13, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Dexterity  (now level 16, 59% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Strength  (now level 13.6, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 13 sessions, level 13 to about 18.7
+  Dexterity: 8 sessions, level 16 to about 20
+  Constitution: 6 sessions, level 15 to about 18.1
+  Feint: 3 sessions, level 0 to about 1.8
+
+==============================================================================
+
+[RIEKLAND REAVERS, veteran, base win rate 63% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: VORACIOUS SOUL  (Gnome, INT 15 / CON 17)
+Main weapon Short Sword; off-hand Target Shield
+Styles used: Counterstrike 67%, Calculated Attack 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 14, 65% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Charge  (now level 0, 59% chance)
+       +3 attack and +1/3 damage per level with Short Sword
+  3. Strength  (now level 14.7, 65% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Short Sword (main weapon): Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 9 sessions, level 14 to about 18.7
+  Charge: 8 sessions, level 0 to about 4
+  Short Sword (main weapon): 5 sessions, level 8 to about 9.1
+  Dexterity: 4 sessions, level 14 to about 16.4
+  Constitution: 3 sessions, level 17 to about 18.8
+  Feint: 1 sessions, level 0 to about 0.6
+
+==============================================================================
+
+[RIEKLAND REAVERS, normal, base win rate 92% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: VORUGAL ORTHAX  (Tabaxi, INT 18 / CON 18)
+Main weapon Heavy Barbed Whip; off-hand Target Shield
+Styles used: Slash 50%, Decoy 17%, Wall of Steel 17%, Engage & Withdraw 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Constitution  (now level 18, 62% chance)
+       +4.5 HP per point and more endurance
+  2. Dexterity  (now level 18, 62% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 83%, dodge 17% of your fighting
+  3. Heavy Barbed Whip (main weapon)  (now level 7, 21% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+
+ALREADY WASTED (cannot work for this build):
+  - Slash level 5: about 10 sessions spent. Heavy Barbed Whip is not a slash weapon, so Slash does nothing (it is: none of Strike/Slash/Cleave/Bash)
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Heavy Barbed Whip (main weapon): 10 sessions, level 7 to about 9.1
+  Constitution: 8 sessions, level 18 to about 22
+  Dexterity: 6 sessions, level 18 to about 21.2
+  Feint: 4 sessions, level 0 to about 2.3
+  Strength: 2 sessions, level 18 to about 19.2
+
+==============================================================================
+
+[RIEKLAND REAVERS, normal, base win rate 52% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: WITCH HAZEL  (Gnome, INT 15 / CON 15)
+Main weapon Mace; off-hand Target Shield
+Styles used: Parry 50%, Sure Strike 17%, Wall of Steel 17%, Bash 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Mace (main weapon)  (now level 2, 49% chance)
+       +5 attack and +1 damage on every swing
+  2. Mace (main weapon)  (now level 2.5, 49% chance)
+       +5 attack and +1 damage on every swing
+  3. Mace (main weapon)  (now level 3, 49% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Mace (main weapon): Train now
+  - Mace (main weapon): Train now
+  - Mace (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Mace (main weapon): 13 sessions, level 2 to about 6.8
+  Strength: 8 sessions, level 15 to about 19
+  Parry: 6 sessions, level 3 to about 5.3
+  Dexterity: 3 sessions, level 10 to about 11.7
+
+==============================================================================
+
+[VESTIAN RENEGADES, elite, base win rate 30% over 13 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: BAD MR. FROSTY  (Elf, INT 17 / CON 17)
+Main weapon Javelin; off-hand Javelin
+Styles used: Wall of Steel 67%, Counterstrike 33%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 58% chance)
+       +3 attack and +1/3 damage per level with Javelin; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Charge  (now level 0.6, 58% chance)
+       +3 attack and +1/3 damage per level with Javelin; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Constitution  (now level 17, 58% chance)
+       +4.5 HP per point and more endurance
+
+CURRENT QUEUE:
+  - Dexterity: Worth it
+  - Dexterity: Worth it
+  - Dexterity: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Javelin (main weapon): 11 sessions, level 7 to about 9
+  Charge: 8 sessions, level 0 to about 3.8
+  Constitution: 7 sessions, level 17 to about 20.4
+  Dexterity: 3 sessions, level 15 to about 16.5
+  Intelligence: 1 sessions, level 17 to about 17.6
+
+==============================================================================
+
+[VESTIAN RENEGADES, normal, base win rate 21% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: FORNIK DAGGERHEART  (Gnome, INT 17 / CON 17)
+Main weapon Short Sword; off-hand Dagger
+Styles used: Counterstrike 67%, Engage & Withdraw 17%, Parry 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Short Sword (main weapon)  (now level 0, 65% chance)
+       +5 attack and +1 damage on every swing
+  2. Short Sword (main weapon)  (now level 0.7, 65% chance)
+       +5 attack and +1 damage on every swing
+  3. Short Sword (main weapon)  (now level 1.3, 65% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Sword (main weapon): 14 sessions, level 0 to about 6.4
+  Parry: 5 sessions, level 1 to about 3.7
+  Dexterity: 5 sessions, level 13 to about 15.9
+  Strength: 5 sessions, level 13 to about 15.9
+  Charge: 1 sessions, level 0 to about 0.7
+
+==============================================================================
+
+[VESTIAN RENEGADES, normal, base win rate 38% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: GRISHNAKH  (Tabaxi, INT 14 / CON 17)
+Main weapon Bola; off-hand Dagger
+Styles used: Engage & Withdraw 50%, Sure Strike 17%, Wall of Steel 17%, Counterstrike 17%
+Fights by parry 50%, by dodge 50%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Bola (main weapon)  (now level 1, 43% chance)
+       +5 attack and +1 damage on every swing
+  2. Bola (main weapon)  (now level 1.4, 43% chance)
+       +5 attack and +1 damage on every swing
+  3. Bola (main weapon)  (now level 1.8, 43% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Bola (main weapon): Train now
+  - Bola (main weapon): Train now
+  - Bola (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Bola (main weapon): 14 sessions, level 1 to about 5.6
+  Dexterity: 7 sessions, level 9 to about 12.4
+  Intelligence: 5 sessions, level 14 to about 16.1
+  Strength: 4 sessions, level 13 to about 15.1
+
+==============================================================================
+
+[VESTIAN RENEGADES, normal, base win rate 56% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: HERK GREENSTONE  (Dwarf, INT 19 / CON 19)
+Main weapon War Flail; off-hand Target Shield
+Styles used: Counterstrike 67%, Sure Strike 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. War Flail (main weapon)  (now level 6, 28% chance)
+       +5 attack and +1 damage on every swing
+  2. War Flail (main weapon)  (now level 6.3, 28% chance)
+       +5 attack and +1 damage on every swing
+  3. War Flail (main weapon)  (now level 6.5, 28% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Parry: Train now
+  - Parry: Train now
+  - Parry: Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  War Flail (main weapon): 13 sessions, level 6 to about 9.1
+  Parry: 5 sessions, level 6 to about 7.2
+  Dexterity: 5 sessions, level 7 to about 9.8
+  Strength: 4 sessions, level 15 to about 17.4
+  Constitution: 2 sessions, level 19 to about 20.3
+  Bash: 1 sessions, level 0 to about 0.7
+
+==============================================================================
+
+[VESTIAN RENEGADES, veteran, base win rate 34% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: MIDNITE GRIND  (Tabaxi, INT 15 / CON 17)
+Main weapon Javelin; off-hand Dagger
+Styles used: Engage & Withdraw 50%, Sure Strike 17%, Wall of Steel 17%, Strike 17%
+Fights by parry 50%, by dodge 50%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 52% chance)
+       +3 attack and +1/3 damage per level with Javelin; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Charge  (now level 0.5, 52% chance)
+       +3 attack and +1/3 damage per level with Javelin; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Charge  (now level 1, 52% chance)
+       +3 attack and +1/3 damage per level with Javelin; spear charge also lowers the foe's parry and boosts your opening charge
+
+CURRENT QUEUE:
+  - Acrobatics: Low value: better uses exist
+  - Javelin (main weapon): Low value: better uses exist
+  - Initiative: Already maxed: this session does nothing
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 13 sessions, level 0 to about 5.1
+  Dexterity: 6 sessions, level 15 to about 18
+  Feint: 5 sessions, level 0 to about 2.4
+  Strength: 4 sessions, level 13 to about 15.1
+  Constitution: 2 sessions, level 17 to about 18.1
+
+==============================================================================
+
+[VESTIAN RENEGADES, elite, base win rate 54% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: RUUBOLM KRASK  (Half-Orc, INT 12 / CON 20)
+Main weapon Battle Flail; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Defend 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Bash  (now level 0, 46% chance)
+       5% per level to break through a parry, drain endurance, knock down (Battle Flail is a bash weapon)
+  2. Bash  (now level 0.5, 46% chance)
+       5% per level to break through a parry, drain endurance, knock down (Battle Flail is a bash weapon)
+  3. Constitution  (now level 20, 46% chance)
+       +4.5 HP per point and more endurance
+
+CURRENT QUEUE:
+  - Battle Flail (main weapon): Worth it
+  - Battle Flail (main weapon): Worth it
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Bash: 10 sessions, level 0 to about 3.8
+  Constitution: 8 sessions, level 20 to about 22.9
+  Battle Flail (main weapon): 4 sessions, level 8 to about 8.5
+  Feint: 4 sessions, level 0 to about 1.7
+  Dexterity: 3 sessions, level 15 to about 15.9
+  Strength: 1 sessions, level 20 to about 20.5
+
+==============================================================================
+
+[VESTIAN RENEGADES, normal, base win rate 47% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SANTA'S LIL HELPER  (Halfling, INT 13 / CON 16)
+Main weapon Scimitar; off-hand Open Hand
+Styles used: Counterstrike 67%, Slash 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Scimitar (main weapon)  (now level 1, 41% chance)
+       +5 attack and +1 damage on every swing
+  2. Scimitar (main weapon)  (now level 1.4, 41% chance)
+       +5 attack and +1 damage on every swing
+  3. Scimitar (main weapon)  (now level 1.8, 41% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Scimitar (main weapon): Train now
+  - Scimitar (main weapon): Train now
+  - Scimitar (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Scimitar (main weapon): 16 sessions, level 1 to about 5.8
+  Strength: 5 sessions, level 17 to about 19.5
+  Cleave: 3 sessions, level 0 to about 1.3
+  Dexterity: 3 sessions, level 11 to about 12.4
+  Charge: 2 sessions, level 0 to about 0.9
+  Intelligence: 1 sessions, level 13 to about 13.6
+
+==============================================================================
+
+[VESTIAN RENEGADES, elite, base win rate 65% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: TI STEELE  (Elf, INT 16 / CON 11)
+Main weapon Scimitar; off-hand Scimitar
+Styles used: Counterstrike 83%, Lunge 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+Note: This warrior uses a separate challenge strategy table; this analysis reads the normal table.
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 55% chance)
+       +3 attack and +1/3 damage per level with Scimitar
+  2. Charge  (now level 0.6, 55% chance)
+       +3 attack and +1/3 damage per level with Scimitar
+  3. Charge  (now level 1.1, 55% chance)
+       +3 attack and +1/3 damage per level with Scimitar
+
+CURRENT QUEUE:
+  - Acrobatics: Low value: better uses exist
+  - Acrobatics: Low value: better uses exist
+  - Acrobatics: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 10 sessions, level 0 to about 4.3
+  Cleave: 7 sessions, level 0 to about 3.3
+  Constitution: 7 sessions, level 11 to about 13.5
+  Strength: 4 sessions, level 13 to about 14.5
+  Dexterity: 2 sessions, level 17 to about 17.8
+
+==============================================================================
+
+[VESTIAN RENEGADES, normal, base win rate 31% over 15 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: VEX STORMRAGE  (Gnome, INT 15 / CON 17)
+Main weapon Short Sword; off-hand Target Shield
+Styles used: Counterstrike 67%, Wall of Steel 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 15, 65% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Strength  (now level 15.7, 65% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  3. Strength  (now level 16.3, 65% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 15 sessions, level 15 to about 21.7
+  Charge: 6 sessions, level 0 to about 3.1
+  Constitution: 6 sessions, level 17 to about 20.4
+  Dexterity: 3 sessions, level 10 to about 11.8
+
+==============================================================================
+
+[LAST COMMAND, normal, base win rate 61% over 15 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: BRAHM STONEMANTLE  (Dwarf, INT 15 / CON 17)
+Main weapon Great Axe; off-hand Tower Shield
+Styles used: Parry 67%, Counterstrike 33%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 19, 58% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Strength  (now level 19.6, 58% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  3. Strength  (now level 20.1, 58% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Cleave: Train now
+  - Riposte: Low value: better uses exist
+  - Parry: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 12 sessions, level 19 to about 24.2
+  Cleave: 8 sessions, level 6 to about 7.5
+  Constitution: 5 sessions, level 17 to about 19.6
+  Dexterity: 3 sessions, level 10 to about 11.6
+  Great Axe (main weapon): 2 sessions, level 7 to about 7.3
+
+==============================================================================
+
+[LAST COMMAND, elite, base win rate 96% over 3 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: CRITICAL MASS  (Half-Orc, INT 14 / CON 25)
+Main weapon Battle Flail; off-hand Target Shield
+Styles used: Wall of Steel 50%, Counterstrike 33%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 17, 42% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  2. Dexterity  (now level 17.4, 42% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Feint  (now level 0, 51% chance)
+       +2 on every attack
+
+CURRENT QUEUE:
+  - Parry: Train now
+  - Bash: Worth it
+  - Riposte: Already maxed: this session does nothing
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Dexterity: 18 sessions, level 17 to about 24.2
+  Parry: 6 sessions, level 7 to about 8
+  Feint: 6 sessions, level 0 to about 2.7
+
+==============================================================================
+
+[LAST COMMAND, veteran, base win rate 63% over 7 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: DAIN IRONFOOT  (Dwarf, INT 15 / CON 17)
+Main weapon Bastard Sword; off-hand Target Shield
+Styles used: Counterstrike 50%, Sure Strike 17%, Wall of Steel 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Cleave  (now level 0, 52% chance)
+       5% per level to break through a parry and splinter the guard (Bastard Sword is a cleave weapon)
+  2. Cleave  (now level 0.5, 52% chance)
+       5% per level to break through a parry and splinter the guard (Bastard Sword is a cleave weapon)
+  3. Cleave  (now level 1, 52% chance)
+       5% per level to break through a parry and splinter the guard (Bastard Sword is a cleave weapon)
+
+CURRENT QUEUE:
+  - Slash: Low value: better uses exist
+  - Slash: Low value: better uses exist
+  - Parry: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Cleave: 10 sessions, level 0 to about 4.2
+  Charge: 7 sessions, level 0 to about 3.1
+  Strength: 6 sessions, level 15 to about 18
+  Constitution: 6 sessions, level 17 to about 20
+  Feint: 1 sessions, level 0 to about 0.5
+
+==============================================================================
+
+[LAST COMMAND, veteran, base win rate 32% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: JACK ACTION  (Tabaxi, INT 17 / CON 18)
+Main weapon Short Spear; off-hand Open Hand
+Styles used: Engage & Withdraw 50%, Sure Strike 17%, Wall of Steel 17%, Lunge 17%
+Fights by parry 33%, by dodge 67%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 58% chance)
+       +3 attack and +1/3 damage per level with Short Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Short Spear (main weapon)  (now level 6, 25% chance)
+       +5 attack and +1 damage on every swing
+  3. Charge  (now level 0.6, 58% chance)
+       +3 attack and +1/3 damage per level with Short Spear; spear charge also lowers the foe's parry and boosts your opening charge
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Spear (main weapon): 11 sessions, level 6 to about 8.2
+  Charge: 6 sessions, level 0 to about 3
+  Strength: 4 sessions, level 11 to about 13.3
+  Constitution: 4 sessions, level 18 to about 20.3
+  Dexterity: 3 sessions, level 13 to about 14.8
+  Feint: 1 sessions, level 0 to about 0.6
+  Intelligence: 1 sessions, level 17 to about 17.6
+
+==============================================================================
+
+[LAST COMMAND, normal, base win rate 40% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: LORD SULSETGOTE  (Gnome, INT 15 / CON 17)
+Main weapon Short Sword; off-hand Target Shield
+Styles used: Wall of Steel 67%, Counterstrike 17%, Decoy 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Short Sword (main weapon)  (now level 6, 29% chance)
+       +5 attack and +1 damage on every swing
+  2. Dexterity  (now level 13, 65% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Short Sword (main weapon)  (now level 6.3, 29% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Initiative: Worth it
+  - Initiative: Worth it
+  - Initiative: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Sword (main weapon): 13 sessions, level 6 to about 9
+  Dexterity: 7 sessions, level 13 to about 16.8
+  Strength: 6 sessions, level 13 to about 16.4
+  Intelligence: 3 sessions, level 15 to about 16.8
+  Parry: 1 sessions, level 6 to about 6.3
+
+==============================================================================
+
+[LAST COMMAND, normal, base win rate 48% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: TAINTED ANGEL  (Elf, INT 15 / CON 15)
+Main weapon Scimitar; off-hand Dagger
+Styles used: Lunge 50%, Counterstrike 33%, Engage & Withdraw 17%
+Fights by parry 33%, by dodge 67%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 13, 52% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 33%, dodge 67% of your fighting
+  2. Dexterity  (now level 13.5, 52% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 33%, dodge 67% of your fighting
+  3. Charge  (now level 0, 52% chance)
+       +3 attack and +1/3 damage per level with Scimitar
+
+CURRENT QUEUE:
+  - Parry: Worth it
+  - Parry: Worth it
+  - Parry: Worth it
+
+ALREADY WASTED (cannot work for this build):
+  - Stiletto (not carried) level 1: about 2 sessions spent. You do not carry a Stiletto; that skill is not used
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Scimitar (main weapon): 9 sessions, level 6 to about 7.6
+  Dexterity: 9 sessions, level 13 to about 16.8
+  Charge: 7 sessions, level 0 to about 3.1
+  Cleave: 3 sessions, level 0 to about 1.5
+  Feint: 2 sessions, level 0 to about 1
+
+==============================================================================
+
+[LAST COMMAND, normal, base win rate 59% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: THE MANIMAL  (Dwarf, INT 18 / CON 15)
+Main weapon Boar Spear; off-hand Target Shield
+Styles used: Counterstrike 83%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Boar Spear (main weapon)  (now level 5, 32% chance)
+       +5 attack and +1 damage on every swing
+  2. Boar Spear (main weapon)  (now level 5.3, 32% chance)
+       +5 attack and +1 damage on every swing
+  3. Charge  (now level 0, 62% chance)
+       +3 attack and +1/3 damage per level with Boar Spear; spear charge also lowers the foe's parry and boosts your opening charge
+
+CURRENT QUEUE:
+  - Boar Spear (main weapon): Train now
+  - Boar Spear (main weapon): Train now
+  - Boar Spear (main weapon): Train now
+
+ALREADY WASTED (cannot work for this build):
+  - Javelin (not carried) level 1: about 2 sessions spent. You do not carry a Javelin; that skill is not used
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Boar Spear (main weapon): 17 sessions, level 5 to about 9
+  Charge: 8 sessions, level 0 to about 4
+  Parry: 3 sessions, level 5 to about 5.9
+  Strength: 2 sessions, level 19 to about 20
+
+==============================================================================
+
+[LAST COMMAND, normal, base win rate 34% over 15 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: VASHIRA VESPER  (Gnome, INT 14 / CON 15)
+Main weapon War Hammer; off-hand Target Shield
+Styles used: Parry 67%, Counterstrike 33%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 16, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Strength  (now level 16.6, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  3. Strength  (now level 17.2, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Bash: Worth it
+  - Bash: Worth it
+  - Bash: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 12 sessions, level 16 to about 21.4
+  War Hammer (main weapon): 10 sessions, level 6 to about 8.3
+  Bash: 3 sessions, level 5 to about 5.9
+  Dexterity: 3 sessions, level 13 to about 14.7
+  Constitution: 2 sessions, level 15 to about 16.2
+
+==============================================================================
+
+[SILENT RAGE, elite, base win rate 20% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: DANXEN WORGAR  (Lizardfolk, INT 15 / CON 15)
+Main weapon Long Spear; off-hand Open Hand
+Styles used: Lunge 50%, Sure Strike 17%, Counterstrike 17%, Wall of Steel 17%
+Fights by parry 50%, by dodge 50%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 52% chance)
+       +3 attack and +1/3 damage per level with Long Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Charge  (now level 0.5, 52% chance)
+       +3 attack and +1/3 damage per level with Long Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Charge  (now level 1, 52% chance)
+       +3 attack and +1/3 damage per level with Long Spear; spear charge also lowers the foe's parry and boosts your opening charge
+
+CURRENT QUEUE:
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+  - Riposte: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Long Spear (main weapon): 14 sessions, level 7 to about 9.1
+  Charge: 11 sessions, level 0 to about 4.5
+  Sweep: 3 sessions, level 0 to about 1.5
+  Dexterity: 2 sessions, level 15 to about 15.7
+
+==============================================================================
+
+[SILENT RAGE, normal, base win rate 43% over 15 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: FINN BLOODMACE  (Half-Elf, INT 15 / CON 11)
+Main weapon War Hammer; off-hand Target Shield
+Styles used: Wall of Steel 50%, Counterstrike 17%, Parry 17%, Sure Strike 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 15, 40% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  2. Dexterity  (now level 15.4, 40% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Dexterity  (now level 15.8, 40% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+
+CURRENT QUEUE:
+  - Riposte: Low value: better uses exist
+  - Bash: Already maxed: this session does nothing
+  - Riposte: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Dexterity: 11 sessions, level 15 to about 18.6
+  Strength: 9 sessions, level 13 to about 16.1
+  Constitution: 6 sessions, level 11 to about 13
+  Initiative: 2 sessions, level 6 to about 6.4
+  Feint: 2 sessions, level 0 to about 1
+
+==============================================================================
+
+[SILENT RAGE, normal, base win rate 32% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: HONG KONG PHOOEY  (Gnome, INT 13 / CON 18)
+Main weapon War Hammer; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 19, 69% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  2. Dexterity  (now level 19.7, 69% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Strength  (now level 13, 69% chance)
+       You are under War Hammer's strength limit: damage is cut 5%; each point recovers 5%
+
+CURRENT QUEUE:
+  - Parry: Worth it
+  - Parry: Worth it
+  - Parry: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 8 sessions, level 13 to about 17.5
+  War Hammer (main weapon): 7 sessions, level 6 to about 7.6
+  Dexterity: 7 sessions, level 19 to about 23
+  Parry: 3 sessions, level 7 to about 7.6
+  Bash: 3 sessions, level 6 to about 6.8
+  Constitution: 1 sessions, level 18 to about 18.7
+  Intelligence: 1 sessions, level 13 to about 13.6
+
+==============================================================================
+
+[SILENT RAGE, veteran, base win rate 39% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: KIK TRACEE  (Dwarf, INT 14 / CON 15)
+Main weapon Boar Spear; off-hand Target Shield
+Styles used: Wall of Steel 50%, Sure Strike 17%, Engage & Withdraw 17%, Parry 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 48% chance)
+       +3 attack and +1/3 damage per level with Boar Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Charge  (now level 0.5, 48% chance)
+       +3 attack and +1/3 damage per level with Boar Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Charge  (now level 0.9, 48% chance)
+       +3 attack and +1/3 damage per level with Boar Spear; spear charge also lowers the foe's parry and boosts your opening charge
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 9 sessions, level 0 to about 3.6
+  Strength: 8 sessions, level 14 to about 17.5
+  Boar Spear (main weapon): 6 sessions, level 7 to about 7.9
+  Constitution: 5 sessions, level 15 to about 17.4
+  Feint: 1 sessions, level 0 to about 0.5
+  Intelligence: 1 sessions, level 14 to about 14.5
+
+==============================================================================
+
+[SILENT RAGE, normal, base win rate 33% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: MENTALLY YOURS  (Elf, INT 15 / CON 15)
+Main weapon Epee; off-hand Epee
+Styles used: Wall of Steel 67%, Counterstrike 17%, Lunge 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Epee (main weapon)  (now level 1, 47% chance)
+       +5 attack and +1 damage on every swing
+  2. Epee (main weapon)  (now level 1.5, 47% chance)
+       +5 attack and +1 damage on every swing
+  3. Epee (main weapon)  (now level 1.9, 47% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Epee (main weapon): Train now
+  - Epee (main weapon): Train now
+  - Epee (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Epee (main weapon): 17 sessions, level 1 to about 6.5
+  Dexterity: 6 sessions, level 16 to about 18.8
+  Charge: 5 sessions, level 0 to about 2.4
+  Strength: 2 sessions, level 13 to about 13.8
+
+==============================================================================
+
+[SILENT RAGE, veteran, base win rate 44% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SAKKRAD  (Elf, INT 15 / CON 16)
+Main weapon Epee; off-hand Epee
+Styles used: Engage & Withdraw 50%, Decoy 17%, Wall of Steel 17%, Slash 17%
+Fights by parry 50%, by dodge 50%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 52% chance)
+       +3 attack and +1/3 damage per level with Epee
+  2. Charge  (now level 0.5, 52% chance)
+       +3 attack and +1/3 damage per level with Epee
+  3. Dexterity  (now level 16, 55% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 50%, dodge 50% of your fighting
+
+CURRENT QUEUE:
+  - Parry: Worth it
+  - Parry: Worth it
+  - Parry: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 9 sessions, level 0 to about 3.8
+  Dexterity: 8 sessions, level 16 to about 19.6
+  Constitution: 6 sessions, level 16 to about 18.9
+  Feint: 5 sessions, level 0 to about 2.4
+  Parry: 1 sessions, level 2 to about 2.4
+  Strength: 1 sessions, level 14 to about 14.4
+
+==============================================================================
+
+[SILENT RAGE, normal, base win rate 47% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SPONGE GOLEM  (Dwarf, INT 13 / CON 16)
+Main weapon War Flail; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Dexterity  (now level 15, 55% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  2. Dexterity  (now level 15.6, 55% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 100%, dodge 0% of your fighting
+  3. Strength  (now level 15, 55% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - War Flail (main weapon): Train now
+  - War Flail (main weapon): Train now
+  - War Flail (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Dexterity: 9 sessions, level 15 to about 19
+  Strength: 9 sessions, level 15 to about 19
+  War Flail (main weapon): 7 sessions, level 6 to about 7.2
+  Intelligence: 3 sessions, level 13 to about 14.6
+  Initiative: 2 sessions, level 0 to about 0.9
+
+==============================================================================
+
+[SILENT RAGE, normal, base win rate 33% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: V'SHNAUK  (Dwarf, INT 17 / CON 16)
+Main weapon War Flail; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. War Flail (main weapon)  (now level 4, 36% chance)
+       +5 attack and +1 damage on every swing
+  2. War Flail (main weapon)  (now level 4.4, 36% chance)
+       +5 attack and +1 damage on every swing
+  3. War Flail (main weapon)  (now level 4.7, 36% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - War Flail (main weapon): Train now
+  - War Flail (main weapon): Train now
+  - War Flail (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  War Flail (main weapon): 10 sessions, level 4 to about 6.8
+  Strength: 5 sessions, level 15 to about 17.5
+  Parry: 4 sessions, level 6 to about 6.9
+  Constitution: 4 sessions, level 16 to about 18
+  Intelligence: 4 sessions, level 17 to about 19
+  Dexterity: 3 sessions, level 8 to about 9.6
+
+==============================================================================
+
+[ORCLAND RAIDERS, veteran, base win rate 30% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: ABSOLUTION  (Tabaxi, INT 14 / CON 19)
+Main weapon Dagger; off-hand Dagger
+Styles used: Lunge 50%, Engage & Withdraw 25%, Martial Combat 25%
+Fights by parry 0%, by dodge 100%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 48% chance)
+       +3 attack and +1/3 damage per level with Dagger
+  2. Dagger (main weapon)  (now level 6, 21% chance)
+       +5 attack and +1 damage on every swing
+  3. Dexterity  (now level 16, 52% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 0%, dodge 100% of your fighting
+
+CURRENT QUEUE:
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+  - Initiative: Low value: better uses exist
+
+ALREADY WASTED (cannot work for this build):
+  - Parry level 3: about 7 sessions spent. None of your styles parry (they dodge or are Total Kill)
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Dagger (main weapon): 10 sessions, level 6 to about 7.7
+  Charge: 7 sessions, level 0 to about 2.9
+  Dexterity: 6 sessions, level 16 to about 18.7
+  Dodge: 2 sessions, level 0 to about 0.9
+  Strength: 2 sessions, level 12 to about 13.3
+  Intelligence: 2 sessions, level 14 to about 15.1
+  Feint: 1 sessions, level 0 to about 0.5
+
+==============================================================================
+
+[ORCLAND RAIDERS, normal, base win rate 21% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: FENGAR  (Dwarf, INT 14 / CON 16)
+Main weapon Battle Axe; off-hand Target Shield
+Styles used: Parry 83%, Counterstrike 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 13, 55% chance)
+       You are under Battle Axe's strength limit: damage is cut 5%; each point recovers 5%
+  2. Strength  (now level 13.6, 55% chance)
+       You are under Battle Axe's strength limit: damage is cut 5%; each point recovers 5%
+  3. Strength  (now level 14.1, 55% chance)
+       You are under Battle Axe's strength limit: damage is cut 5%; each point recovers 5%
+
+CURRENT QUEUE:
+  - Battle Axe (main weapon): Train now
+  - Battle Axe (main weapon): Train now
+  - Initiative: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 14 sessions, level 13 to about 18.5
+  Battle Axe (main weapon): 12 sessions, level 5 to about 7.4
+  Parry: 2 sessions, level 5 to about 5.5
+  Cleave: 1 sessions, level 0 to about 0.5
+  Dexterity: 1 sessions, level 13 to about 13.4
+
+==============================================================================
+
+[ORCLAND RAIDERS, veteran, base win rate 22% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: HERESY  (Lizardfolk, INT 15 / CON 15)
+Main weapon Long Spear; off-hand Open Hand
+Styles used: Lunge 50%, Sure Strike 17%, Engage & Withdraw 17%, Wall of Steel 17%
+Fights by parry 33%, by dodge 67%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Charge  (now level 0, 52% chance)
+       +3 attack and +1/3 damage per level with Long Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  2. Charge  (now level 0.5, 52% chance)
+       +3 attack and +1/3 damage per level with Long Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Dexterity  (now level 10, 52% chance)
+       Every trained point adds +2 parry / +2.5 dodge (uncapped); parry 33%, dodge 67% of your fighting
+
+CURRENT QUEUE:
+  - Parry: Low value: better uses exist
+  - Parry: Low value: better uses exist
+  - Parry: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Charge: 10 sessions, level 0 to about 4.2
+  Dexterity: 9 sessions, level 10 to about 13.8
+  Strength: 3 sessions, level 15 to about 16.5
+  Dodge: 2 sessions, level 0 to about 1
+  Feint: 2 sessions, level 0 to about 1
+  Sweep: 2 sessions, level 0 to about 1
+  Constitution: 1 sessions, level 15 to about 15.5
+  Intelligence: 1 sessions, level 15 to about 15.5
+
+==============================================================================
+
+[ORCLAND RAIDERS, normal, base win rate 50% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: REN HOEK  (Gnome, INT 14 / CON 15)
+Main weapon Short Sword; off-hand Short Sword
+Styles used: Counterstrike 67%, Sure Strike 17%, Parry 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 11, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Short Sword (main weapon)  (now level 7, 23% chance)
+       +5 attack and +1 damage on every swing
+  3. Strength  (now level 11.6, 59% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Short Sword (main weapon): Train now
+  - Short Sword (main weapon): Train now
+  - Parry: Worth it
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Short Sword (main weapon): 10 sessions, level 7 to about 9
+  Strength: 9 sessions, level 11 to about 15.4
+  Dexterity: 5 sessions, level 13 to about 15.7
+  Intelligence: 3 sessions, level 14 to about 15.7
+  Constitution: 2 sessions, level 15 to about 16.2
+  Parry: 1 sessions, level 7 to about 7.2
+
+==============================================================================
+
+[ORCLAND RAIDERS, veteran, base win rate 22% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SALVATION  (Dwarf, INT 12 / CON 14)
+Main weapon Battle Axe; off-hand Target Shield
+Styles used: Parry 50%, Counterstrike 33%, Defend 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Riposte  (now level 0, 43% chance)
+       Counterattack chance after a strong parry
+  2. Riposte  (now level 0.4, 43% chance)
+       Counterattack chance after a strong parry
+  3. Riposte  (now level 0.8, 43% chance)
+       Counterattack chance after a strong parry
+
+CURRENT QUEUE:
+  - Parry: Low value: better uses exist
+  - Parry: Low value: better uses exist
+  - Parry: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Riposte: 21 sessions, level 0 to about 6.1
+  Strength: 4 sessions, level 15 to about 16.8
+  Dexterity: 3 sessions, level 15 to about 16.4
+  Battle Axe (main weapon): 1 sessions, level 7 to about 7.1
+  Intelligence: 1 sessions, level 12 to about 12.4
+
+==============================================================================
+
+[ORCLAND RAIDERS, normal, base win rate 36% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SHELOB TIMORO  (Tabaxi, INT 20 / CON 15)
+Main weapon Boar Spear; off-hand Open Hand
+Styles used: Lunge 50%, Sure Strike 17%, Wall of Steel 17%, Engage & Withdraw 17%
+Fights by parry 33%, by dodge 67%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Boar Spear (main weapon)  (now level 5, 36% chance)
+       +5 attack and +1 damage on every swing
+  2. Charge  (now level 0, 69% chance)
+       +3 attack and +1/3 damage per level with Boar Spear; spear charge also lowers the foe's parry and boosts your opening charge
+  3. Boar Spear (main weapon)  (now level 5.4, 36% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Boar Spear (main weapon): Train now
+  - Boar Spear (main weapon): Train now
+  - Boar Spear (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Boar Spear (main weapon): 15 sessions, level 5 to about 9.1
+  Charge: 8 sessions, level 0 to about 4.4
+  Dexterity: 3 sessions, level 15 to about 16.5
+  Strength: 3 sessions, level 13 to about 14.5
+  Acrobatics: 1 sessions, level 0 to about 0.7
+
+==============================================================================
+
+[ORCLAND RAIDERS, veteran, base win rate 70% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: SLIK TOXIK  (Gnome, INT 15 / CON 17)
+Main weapon Long Sword; off-hand Target Shield
+Styles used: Counterstrike 67%, Parry 17%, Wall of Steel 17%
+Fights by parry 100%, by dodge 0%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Strength  (now level 14, 48% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  2. Strength  (now level 14.5, 48% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+  3. Strength  (now level 14.9, 48% chance)
+       Over the weapon's strength limit already; more STR is damage and HP only
+
+CURRENT QUEUE:
+  - Strike: Low value: better uses exist
+  - Strike: Low value: better uses exist
+  - Strike: Low value: better uses exist
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Strength: 16 sessions, level 14 to about 19.3
+  Charge: 8 sessions, level 0 to about 4
+  Dexterity: 3 sessions, level 14 to about 15.8
+  Feint: 2 sessions, level 0 to about 1.2
+  Constitution: 1 sessions, level 17 to about 17.6
+
+==============================================================================
+
+[ORCLAND RAIDERS, normal, base win rate 43% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: THADION  (Elf, INT 19 / CON 15)
+Main weapon Javelin; off-hand Dagger
+Styles used: Sure Strike 67%, Calculated Attack 17%, Lunge 17%
+Fights by parry 83%, by dodge 17%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Javelin (main weapon)  (now level 2, 52% chance)
+       +5 attack and +1 damage on every swing
+  2. Javelin (main weapon)  (now level 2.5, 52% chance)
+       +5 attack and +1 damage on every swing
+  3. Javelin (main weapon)  (now level 3, 52% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Javelin (main weapon): Train now
+  - Javelin (main weapon): Train now
+  - Javelin (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Javelin (main weapon): 14 sessions, level 2 to about 7
+  Charge: 8 sessions, level 0 to about 4.2
+  Intelligence: 4 sessions, level 19 to about 20.9
+  Parry: 2 sessions, level 0 to about 1.3
+  Dagger (off-hand weapon): 1 sessions, level 0 to about 0.7
+  Dexterity: 1 sessions, level 17 to about 17.5
+
+==============================================================================
+
+[ORCLAND RAIDERS, normal, base win rate 45% over 24 opponents]
+(Ranked by simulated fights against opponents this warrior can challenge.)
+TRAINING PLAN: THUNDER SEVEN  (Tabaxi, INT 15 / CON 13)
+Main weapon Scimitar; off-hand Open Hand
+Styles used: Lunge 50%, Counterstrike 33%, Wall of Steel 17%
+Fights by parry 50%, by dodge 50%, Total Kill 0%
+
+TRAIN THIS TURN (3 sessions):
+  1. Scimitar (main weapon)  (now level 0, 52% chance)
+       +5 attack and +1 damage on every swing
+  2. Scimitar (main weapon)  (now level 0.5, 52% chance)
+       +5 attack and +1 damage on every swing
+  3. Scimitar (main weapon)  (now level 1, 52% chance)
+       +5 attack and +1 damage on every swing
+
+CURRENT QUEUE:
+  - Scimitar (main weapon): Train now
+  - Scimitar (main weapon): Train now
+  - Scimitar (main weapon): Train now
+
+ROADMAP, next 10 turns (30 sessions, expected levels):
+  Scimitar (main weapon): 17 sessions, level 0 to about 6.1
+  Charge: 5 sessions, level 0 to about 2.4
+  Cleave: 3 sessions, level 0 to about 1.5
+  Dexterity: 3 sessions, level 12 to about 13.3
+  Feint: 1 sessions, level 0 to about 0.5
+  Strength: 1 sessions, level 17 to about 17.5

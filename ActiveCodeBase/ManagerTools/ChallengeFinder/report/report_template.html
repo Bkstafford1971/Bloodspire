@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warrior Optimizer Report</title>
+<link rel="icon" href="@@LOGO@@">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="iconbtn burger" type="button" aria-label="Show contents">&#9776;</button>
+  <a class="brand" href="#home"><img src="@@LOGO@@" alt=""><b>Warrior Optimizer</b><i>Challenge Finder report</i></a>
+  <nav class="tabs" aria-label="Report sections">
+    <button class="tab" data-view="home" type="button" aria-selected="true">Overview</button>
+    <button class="tab" data-view="guide" type="button">User guide</button>
+    <button class="tab" data-view="screens" type="button">Screens</button>
+    <button class="tab" data-view="lab" type="button">Planner lab</button>
+    <button class="tab" data-view="arch" type="button">Architecture</button>
+  </nav>
+  <div class="grow"></div>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="Search everything  ( / )" aria-label="Search the report" autocomplete="off">
+    <select id="qScope" aria-label="Search scope"><option value="all">Everything</option><option value="guide">Guide</option><option value="arch">Architecture</option><option value="screens">Screens</option></select>
+    <div id="results" class="results" role="listbox"></div>
+  </div>
+  <button id="themeBtn" class="iconbtn" type="button" title="Switch light and dark">Theme</button>
+</header>
+
+<!-- ============================================================ OVERVIEW -->
+<main id="v-home" class="view on">
+  <div class="main" style="max-width:1180px;margin:0 auto">
+    <div class="hero">
+      <h1>Warrior Optimizer</h1>
+      <p>Find the best challenges for your Bloodspire warriors, test gear and strategy changes, and plan a whole turn for every team you manage. This report holds the user guide, the technical architecture, screens from the app and a working copy of the Team Planner's rules.</p>
+      <p style="font-size:14px">Everything here works offline. Use the tabs above, or press <b>/</b> to search.</p>
+    </div>
+    <div class="want">
+      <h2 style="font-size:20px;margin-bottom:10px">What do you want to do?</h2>
+      <select id="wantSel" aria-label="Choose a goal"><option value="">Choose a goal...</option></select>
+      <div id="wantAns" class="ans"></div>
+    </div>
+    <div class="stats">
+      <div><b>@@NSEC_G@@</b><span>guide sections</span></div>
+      <div><b>@@NSEC_A@@</b><span>architecture sections</span></div>
+      <div><b>@@NSCR@@</b><span>app screens</span></div>
+      <div><b>@@NCTL@@</b><span>explained controls</span></div>
+      <div><b>@@NTAB@@</b><span>reference tables</span></div>
+    </div>
+    <h2 style="font-size:22px;margin:0 0 4px">Where to go</h2>
+    <div class="cards">
+      <button class="card" data-go="guide" type="button"><b>User guide</b><span>Install, tour the window, workflows, reading results, rules and troubleshooting. Filter by topic.</span></button>
+      <button class="card" data-go="screens" type="button"><b>Screens</b><span>Real screenshots. Turn on the hotspots to see what every button and field does.</span></button>
+      <button class="card" data-go="lab" type="button"><b>Planner lab</b><span>Change the rules and watch a sample team plan re-solve. Worked examples included.</span></button>
+      <button class="card" data-go="arch" type="button"><b>Architecture</b><span>Modules, data model, algorithms, concurrency and how to extend the tool. Includes a module map.</span></button>
+    </div>
+    <p style="color:var(--dust);font-size:13px">The screenshots show real league warrior and manager names. Share this file only with people who should see them.</p>
+  </div>
+</main>
+
+<!-- ============================================================ GUIDE -->
+<div id="v-guide" class="view">
+  <div class="shell">
+    <aside class="side"><div id="toc-guide"></div></aside>
+    <div class="main">
+      <h1 class="page-title">User guide</h1>
+      <p class="lede">The full guide, from first run to troubleshooting. Sections open and close; use the topic filter to see only what matters to you.</p>
+      <div class="tb">
+        <label for="topicSel">Topic</label>
+        <select id="topicSel"><option value="">All topics</option></select>
+        <button class="btn sm" data-expand="all" data-doc="doc-guide" type="button">Expand all</button>
+        <button class="btn sm" data-expand="none" data-doc="doc-guide" type="button">Collapse all</button>
+        <span id="topicCount" class="count"></span>
+      </div>
+      <div id="doc-guide">@@GUIDE@@</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SCREENS -->
+<main id="v-screens" class="view">
+  <div class="main" style="max-width:1300px;margin:0 auto">
+    <h1 class="page-title">Screens from the app</h1>
+    <p class="lede">Open a screen, then tick <b>Show hotspots</b> and hover any box to read its hover help. The list on the right is searchable.</p>
+    <div class="tb">
+      <label for="groupSel">Area</label><select id="groupSel"></select>
+      <label for="shotQ">Find</label><input id="shotQ" type="search" placeholder="e.g. minimum, sims, password">
+      <span id="shotCount" class="count"></span>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </div>
+</main>
+
+<!-- ============================================================ PLANNER LAB -->
+<main id="v-lab" class="view">
+  <div class="main" style="max-width:1400px;margin:0 auto">
+    <h1 class="page-title">Planner lab</h1>
+    <p class="lede">A working copy of the Team Planner's rules and solver, using made-up warriors. Pick an example, change options, and the plan re-solves instantly, just as in the app.</p>
+    <div class="tb">
+      <label for="presetSel">Example</label><select id="presetSel"></select>
+      <button id="simReset" class="btn sm" type="button">Reset example</button>
+    </div>
+    <div class="panel" id="presetText"></div>
+    <div class="sim">
+      <div>
+        <div class="panel"><h3>Options</h3>
+          <label for="optMin"><b>Minimum win %</b></label>
+          <div style="display:flex;gap:8px;align-items:center"><input id="optMin" type="range" min="0" max="100" step="1"><input id="optMinN" type="number" min="0" max="100"></div>
+          <p class="hint">Warriors with no target at or above this sit out.</p>
+          <label class="row"><input id="optAcc" type="checkbox"> Weigh by accept chance</label>
+          <label class="row"><input id="optDeath" type="checkbox"> Count my deaths against a target</label>
+          <label class="row"><input id="optSkip" type="checkbox"> Skip 0-0-0 opponents</label>
+          <label for="optXp" style="display:block;margin-top:8px"><b>Match experience</b></label>
+          <select id="optXp"><option>Off</option><option>Prefer</option><option>Require</option></select>
+          <div style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap"><label>Lower tiers gap <input id="optGapLo" type="number" min="0" max="50"></label><label>Veterans and up <input id="optGapHi" type="number" min="0" max="50"></label></div>
+        </div>
+        <div class="panel"><h3>Warriors in the plan</h3><div id="simWar" class="wlist"></div></div>
+        <div class="panel"><h3>Leave out managers</h3><p class="hint">Tick a manager to avoid every warrior they own.</p><div id="simMgr" class="mgrbox"></div></div>
+      </div>
+      <div>
+        <div class="panel">
+          <p id="simHead" class="headline"></p><p id="simNote" class="note"></p>
+          <div class="tablewrap" style="margin:0"><table id="simPlan" class="plan"><thead><tr><th>Warrior</th><th>Target</th><th>Race</th><th>Record</th><th>Manager</th><th class="num">Win</th><th class="num">Accepts</th></tr></thead><tbody></tbody></table></div>
+          <p class="hint" style="margin-top:8px">Click a warrior to see its other choices.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button id="btnUse" class="btn sm accent" type="button">Use this target</button>
+            <button id="btnSit" class="btn sm" type="button">Sit this warrior out</button>
+            <button id="btnUnlock" class="btn sm" type="button">Unlock warrior</button>
+            <button id="btnClear" class="btn sm" type="button">Clear all locks</button>
+            <button id="btnCopy" class="btn sm" type="button">Copy turn sheet</button>
+          </div>
+          <pre id="simSheet" class="code" style="display:none;margin-top:10px;padding:12px;background:var(--code-bg);border:1px solid var(--edge);border-radius:8px;overflow:auto;font:13px/1.4 var(--mono)"></pre>
+        </div>
+        <div class="panel alts"><h3 id="altTitle"></h3>
+          <div class="tablewrap" style="margin:0"><table id="simAlts" class="plan"><thead><tr><th>Target</th><th>Race</th><th>Record</th><th>Manager</th><th class="num">Win</th><th class="num">Accepts</th><th class="num">Deaths %</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="panel"><h3>Edit the data</h3><p class="hint">Change any win %, accept % or tick Show to add or remove an opponent. Edited cells are outlined.</p><div id="simMatrix" class="matrix"></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================ ARCHITECTURE -->
+<div id="v-arch" class="view">
+  <div class="shell">
+    <aside class="side"><div id="toc-arch"></div></aside>
+    <div class="main">
+      <h1 class="page-title">Architecture</h1>
+      <p class="lede">How the tool is built. Select a module in the map to see its imports, or filter the sections that mention a module.</p>
+      <div class="graphbox">
+        <div id="graph"></div>
+        <div id="modcard" class="modcard"><p style="margin:0;color:var(--dust)">Select a module to see what it imports and what imports it.</p></div>
+        <div class="legend"><span><i style="border-color:var(--brass)"></i>selected</span><span><i style="border-color:var(--good)"></i>imports</span><span><i style="border-color:var(--blood-txt)"></i>imported by</span>
+          <button id="graphReset" class="btn sm" type="button">Reset</button></div>
+      </div>
+      <div class="tb">
+        <label for="modSel">Module</label>
+        <select id="modSel"><option value="">All sections</option></select>
+        <button class="btn sm" data-expand="all" data-doc="doc-arch" type="button">Expand all</button>
+        <button class="btn sm" data-expand="none" data-doc="doc-arch" type="button">Collapse all</button>
+        <span id="modCount" class="count"></span>
+      </div>
+      <div id="doc-arch">@@ARCH@@</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SCREEN VIEWER -->
+<div id="viewer" class="viewer" role="dialog" aria-modal="true" aria-label="Screen viewer">
+  <div class="vbar">
+    <h3 id="vtitle"></h3><span id="vpos" style="color:var(--dust)"></span>
+    <button id="vprev" class="btn sm" type="button">Previous</button><button id="vnext" class="btn sm" type="button">Next</button>
+    <label><input id="vshow" type="checkbox" checked> Show hotspots</label>
+    <label><input id="vactual" type="checkbox"> Actual size</label>
+    <button id="vguide" class="btn sm" type="button">Open in guide</button>
+    <span class="grow"></span><button id="vclose" class="btn sm" type="button">Close (Esc)</button>
+  </div>
+  <div class="vbody">
+    <div class="vstage"><div id="vwrap" class="vwrap"><img id="vimg" alt=""></div></div>
+    <div class="vside"><p id="vcap" class="cap"></p><input id="vq" type="search" placeholder="Search controls..." aria-label="Search controls"><div id="vlist"></div></div>
+  </div>
+</div>
+<div id="pop" class="pop"></div>
+<footer style="text-align:center;color:var(--dust);font-size:12px;padding:20px">Generated from GUIDE.md and ARCHITECTURE.md. Example planner data is invented. <span id="year"></span></footer>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

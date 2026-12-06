@@ -1,0 +1,92 @@
+warriors 800 opponents 12
+  warriors 10 / 800  43s
+  warriors 20 / 800  85s
+  warriors 30 / 800  126s
+  warriors 40 / 800  170s
+  warriors 50 / 800  211s
+  warriors 60 / 800  240s
+  warriors 70 / 800  268s
+  warriors 80 / 800  296s
+  warriors 90 / 800  332s
+  warriors 100 / 800  363s
+  warriors 110 / 800  395s
+  warriors 120 / 800  427s
+  warriors 130 / 800  471s
+  warriors 140 / 800  515s
+  warriors 150 / 800  559s
+  warriors 160 / 800  606s
+  warriors 170 / 800  662s
+  warriors 180 / 800  717s
+  warriors 190 / 800  755s
+  warriors 200 / 800  794s
+  warriors 210 / 800  829s
+  warriors 220 / 800  865s
+  warriors 230 / 800  900s
+  warriors 240 / 800  940s
+  warriors 250 / 800  971s
+  warriors 260 / 800  1003s
+  warriors 270 / 800  1034s
+  warriors 280 / 800  1064s
+  warriors 290 / 800  1096s
+  warriors 300 / 800  1130s
+  warriors 310 / 800  1167s
+  warriors 320 / 800  1198s
+  warriors 330 / 800  1228s
+  warriors 340 / 800  1258s
+  warriors 350 / 800  1290s
+  warriors 360 / 800  1321s
+  warriors 370 / 800  1351s
+  warriors 380 / 800  1380s
+  warriors 390 / 800  1411s
+  warriors 400 / 800  1442s
+  warriors 410 / 800  1473s
+  warriors 420 / 800  1506s
+  warriors 430 / 800  1538s
+  warriors 440 / 800  1569s
+  warriors 450 / 800  1601s
+  warriors 460 / 800  1633s
+  warriors 470 / 800  1662s
+  warriors 480 / 800  1693s
+  warriors 490 / 800  1729s
+  warriors 500 / 800  1764s
+  warriors 510 / 800  1796s
+  warriors 520 / 800  1832s
+  warriors 530 / 800  1868s
+  warriors 540 / 800  1902s
+  warriors 550 / 800  1936s
+  warriors 560 / 800  1971s
+  warriors 570 / 800  2003s
+  warriors 580 / 800  2030s
+  warriors 590 / 800  2061s
+  warriors 600 / 800  2095s
+  warriors 610 / 800  2127s
+  warriors 620 / 800  2159s
+  warriors 630 / 800  2190s
+  warriors 640 / 800  2221s
+  warriors 650 / 800  2250s
+  warriors 660 / 800  2279s
+  warriors 670 / 800  2309s
+  warriors 680 / 800  2336s
+  warriors 690 / 800  2363s
+  warriors 700 / 800  2390s
+  warriors 710 / 800  2418s
+  warriors 720 / 800  2449s
+  warriors 730 / 800  2477s
+  warriors 740 / 800  2505s
+  warriors 750 / 800  2536s
+  warriors 760 / 800  2565s
+  warriors 770 / 800  2596s
+  warriors 780 / 800  2627s
+  warriors 790 / 800  2657s
+  warriors 800 / 800  2687s
+wrote C:\BloodspireTestEnv\ManagerTools\ReplacementBuilder\game_curves.json in 2688 s
+strength {'9': -7.4, '12': -3.8, '15': -1.4, '18': 1.9, '21': 4.2, '6': -9.4}
+dexterity {'6': -6.2, '9': -3.8, '12': -1.1, '15': 1.9, '18': 4.2, '21': 5.0}
+constitution {'6': -4.7, '9': -2.6, '12': -0.5, '15': 1.2, '18': 2.6, '21': 4.0}
+intelligence {'6': -0.1, '9': -0.1, '12': -0.1, '15': 0.0, '18': 0.1, '21': 0.2}
+presence {'6': 0.3, '9': 0.2, '12': 0.0, '15': -0.1, '18': -0.2, '21': -0.3}
+size {'6': -1.4, '9': -1.1, '12': -0.7, '15': 0.5, '18': 1.0, '21': 1.6}
+skills per level: {'weapon': 3.74, 'parry': 1.15, 'charge': 0.9, 'initiative': 0.87, 'feint': 0.84, 'riposte': 0.74, 'bash': 0.38, 'cleave': 0.27, 'dodge': 0.25, 'acrobatics': 0.21, 'sweep': 0.14, 'lunge': 0.14, 'brawl': 0.12, 'disarm': 0.12, 'strike': 0.11, 'throw': 0.02, 'slash': -0.01}
+wrote C:\BloodspireTestEnv\ManagerTools\PlayerTools\skill_values.json
+skills: [('weapon', 3.736), ('parry', 1.15), ('charge', 0.897), ('initiative', 0.873), ('feint', 0.844), ('riposte', 0.741)] extra: {'intelligence': 0.83, 'constitution': 0.01}
+DONE

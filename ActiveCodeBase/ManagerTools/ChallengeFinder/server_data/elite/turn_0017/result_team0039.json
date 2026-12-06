@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "elite",
+  "team_id": 39,
+  "team_name": "THE HOWL OF WAR",
+  "manager_name": "The Chosen One",
+  "bouts": [
+    {
+      "warrior_name": "DUGAER OREVEIN",
+      "opponent_name": "FART CHICKEN",
+      "result": "LOSS",
+      "minutes": 1,
+      "fight_id": 2,
+      "wins": 21,
+      "losses": 23,
+      "kills": 2,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "standard"
+    }
+  ],
+  "fight_logs": {
+    "2": "============================================================================\nDUGAER OREVEIN                       vs                         FART CHICKEN\n21-22-2                              vs                              29-16-7\nTEAM: THE HOWL OF WAR                vs              TEAM: COME OUT AND PLAY\nMANAGER: THE CHOSEN ONE              vs             MANAGER: SANGUINE SAVIOR\nDwarf Male                           vs                        Half-Elf Male\n============================================================================\n\nDUGAER OREVEIN is 4'0\"\nDUGAER OREVEIN weighs 187 lbs.\nDUGAER OREVEIN Mostly Ignored. (pop. 21)\nDUGAER OREVEIN enters the arena in CHAIN and will wear a FULL HELM.\nDUGAER OREVEIN fights using a BATTLE AXE with an off-hand TARGET SHIELD.\nDUGAER OREVEIN has a BATTLE AXE strapped across his back.\n\nFART CHICKEN is 5'2\"\nFART CHICKEN weighs 136 lbs.\nFART CHICKEN Well Liked. (pop. 69)\nFART CHICKEN enters the arena in SCALE and will wear a STEEL CAP.\nFART CHICKEN fights using a MILITARY PICK.\nFART CHICKEN has a MILITARY PICK slung across his back.\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You are very tired                     Counterstrike           1  None            None\n2: You have taken heavy damage            Wall of Steel           4  None            None\n3: You have taken medium damage           Counterstrike           3  None            None\nD: Always (Default Loop)                  Parry                   2  None            None\n\n============================================================================\n\nHigh above, the judges observe as the fighters enter. They watch every move with keen interest.\n\n\nMINUTE 1\nDark clouds bode ill for the battle\nThe rhythm of combat begins to establish itself\nDUGAER OREVEIN moves with the grace of a true master.\n\nFART CHICKEN makes an explosive assault on DUGAER OREVEIN's helm with his military pick\nDUGAER OREVEIN feels the pressure mounting as FART CHICKEN continues the barrage!\nDUGAER OREVEIN meets the blow head-on and stands firm!\nFART CHICKEN jabs at DUGAER OREVEIN's throat with his military pick\nDUGAER OREVEIN raises his guard against the incoming blow!\nDUGAER OREVEIN's guard is unshakable!\nFART CHICKEN tries to demolish DUGAER OREVEIN's skull with his military pick\nDUGAER OREVEIN's guard holds firm!\nDUGAER OREVEIN doesn't hesitate, turning the defense into a devastating strike!\nDUGAER OREVEIN's battle axe bites into FART CHICKEN's armor!\n   A ragged wound is hacked deep!\n * FART CHICKEN switches to strategy 2\nFART CHICKEN settles into a still guard, waiting for the mistake\nFART CHICKEN lunges at DUGAER OREVEIN's belly with his military pick\nDUGAER OREVEIN settles into a perfect defensive stance!\nThe attack finds a gap in the defense!\nFART CHICKEN's military pick thrusts into DUGAER OREVEIN's flank!\nFART CHICKEN's military pick seeks to punch through steel. A weapon made for war. FART CHICKEN's weapon of choice.\n   The point sinks deep with a wet sound!\n * DUGAER OREVEIN switches to strategy 3\nFART CHICKEN holds ground perfectly still, baiting the aggression\nFART CHICKEN prepares a measured blow at DUGAER OREVEIN's midsection with his military pick\nFART CHICKEN's military pick buries itself in DUGAER OREVEIN's midsection!\n   A deep puncture wound is opened!\nDUGAER OREVEIN stands motionless, watching for any opening\nDUGAER OREVEIN chops at FART CHICKEN's body with his battle axe\nFART CHICKEN's timing is impeccable, the parry textbook perfect!\nFART CHICKEN turns the tables, striking before DUGAER OREVEIN can recover!\nFART CHICKEN's military pick drives into DUGAER OREVEIN's gut!\n   The thrust drives in with bone-splitting force!\n * DUGAER OREVEIN switches to strategy 2\nA drunk yells, 'Which one is the Dwarf?', looking at the right one\nFART CHICKEN coils like a spring, ready to strike the opening\nFART CHICKEN strikes carefully at DUGAER OREVEIN's abdomen with his military pick\nDUGAER OREVEIN takes a deep breath and readies the defense!\nThe attack is simply too strong to stop!\nFART CHICKEN's military pick punches into DUGAER OREVEIN's belly armor!\n   The weapon is driven deep into the flesh!\nDUGAER OREVEIN cries out for quarter, though the outcome is uncertain!\nDUGAER OREVEIN lives another day by the Blood Master's grace!\n\nFART CHICKEN stands over the fallen, the undisputed victor of the pit!\n\nDUGAER OREVEIN has trained in nothing\nFART CHICKEN has trained in nothing"
+  }
+}

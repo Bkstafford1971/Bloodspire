@@ -1,0 +1,256 @@
+"""Bloodspire Manager Hub: one window that launches every manager tool.
+
+Tools are listed in hub_tools.json (add an entry to add a tool). Shared settings (saves folder, game folder,
+manager name, server URL, manager files folder) are saved in hub_settings.json and passed to each tool as the
+environment variables BS_SAVES_DIR, BS_ENGINE_DIR, BS_MANAGER, BS_SERVER_URL and BS_MANAGER_FILES.
+Each tool still works standalone with its own settings.json.
+
+Run:  python manager_hub.py        (or double-click RUN_ManagerHub.bat)
+"""
+import json
+import os
+import subprocess
+import sys
+import tkinter as tk
+from tkinter import filedialog, ttk
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(ROOT, "ChallengeFinder"))
+import cf_theme as theme  # noqa: E402  (shared look)
+
+TOOLS_FILE = os.path.join(HERE, "hub_tools.json")
+SETTINGS = os.path.join(HERE, "hub_settings.json")
+
+# (settings key, label, environment variable, is a folder)
+FIELDS = [
+    ("saves_dir", "Saves folder", "BS_SAVES_DIR", True),
+    ("engine_dir", "Game folder (engine)", "BS_ENGINE_DIR", True),
+    ("manager_files", "Manager files folder", "BS_MANAGER_FILES", True),
+    ("manager", "Manager name", "BS_MANAGER", False),
+    ("server_url", "Server URL", "BS_SERVER_URL", False),
+]
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def load_tools():
+    return load_json(TOOLS_FILE, {}).get("tools", [])
+
+
+def tool_paths(t):
+    cwd = os.path.normpath(os.path.join(ROOT, t.get("cwd", "")))
+    cmd = t.get("cmd") or []
+    ok = bool(cmd) and os.path.isfile(os.path.join(cwd, cmd[0]))
+    return cwd, ok
+
+
+def python_for(t):
+    exe = sys.executable
+    if t.get("gui", True) and os.name == "nt":
+        w = os.path.join(os.path.dirname(exe), "pythonw.exe")
+        if os.path.isfile(w):
+            return w
+    return exe
+
+
+# ----------------------------------------------------------------------------- launcher icons (drawn, 48x48)
+def _swords(c, col, dk):
+    for sx in (1, -1):
+        def X(x):
+            return x if sx == 1 else 48 - x
+        c.create_line(X(10), 38, X(38), 8, fill=col, width=4, capstyle="round")        # blade
+        c.create_line(X(10), 38, X(38), 8, fill=dk, width=1)                           # fuller
+        c.create_line(X(12), 26, X(24), 36, fill=col, width=3, capstyle="round")      # crossguard
+        c.create_oval(X(10) - 3, 38 - 3, X(10) + 3, 38 + 3, fill=col, outline=col)    # pommel
+
+
+def _scroll(c, col, dk):
+    c.create_rectangle(12, 12, 36, 36, fill=dk, outline=col, width=2)                  # paper
+    for y in (19, 24, 29):
+        c.create_line(16, y, 32, y, fill=col, width=2)                                  # writing
+    for y0 in (7, 33):
+        c.create_oval(8, y0, 40, y0 + 9, fill=col, outline=dk, width=1)                # top and bottom rolls
+        c.create_oval(8, y0 + 2, 15, y0 + 7, fill=dk, outline=dk)                      # roll ends
+
+
+def _quill(c, col, dk):
+    c.create_polygon(10, 28, 26, 28, 29, 41, 7, 41, fill=dk, outline=col, width=2)    # ink pot
+    c.create_rectangle(13, 23, 23, 28, fill=col, outline=col)                          # neck
+    c.create_polygon(40, 5, 32, 7, 26, 13, 22, 22, 30, 20, 37, 14, fill=col, outline=col, smooth=True)  # vane
+    c.create_line(40, 5, 19, 28, fill=dk, width=2)                                      # shaft
+    c.create_line(19, 28, 17, 31, fill=col, width=2)                                    # nib
+
+
+def _eye(c, col, dk):
+    c.create_polygon(4, 24, 14, 13, 24, 10, 34, 13, 44, 24, 34, 35, 24, 38, 14, 35, fill=dk, outline=col, width=2,
+                     smooth=True)                                                      # lid outline
+    c.create_oval(16, 15, 32, 33, fill=col, outline=col)                               # iris
+    c.create_oval(21, 20, 27, 28, fill=dk, outline=dk)                                 # pupil
+    c.create_oval(24, 19, 28, 23, fill=col, outline=col)                               # glint
+
+
+def _shield(c, col, dk):
+    c.create_polygon(24, 5, 40, 11, 40, 25, 36, 34, 24, 43, 12, 34, 8, 25, 8, 11, fill=dk, outline=col, width=2,
+                     joinstyle="round")                                                # shield
+    c.create_line(24, 10, 24, 38, fill=col, width=2)                                   # centre line
+    c.create_line(12, 19, 36, 19, fill=col, width=2)                                   # cross bar
+    c.create_polygon(24, 22, 29, 27, 24, 33, 19, 27, fill=col, outline=col)            # boss
+
+
+ICONS = {"swords": _swords, "scroll": _scroll, "quill": _quill, "eye": _eye, "shield": _shield}
+
+
+class IconButton(tk.Canvas):
+    """A clickable launcher icon: brass on the dark card, blood red on hover, dimmed when disabled."""
+
+    def __init__(self, master, icon, command, enter=None, leave=None):
+        super().__init__(master, width=56, height=56, bg=theme.PIT, highlightthickness=0, cursor="hand2")
+        self.icon, self.command, self.enabled = icon, command, True
+        self.on_enter, self.on_leave = enter, leave
+        self.draw(theme.BRASS)
+        self.bind("<Enter>", self._enter)
+        self.bind("<Leave>", self._leave)
+        self.bind("<Button-1>", lambda _e: self.enabled and self.command())
+
+    def draw(self, col):
+        self.delete("all")
+        self.create_oval(2, 2, 54, 54, fill=theme.SLAB, outline=col, width=2)
+        fn = ICONS.get(self.icon)
+        if fn:
+            before = set(self.find_all())
+            fn(self, col, theme.STONE)
+            for item in set(self.find_all()) - before:
+                self.move(item, 4, 4)
+        else:
+            self.create_text(28, 28, text="▶", fill=col, font=("Segoe UI Symbol", 18))
+
+    def _enter(self, _e):
+        if self.enabled:
+            self.draw(theme.BLOOD_HI)
+            if self.on_enter:
+                self.on_enter()
+
+    def _leave(self, _e):
+        self.draw(theme.BRASS if self.enabled else theme.EDGE)
+        if self.on_leave:
+            self.on_leave()
+
+    def disable(self):
+        self.enabled = False
+        self.config(cursor="")
+        self.draw(theme.EDGE)
+
+
+class Hub(ttk.Frame):
+    def __init__(self, master):
+        super().__init__(master, padding=14)
+        self.pack(fill="both", expand=True)
+        self.procs = {}
+        self.vars = {}
+        saved = load_json(SETTINGS, {})
+        for key, _l, _e, _f in FIELDS:
+            self.vars[key] = tk.StringVar(value=saved.get(key, ""))
+        ttk.Label(self, text="Bloodspire Manager Hub", font="CFSerif").pack(anchor="w")
+        ttk.Label(self, text="Launch any manager tool. Blank settings fall back to each tool's own settings.",
+                  foreground=theme.DUST).pack(anchor="w", pady=(0, 10))
+        self.cards = ttk.Frame(self)
+        self.cards.pack(fill="x")
+        self.build_cards()
+        box = ttk.LabelFrame(self, text="Shared settings", padding=10)
+        box.pack(fill="x", pady=(12, 0))
+        box.columnconfigure(1, weight=1)
+        for r, (key, label, _e, is_dir) in enumerate(FIELDS):
+            ttk.Label(box, text=label).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 8))
+            ttk.Entry(box, textvariable=self.vars[key], width=52).grid(row=r, column=1, sticky="ew", pady=2)
+            if is_dir:
+                ttk.Button(box, text="Browse", command=lambda k=key: self.browse(k)).grid(row=r, column=2, padx=(6, 0))
+        self.note = ttk.Label(self, text="", foreground=theme.DUST)
+        self.note.pack(anchor="w", pady=(8, 0))
+        for v in self.vars.values():
+            v.trace_add("write", lambda *_: self.save())
+        self.after(1000, self.poll)
+
+    def build_cards(self):
+        self.status = {}
+        for t in load_tools():
+            cwd, ok = tool_paths(t)
+            card = ttk.Frame(self.cards, padding=8, relief="groove")
+            card.pack(fill="x", pady=3)
+            card.columnconfigure(0, weight=1)
+            ttk.Label(card, text=t.get("name", t.get("id", "?")), font="CFSerifSmall").grid(row=0, column=0, sticky="w")
+            ttk.Label(card, text=t.get("description", ""), wraplength=520, foreground=theme.DUST).grid(
+                row=1, column=0, sticky="w")
+            st = ttk.Label(card, text="" if ok else "not found", foreground=theme.BLOOD_TXT)
+            st.grid(row=0, column=1, padx=8)
+            self.status[t["id"]] = st
+            b = IconButton(card, t.get("icon", ""), lambda tt=t: self.launch(tt),
+                           enter=lambda tt=t: self.note.config(text=f"Launch {tt.get('name', '')}"),
+                           leave=lambda: self.note.config(text=""))
+            b.grid(row=0, column=2, rowspan=2, padx=(8, 0))
+            if not ok:
+                b.disable()
+
+    def browse(self, key):
+        p = filedialog.askdirectory(initialdir=self.vars[key].get() or ROOT)
+        if p:
+            self.vars[key].set(os.path.normpath(p))
+
+    def save(self):
+        try:
+            with open(SETTINGS, "w", encoding="utf-8") as f:
+                json.dump({k: v.get().strip() for k, v in self.vars.items()}, f, indent=2)
+        except OSError:
+            pass
+
+    def env(self):
+        e = dict(os.environ)
+        for key, _l, var, _f in FIELDS:
+            val = self.vars[key].get().strip()
+            if val:
+                e[var] = val
+            else:
+                e.pop(var, None)
+        return e
+
+    def launch(self, t):
+        p = self.procs.get(t["id"])
+        if p and p.poll() is None:
+            self.note.config(text=f"{t['name']} is already running.")
+            return
+        cwd, ok = tool_paths(t)
+        if not ok:
+            return
+        try:
+            self.procs[t["id"]] = subprocess.Popen([python_for(t)] + t["cmd"], cwd=cwd, env=self.env())
+            self.note.config(text=f"Launched {t['name']}.")
+        except OSError as ex:
+            self.note.config(text=f"Could not launch {t['name']}: {ex}")
+
+    def poll(self):
+        for tid, lab in self.status.items():
+            p = self.procs.get(tid)
+            if p and p.poll() is None:
+                lab.config(text="running", foreground=theme.BRASS)
+            elif lab.cget("text") == "running":
+                lab.config(text="")
+        self.after(1000, self.poll)
+
+
+def main():
+    root = tk.Tk()
+    root.title("Bloodspire Manager Hub")
+    theme.apply(root)
+    Hub(root)
+    root.minsize(640, 0)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()

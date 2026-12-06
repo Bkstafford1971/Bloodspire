@@ -1,0 +1,162 @@
+[
+ {
+  "id": "20261120233250",
+  "when": "2026-11-20 23:32",
+  "roll": {
+   "strength": 11,
+   "dexterity": 17,
+   "constitution": 5,
+   "intelligence": 5,
+   "presence": 4,
+   "size": 13
+  },
+  "race": "Gnome",
+  "final": {
+   "strength": 18,
+   "dexterity": 17,
+   "constitution": 7,
+   "intelligence": 12,
+   "presence": 4,
+   "size": 13
+  },
+  "adds": {
+   "strength": 7,
+   "dexterity": 0,
+   "constitution": 2,
+   "intelligence": 7,
+   "presence": 0,
+   "size": 0
+  },
+  "grade": "B",
+  "win_est": 60.6,
+  "confidence": 48.54641017024929,
+  "rank": 1,
+  "weapon": "Short Sword",
+  "armor": "Chain",
+  "helm": "Camail",
+  "name": ""
+ },
+ {
+  "id": "20261122164329",
+  "when": "2026-11-22 16:43",
+  "roll": {
+   "strength": 14,
+   "dexterity": 12,
+   "constitution": 7,
+   "intelligence": 9,
+   "presence": 5,
+   "size": 8
+  },
+  "race": "Gnome",
+  "final": {
+   "strength": 20,
+   "dexterity": 12,
+   "constitution": 13,
+   "intelligence": 13,
+   "presence": 5,
+   "size": 8
+  },
+  "adds": {
+   "strength": 6,
+   "dexterity": 0,
+   "constitution": 6,
+   "intelligence": 4,
+   "presence": 0,
+   "size": 0
+  },
+  "grade": "A",
+  "win_est": 65.9,
+  "confidence": 78.3131105768482,
+  "rank": 2,
+  "weapon": "War Hammer",
+  "armor": "Half-Plate",
+  "helm": "Full Helm",
+  "name": "",
+  "slot": {
+   "team": "YO JOE!",
+   "arena": "Regular arena",
+   "replaces": "HARD DRIVE",
+   "race": "Half-Orc"
+  }
+ },
+ {
+  "id": "20261122165402",
+  "when": "2026-11-22 16:54",
+  "roll": {
+   "strength": 15,
+   "dexterity": 3,
+   "constitution": 3,
+   "intelligence": 17,
+   "presence": 11,
+   "size": 6
+  },
+  "race": "Dwarf",
+  "final": {
+   "strength": 19,
+   "dexterity": 3,
+   "constitution": 8,
+   "intelligence": 24,
+   "presence": 11,
+   "size": 6
+  },
+  "adds": {
+   "strength": 4,
+   "dexterity": 0,
+   "constitution": 5,
+   "intelligence": 7,
+   "presence": 0,
+   "size": 0
+  },
+  "grade": "A",
+  "win_est": 65.8,
+  "confidence": 0.0,
+  "rank": 6,
+  "weapon": "War Hammer",
+  "armor": "Half-Plate",
+  "helm": "Camail",
+  "name": "",
+  "slot": {
+   "team": "ROLL OUT!",
+   "arena": "Regular arena",
+   "replaces": "PROWL",
+   "race": "Tabaxi"
+  }
+ },
+ {
+  "id": "20261123181055",
+  "when": "2026-11-23 18:10",
+  "roll": {
+   "strength": 3,
+   "dexterity": 14,
+   "constitution": 17,
+   "intelligence": 9,
+   "presence": 7,
+   "size": 5
+  },
+  "race": "Elf",
+  "final": {
+   "strength": 10,
+   "dexterity": 15,
+   "constitution": 18,
+   "intelligence": 16,
+   "presence": 7,
+   "size": 5
+  },
+  "adds": {
+   "strength": 7,
+   "dexterity": 1,
+   "constitution": 1,
+   "intelligence": 7,
+   "presence": 0,
+   "size": 0
+  },
+  "grade": "B",
+  "win_est": 57.1,
+  "confidence": 73.21687673526665,
+  "rank": 1,
+  "weapon": "Javelin",
+  "armor": "Cuir Boulli",
+  "helm": "Helm",
+  "name": "Maroon Moonglum"
+ }
+]

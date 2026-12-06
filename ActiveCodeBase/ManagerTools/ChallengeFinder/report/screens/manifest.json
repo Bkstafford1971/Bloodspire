@@ -1,0 +1,1910 @@
+{
+ "arena_ranked": {
+  "file": "arena_ranked.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Arena tab: ranked targets",
+  "caption": "Find best challenges has simulated one warrior against everyone it may challenge. Rows are ordered by win %, then kills. Green rows are 70% or better, red rows are under 40%.",
+  "group": "Arena",
+  "hot": [
+   {
+    "x": 127,
+    "y": 167,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR9",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 383,
+    "y": 167,
+    "w": 219,
+    "h": 28,
+    "label": "PY_VAR10",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 675,
+    "y": 167,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR11",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 127,
+    "y": 203,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR12",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 346,
+    "y": 206,
+    "w": 115,
+    "h": 22,
+    "label": "Include champion",
+    "tip": "Add the arena champion to the possible targets when the rules allow it. It has no effect in the Soul Spire, which has no champion challenge."
+   },
+   {
+    "x": 587,
+    "y": 203,
+    "w": 55,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 723,
+    "y": 203,
+    "w": 49,
+    "h": 28,
+    "label": "PY_VAR3",
+    "tip": "How many ranked opponents the table lists (1 to 500). The CSV export always has everyone."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Find best challenges",
+    "tip": "Simulates this warrior against every opponent in its challenge pool (after the Opponents from filter) and ranks them by win %. The table fills in as results arrive."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 187,
+    "h": 32,
+    "label": "View a sample fight vs selected",
+    "tip": "Plays one full fight, round by round, against the selected opponent. Use Roll another in that window for a new fight."
+   },
+   {
+    "x": 478,
+    "y": 282,
+    "w": 132,
+    "h": 32,
+    "label": "Send to Loadout Lab",
+    "tip": "Opens this warrior in the Loadout Lab with the same arena, manager, team and warrior selected, so you can try gear and strategy changes."
+   },
+   {
+    "x": 616,
+    "y": 282,
+    "w": 114,
+    "h": 32,
+    "label": "Export all to CSV",
+    "tip": "Saves every ranked opponent (not just the rows shown) to a spreadsheet file."
+   }
+  ]
+ },
+ "arena_single": {
+  "file": "arena_single.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Arena tab: single opponent",
+  "caption": "Single opponent simulates one chosen matchup and shows wins, kills, how often your warrior dies, the average fight length and the accept chance.",
+  "group": "Arena",
+  "hot": [
+   {
+    "x": 127,
+    "y": 167,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR9",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 383,
+    "y": 167,
+    "w": 219,
+    "h": 28,
+    "label": "PY_VAR10",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 675,
+    "y": 167,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR11",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 127,
+    "y": 203,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR12",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 346,
+    "y": 206,
+    "w": 115,
+    "h": 22,
+    "label": "Include champion",
+    "tip": "Add the arena champion to the possible targets when the rules allow it. It has no effect in the Soul Spire, which has no champion challenge."
+   },
+   {
+    "x": 587,
+    "y": 203,
+    "w": 55,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 723,
+    "y": 203,
+    "w": 49,
+    "h": 28,
+    "label": "PY_VAR3",
+    "tip": "How many ranked opponents the table lists (1 to 500). The CSV export always has everyone."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Find best challenges",
+    "tip": "Simulates this warrior against every opponent in its challenge pool (after the Opponents from filter) and ranks them by win %. The table fills in as results arrive."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 187,
+    "h": 32,
+    "label": "View a sample fight vs selected",
+    "tip": "Plays one full fight, round by round, against the selected opponent. Use Roll another in that window for a new fight."
+   },
+   {
+    "x": 478,
+    "y": 282,
+    "w": 132,
+    "h": 32,
+    "label": "Send to Loadout Lab",
+    "tip": "Opens this warrior in the Loadout Lab with the same arena, manager, team and warrior selected, so you can try gear and strategy changes."
+   },
+   {
+    "x": 616,
+    "y": 282,
+    "w": 114,
+    "h": 32,
+    "label": "Export all to CSV",
+    "tip": "Saves every ranked opponent (not just the rows shown) to a spreadsheet file."
+   },
+   {
+    "x": 214,
+    "y": 368,
+    "w": 507,
+    "h": 28,
+    "label": "PY_VAR14",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 929,
+    "y": 366,
+    "w": 104,
+    "h": 32,
+    "label": "Simulate",
+    "tip": "Fights your warrior against the chosen opponent and shows wins, kills, how often your warrior dies, the average fight length and the accept chance."
+   },
+   {
+    "x": 214,
+    "y": 406,
+    "w": 279,
+    "h": 22,
+    "label": "Any warrior in this arena (ignore challenge range)",
+    "tip": "For 'what if' matchups: choose from every warrior in the arena that belongs to a different manager, not only the ones you are allowed to challenge."
+   }
+  ]
+ },
+ "fight_window": {
+  "file": "fight_window.png",
+  "w": 820,
+  "h": 640,
+  "title": "Sample fight window",
+  "caption": "View a sample fight plays one narrated fight against the selected opponent. The badge shows Win or Loss; Roll another plays a new one.",
+  "group": "Arena",
+  "hot": [
+   {
+    "x": 6,
+    "y": 4,
+    "w": 96,
+    "h": 32,
+    "label": "Roll another",
+    "tip": "Plays a new fight against the same opponent."
+   }
+  ]
+ },
+ "planner_start": {
+  "file": "planner_start.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Team Planner: before the first plan",
+  "caption": "Pick the arena and manager, then press Build plan. The tab at the bottom, How to use this tab, explains every control with examples.",
+  "group": "Team Planner",
+  "hot": [
+   {
+    "x": 66,
+    "y": 138,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR30",
+    "tip": "Which arena to plan for. Changing it clears the current plan."
+   },
+   {
+    "x": 249,
+    "y": 138,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR31",
+    "tip": "Whose warriors to plan. Every team this manager owns in the arena is planned together. Start typing to jump to a name."
+   },
+   {
+    "x": 564,
+    "y": 138,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per finalist matchup. 50 = quick draft, 200 = steadier. More is slower."
+   },
+   {
+    "x": 643,
+    "y": 136,
+    "w": 104,
+    "h": 32,
+    "label": "Build plan",
+    "tip": "Runs the simulations, then picks one target per warrior so that no two warriors share a target and the team's total expected wins is as high as possible."
+   },
+   {
+    "x": 753,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress."
+   },
+   {
+    "x": 1198,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Options  \u25be",
+    "tip": "Show or hide extra settings: minimum win %, scoring options, champion, screening."
+   },
+   {
+    "x": 1198,
+    "y": 184,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .csv",
+    "tip": "Saves a spreadsheet (.csv) with wins, sims, kills, your deaths and the opponent's race and record."
+   },
+   {
+    "x": 1096,
+    "y": 184,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .txt",
+    "tip": "Saves the same turn sheet as a .txt file."
+   },
+   {
+    "x": 981,
+    "y": 184,
+    "w": 109,
+    "h": 32,
+    "label": "Copy turn sheet",
+    "tip": "Copies a plain-text turn sheet to the clipboard. Paste it anywhere. Nothing is saved to disk."
+   },
+   {
+    "x": 886,
+    "y": 184,
+    "w": 95,
+    "h": 32,
+    "label": "Open in single view",
+    "tip": "Open the selected warrior and its planned opponent on the arena tab so you can watch a sample fight. Double-clicking a row does the same."
+   }
+  ]
+ },
+ "planner_options": {
+  "file": "planner_options.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Team Planner: Options",
+  "caption": "The Options panel: minimum win %, accept-chance weighting, death penalty, managers to leave out, 0-0-0 rule, experience matching, champion, avoid list and screening.",
+  "group": "Team Planner",
+  "hot": [
+   {
+    "x": 66,
+    "y": 138,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR30",
+    "tip": "Which arena to plan for. Changing it clears the current plan."
+   },
+   {
+    "x": 249,
+    "y": 138,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR31",
+    "tip": "Whose warriors to plan. Every team this manager owns in the arena is planned together. Start typing to jump to a name."
+   },
+   {
+    "x": 564,
+    "y": 138,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per finalist matchup. 50 = quick draft, 200 = steadier. More is slower."
+   },
+   {
+    "x": 643,
+    "y": 136,
+    "w": 104,
+    "h": 32,
+    "label": "Build plan",
+    "tip": "Runs the simulations, then picks one target per warrior so that no two warriors share a target and the team's total expected wins is as high as possible."
+   },
+   {
+    "x": 753,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress."
+   },
+   {
+    "x": 1198,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Options  \u25b4",
+    "tip": "Show or hide extra settings: minimum win %, scoring options, champion, screening."
+   },
+   {
+    "x": 126,
+    "y": 209,
+    "w": 49,
+    "h": 28,
+    "label": "PY_VAR32",
+    "tip": "A warrior sits out rather than take a fight it is less likely to win than this percentage. Set 0 so everyone fights. Applies instantly. Remembered between sessions."
+   },
+   {
+    "x": 456,
+    "y": 212,
+    "w": 148,
+    "h": 22,
+    "label": "Weigh by accept chance",
+    "tip": "Score targets as win % times accept %, so a target that will probably decline is worth less. Applies instantly."
+   },
+   {
+    "x": 620,
+    "y": 212,
+    "w": 193,
+    "h": 22,
+    "label": "Count my deaths against a target",
+    "tip": "Subtract half of your warrior's chance of dying from each target's score. Useful for warriors you cannot afford to lose. Applies instantly."
+   },
+   {
+    "x": 37,
+    "y": 248,
+    "w": 115,
+    "h": 22,
+    "label": "Include champion",
+    "tip": "Allow the champion as a target. Takes effect when you press Build plan."
+   },
+   {
+    "x": 168,
+    "y": 248,
+    "w": 176,
+    "h": 22,
+    "label": "Skip opponents who avoid me",
+    "tip": "Leave out opponents whose strategy avoids your warrior. Takes effect when you press Build plan."
+   },
+   {
+    "x": 471,
+    "y": 245,
+    "w": 49,
+    "h": 28,
+    "label": "PY_VAR37",
+    "tip": "Every opponent first gets this many quick fights. Takes effect when you press Build plan."
+   },
+   {
+    "x": 647,
+    "y": 245,
+    "w": 49,
+    "h": 28,
+    "label": "PY_VAR38",
+    "tip": "Only this many best opponents per warrior then get the full Sims per matchup. Higher = more thorough, slower. Takes effect when you press Build plan."
+   },
+   {
+    "x": 149,
+    "y": 283,
+    "w": 324,
+    "h": 28,
+    "label": "PY_VAR43",
+    "tip": "Managers whose warriors will never be picked as targets. Use Choose... to change the list."
+   },
+   {
+    "x": 481,
+    "y": 281,
+    "w": 96,
+    "h": 32,
+    "label": "Choose...",
+    "tip": "Open a list of the other managers in this arena and tick the ones to leave out. Applies instantly to a plan you have already built."
+   },
+   {
+    "x": 583,
+    "y": 281,
+    "w": 96,
+    "h": 32,
+    "label": "Clear",
+    "tip": "Stop leaving out any managers. If you already built a plan, press Build plan again so their warriors are simulated."
+   },
+   {
+    "x": 37,
+    "y": 324,
+    "w": 134,
+    "h": 22,
+    "label": "Skip 0-0-0 opponents",
+    "tip": "Never challenge an opponent with a 0-0-0 record, unless your own warrior is 0-0-0. Applies instantly; to put them back after building, press Build plan."
+   },
+   {
+    "x": 291,
+    "y": 321,
+    "w": 75,
+    "h": 28,
+    "label": "PY_VAR34",
+    "tip": "Prefer = a target whose fight count differs from your warrior by more than the allowed gap scores 3 points lower per extra fight, so a closer match wins when it is nearly as good. Require = targets outside the gap are not allowed at all. Off = ignore experience. The champion is exempt. Applies instantly."
+   },
+   {
+    "x": 470,
+    "y": 321,
+    "w": 43,
+    "h": 28,
+    "label": "PY_VAR35",
+    "tip": "Allowed difference in fights (wins + losses) for warriors below Veterans: Adepts, Initiates, Rookies and Recruits. Default 4."
+   },
+   {
+    "x": 592,
+    "y": 321,
+    "w": 43,
+    "h": 28,
+    "label": "PY_VAR36",
+    "tip": "Allowed difference in fights for Veterans, Experts and Elites. Default 8."
+   },
+   {
+    "x": 1198,
+    "y": 376,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .csv",
+    "tip": "Saves a spreadsheet (.csv) with wins, sims, kills, your deaths and the opponent's race and record."
+   },
+   {
+    "x": 1096,
+    "y": 376,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .txt",
+    "tip": "Saves the same turn sheet as a .txt file."
+   },
+   {
+    "x": 981,
+    "y": 376,
+    "w": 109,
+    "h": 32,
+    "label": "Copy turn sheet",
+    "tip": "Copies a plain-text turn sheet to the clipboard. Paste it anywhere. Nothing is saved to disk."
+   },
+   {
+    "x": 886,
+    "y": 376,
+    "w": 95,
+    "h": 32,
+    "label": "Open in single view",
+    "tip": "Open the selected warrior and its planned opponent on the arena tab so you can watch a sample fight. Double-clicking a row does the same."
+   }
+  ]
+ },
+ "planner_plan": {
+  "file": "planner_plan.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Team Planner: a finished plan",
+  "caption": "One row per warrior with its opponent's race and record, win %, accept chance and notes. The Change a pick tab below lists every alternative and who has taken it.",
+  "group": "Team Planner",
+  "hot": [
+   {
+    "x": 66,
+    "y": 138,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR30",
+    "tip": "Which arena to plan for. Changing it clears the current plan."
+   },
+   {
+    "x": 249,
+    "y": 138,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR31",
+    "tip": "Whose warriors to plan. Every team this manager owns in the arena is planned together. Start typing to jump to a name."
+   },
+   {
+    "x": 564,
+    "y": 138,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per finalist matchup. 50 = quick draft, 200 = steadier. More is slower."
+   },
+   {
+    "x": 643,
+    "y": 136,
+    "w": 104,
+    "h": 32,
+    "label": "Build plan",
+    "tip": "Runs the simulations, then picks one target per warrior so that no two warriors share a target and the team's total expected wins is as high as possible."
+   },
+   {
+    "x": 753,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress."
+   },
+   {
+    "x": 1198,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Options  \u25be",
+    "tip": "Show or hide extra settings: minimum win %, scoring options, champion, screening."
+   },
+   {
+    "x": 1198,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .csv",
+    "tip": "Saves a spreadsheet (.csv) with wins, sims, kills, your deaths and the opponent's race and record."
+   },
+   {
+    "x": 1096,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .txt",
+    "tip": "Saves the same turn sheet as a .txt file."
+   },
+   {
+    "x": 981,
+    "y": 180,
+    "w": 109,
+    "h": 32,
+    "label": "Copy turn sheet",
+    "tip": "Copies a plain-text turn sheet to the clipboard. Paste it anywhere. Nothing is saved to disk."
+   },
+   {
+    "x": 855,
+    "y": 180,
+    "w": 126,
+    "h": 32,
+    "label": "Open in single view",
+    "tip": "Open the selected warrior and its planned opponent on the arena tab so you can watch a sample fight. Double-clicking a row does the same."
+   },
+   {
+    "x": 1191,
+    "y": 450,
+    "w": 101,
+    "h": 32,
+    "label": "Clear all locks",
+    "tip": "Remove every lock and sit-out you have made."
+   },
+   {
+    "x": 1058,
+    "y": 450,
+    "w": 127,
+    "h": 32,
+    "label": "Let the plan choose",
+    "tip": "Remove the lock on the selected warrior and let the plan choose again."
+   },
+   {
+    "x": 926,
+    "y": 450,
+    "w": 126,
+    "h": 32,
+    "label": "Sit this warrior out",
+    "tip": "The selected warrior does not challenge this turn."
+   },
+   {
+    "x": 817,
+    "y": 450,
+    "w": 103,
+    "h": 32,
+    "label": "Use this target",
+    "tip": "Force the selected warrior to challenge the selected opponent. A teammate who had that opponent is re-planned to another target. No new fights are run."
+   }
+  ]
+ },
+ "planner_who": {
+  "file": "planner_who.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Team Planner: who is in the plan",
+  "caption": "Click the box in the In column to leave a warrior out, then press Build plan again. Targets in range shows how many opponents each warrior may legally challenge.",
+  "group": "Team Planner",
+  "hot": [
+   {
+    "x": 66,
+    "y": 138,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR30",
+    "tip": "Which arena to plan for. Changing it clears the current plan."
+   },
+   {
+    "x": 249,
+    "y": 138,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR31",
+    "tip": "Whose warriors to plan. Every team this manager owns in the arena is planned together. Start typing to jump to a name."
+   },
+   {
+    "x": 564,
+    "y": 138,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per finalist matchup. 50 = quick draft, 200 = steadier. More is slower."
+   },
+   {
+    "x": 643,
+    "y": 136,
+    "w": 104,
+    "h": 32,
+    "label": "Build plan",
+    "tip": "Runs the simulations, then picks one target per warrior so that no two warriors share a target and the team's total expected wins is as high as possible."
+   },
+   {
+    "x": 753,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress."
+   },
+   {
+    "x": 1198,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Options  \u25be",
+    "tip": "Show or hide extra settings: minimum win %, scoring options, champion, screening."
+   },
+   {
+    "x": 1198,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .csv",
+    "tip": "Saves a spreadsheet (.csv) with wins, sims, kills, your deaths and the opponent's race and record."
+   },
+   {
+    "x": 1096,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .txt",
+    "tip": "Saves the same turn sheet as a .txt file."
+   },
+   {
+    "x": 981,
+    "y": 180,
+    "w": 109,
+    "h": 32,
+    "label": "Copy turn sheet",
+    "tip": "Copies a plain-text turn sheet to the clipboard. Paste it anywhere. Nothing is saved to disk."
+   },
+   {
+    "x": 855,
+    "y": 180,
+    "w": 126,
+    "h": 32,
+    "label": "Open in single view",
+    "tip": "Open the selected warrior and its planned opponent on the arena tab so you can watch a sample fight. Double-clicking a row does the same."
+   },
+   {
+    "x": 1226,
+    "y": 450,
+    "w": 66,
+    "h": 32,
+    "label": "None",
+    "tip": "Leave every warrior out, then tick the ones you want."
+   },
+   {
+    "x": 1154,
+    "y": 450,
+    "w": 66,
+    "h": 32,
+    "label": "All",
+    "tip": "Include every warrior in the plan (then press Build plan)."
+   }
+  ]
+ },
+ "planner_help": {
+  "file": "planner_help.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Team Planner: How to use this tab",
+  "caption": "The built-in instructions, with a worked example, shown until the first plan is built.",
+  "group": "Team Planner",
+  "hot": [
+   {
+    "x": 66,
+    "y": 138,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR30",
+    "tip": "Which arena to plan for. Changing it clears the current plan."
+   },
+   {
+    "x": 249,
+    "y": 138,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR31",
+    "tip": "Whose warriors to plan. Every team this manager owns in the arena is planned together. Start typing to jump to a name."
+   },
+   {
+    "x": 564,
+    "y": 138,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per finalist matchup. 50 = quick draft, 200 = steadier. More is slower."
+   },
+   {
+    "x": 643,
+    "y": 136,
+    "w": 104,
+    "h": 32,
+    "label": "Build plan",
+    "tip": "Runs the simulations, then picks one target per warrior so that no two warriors share a target and the team's total expected wins is as high as possible."
+   },
+   {
+    "x": 753,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress."
+   },
+   {
+    "x": 1198,
+    "y": 136,
+    "w": 96,
+    "h": 32,
+    "label": "Options  \u25be",
+    "tip": "Show or hide extra settings: minimum win %, scoring options, champion, screening."
+   },
+   {
+    "x": 1198,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .csv",
+    "tip": "Saves a spreadsheet (.csv) with wins, sims, kills, your deaths and the opponent's race and record."
+   },
+   {
+    "x": 1096,
+    "y": 180,
+    "w": 96,
+    "h": 32,
+    "label": "Save as .txt",
+    "tip": "Saves the same turn sheet as a .txt file."
+   },
+   {
+    "x": 981,
+    "y": 180,
+    "w": 109,
+    "h": 32,
+    "label": "Copy turn sheet",
+    "tip": "Copies a plain-text turn sheet to the clipboard. Paste it anywhere. Nothing is saved to disk."
+   },
+   {
+    "x": 855,
+    "y": 180,
+    "w": 126,
+    "h": 32,
+    "label": "Open in single view",
+    "tip": "Open the selected warrior and its planned opponent on the arena tab so you can watch a sample fight. Double-clicking a row does the same."
+   }
+  ]
+ },
+ "lab_loadout": {
+  "file": "lab_loadout.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Loadout Lab: loadout",
+  "caption": "Edit gear and strategy rows on a copy of the warrior. Original gear is shown in grey beside each box; the strategy table holds up to 6 rows.",
+  "group": "Loadout Lab",
+  "hot": [
+   {
+    "x": 121,
+    "y": 167,
+    "w": 105,
+    "h": 28,
+    "label": "PY_VAR44",
+    "tip": "Which arena the warrior fights in."
+   },
+   {
+    "x": 307,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR45",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 167,
+    "w": 171,
+    "h": 28,
+    "label": "PY_VAR46",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 916,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR47",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 121,
+    "y": 203,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR48",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 307,
+    "y": 203,
+    "w": 255,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 203,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Compare vs original",
+    "tip": "Runs the original loadout and your modified loadout against the same opponents and shows the difference on the Compare results tab."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 112,
+    "h": 32,
+    "label": "Reset to original",
+    "tip": "Reloads the warrior as saved, discarding every edit in the gear and strategy editors."
+   },
+   {
+    "x": 403,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Save build...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 505,
+    "y": 282,
+    "w": 128,
+    "h": 32,
+    "label": "Stop & refresh data",
+    "tip": "Stops any running simulation immediately, re-reads the saves, and keeps your edits."
+   },
+   {
+    "x": 645,
+    "y": 282,
+    "w": 256,
+    "h": 32,
+    "label": "View sample fight (modified) vs selected row",
+    "tip": "Plays one fight using your modified loadout against the opponent selected in Compare results."
+   },
+   {
+    "x": 135,
+    "y": 424,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR50",
+    "tip": "Armor worn in the modified loadout. The original is shown in grey beside it."
+   },
+   {
+    "x": 135,
+    "y": 458,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR51",
+    "tip": "Helm worn in the modified loadout."
+   },
+   {
+    "x": 135,
+    "y": 492,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR52",
+    "tip": "Main-hand weapon. Skill for the new weapon is shown beside it."
+   },
+   {
+    "x": 135,
+    "y": 526,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR53",
+    "tip": "Off-hand item: a shield or a second weapon."
+   },
+   {
+    "x": 135,
+    "y": 560,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR54",
+    "tip": "Weapon switched to if the primary is lost."
+   },
+   {
+    "x": 39,
+    "y": 601,
+    "w": 354,
+    "h": 22,
+    "label": "Assume new weapons have the same skill as the current primary",
+    "tip": "A weapon the warrior has not trained has no skill. Tick this to test a new weapon as if it were trained as well as the current primary."
+   },
+   {
+    "x": 517,
+    "y": 395,
+    "w": 87,
+    "h": 28,
+    "label": "PY_VAR56",
+    "tip": "Which strategy set to edit: the standard set or the challenge set."
+   },
+   {
+    "x": 626,
+    "y": 398,
+    "w": 243,
+    "h": 22,
+    "label": "Use challenge strategies in challenge fights",
+    "tip": "Challenge fights can use their own strategy set. Tick to test that set; untick to use the standard set."
+   },
+   {
+    "x": 488,
+    "y": 639,
+    "w": 195,
+    "h": 28,
+    "label": "PY_VAR58",
+    "tip": "When this row applies (for example when your HP is low or the opponent is down)."
+   },
+   {
+    "x": 687,
+    "y": 639,
+    "w": 117,
+    "h": 28,
+    "label": "PY_VAR59",
+    "tip": "Fighting style used while this row applies."
+   },
+   {
+    "x": 808,
+    "y": 639,
+    "w": 45,
+    "h": 28,
+    "label": "PY_VAR60",
+    "tip": "Activity level while this row applies."
+   },
+   {
+    "x": 857,
+    "y": 639,
+    "w": 93,
+    "h": 28,
+    "label": "PY_VAR61",
+    "tip": "Where to aim attacks while this row applies."
+   },
+   {
+    "x": 954,
+    "y": 639,
+    "w": 93,
+    "h": 28,
+    "label": "PY_VAR62",
+    "tip": "Where to defend while this row applies."
+   },
+   {
+    "x": 488,
+    "y": 673,
+    "w": 96,
+    "h": 32,
+    "label": "Update row",
+    "tip": "Save the editor boxes into the selected strategy row."
+   },
+   {
+    "x": 590,
+    "y": 673,
+    "w": 96,
+    "h": 32,
+    "label": "Add row",
+    "tip": "Add the editor boxes as a new strategy row (up to 6 rows in total)."
+   },
+   {
+    "x": 692,
+    "y": 673,
+    "w": 96,
+    "h": 32,
+    "label": "Delete row",
+    "tip": "Remove the selected strategy row. The default Always row cannot be deleted."
+   },
+   {
+    "x": 794,
+    "y": 673,
+    "w": 96,
+    "h": 32,
+    "label": "Move up",
+    "tip": "Move the selected row earlier. Rows are checked from the top and the first one whose trigger applies is used."
+   },
+   {
+    "x": 896,
+    "y": 673,
+    "w": 96,
+    "h": 32,
+    "label": "Move down",
+    "tip": "Move the selected row later."
+   },
+   {
+    "x": 1116,
+    "y": 673,
+    "w": 165,
+    "h": 32,
+    "label": "Export as client template...",
+    "tip": "Saves the strategy rows as a template file the game client can load."
+   }
+  ]
+ },
+ "lab_compare": {
+  "file": "lab_compare.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Loadout Lab: compare results",
+  "caption": "The original and modified builds fought the same opponents with the same random seeds. The verdict says whether the change is real or within simulation noise.",
+  "group": "Loadout Lab",
+  "hot": [
+   {
+    "x": 121,
+    "y": 167,
+    "w": 105,
+    "h": 28,
+    "label": "PY_VAR44",
+    "tip": "Which arena the warrior fights in."
+   },
+   {
+    "x": 307,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR45",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 167,
+    "w": 171,
+    "h": 28,
+    "label": "PY_VAR46",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 916,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR47",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 121,
+    "y": 203,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR48",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 307,
+    "y": 203,
+    "w": 255,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 203,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Compare vs original",
+    "tip": "Runs the original loadout and your modified loadout against the same opponents and shows the difference on the Compare results tab."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 112,
+    "h": 32,
+    "label": "Reset to original",
+    "tip": "Reloads the warrior as saved, discarding every edit in the gear and strategy editors."
+   },
+   {
+    "x": 403,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Save build...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 505,
+    "y": 282,
+    "w": 128,
+    "h": 32,
+    "label": "Stop & refresh data",
+    "tip": "Stops any running simulation immediately, re-reads the saves, and keeps your edits."
+   },
+   {
+    "x": 645,
+    "y": 282,
+    "w": 256,
+    "h": 32,
+    "label": "View sample fight (modified) vs selected row",
+    "tip": "Plays one fight using your modified loadout against the opponent selected in Compare results."
+   },
+   {
+    "x": 77,
+    "y": 414,
+    "w": 159,
+    "h": 28,
+    "label": "PY_VAR63",
+    "tip": "Order of the Compare results rows."
+   },
+   {
+    "x": 252,
+    "y": 417,
+    "w": 99,
+    "h": 22,
+    "label": "Reverse order",
+    "tip": "Flip the sort order of the results."
+   }
+  ]
+ },
+ "lab_sweep": {
+  "file": "lab_sweep.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Loadout Lab: auto-sweep",
+  "caption": "Auto-sweep tries each option in the ticked categories one at a time and ranks them against the unchanged reference build.",
+  "group": "Loadout Lab",
+  "hot": [
+   {
+    "x": 121,
+    "y": 167,
+    "w": 105,
+    "h": 28,
+    "label": "PY_VAR44",
+    "tip": "Which arena the warrior fights in."
+   },
+   {
+    "x": 307,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR45",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 167,
+    "w": 171,
+    "h": 28,
+    "label": "PY_VAR46",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 916,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR47",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 121,
+    "y": 203,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR48",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 307,
+    "y": 203,
+    "w": 255,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 203,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Compare vs original",
+    "tip": "Runs the original loadout and your modified loadout against the same opponents and shows the difference on the Compare results tab."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 112,
+    "h": 32,
+    "label": "Reset to original",
+    "tip": "Reloads the warrior as saved, discarding every edit in the gear and strategy editors."
+   },
+   {
+    "x": 403,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Save build...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 505,
+    "y": 282,
+    "w": 128,
+    "h": 32,
+    "label": "Stop & refresh data",
+    "tip": "Stops any running simulation immediately, re-reads the saves, and keeps your edits."
+   },
+   {
+    "x": 645,
+    "y": 282,
+    "w": 256,
+    "h": 32,
+    "label": "View sample fight (modified) vs selected row",
+    "tip": "Plays one fight using your modified loadout against the opponent selected in Compare results."
+   },
+   {
+    "x": 39,
+    "y": 397,
+    "w": 60,
+    "h": 22,
+    "label": "Armor",
+    "tip": "Include every armor choice in the auto-sweep."
+   },
+   {
+    "x": 179,
+    "y": 397,
+    "w": 53,
+    "h": 22,
+    "label": "Helm",
+    "tip": "Include every helm choice in the auto-sweep."
+   },
+   {
+    "x": 291,
+    "y": 397,
+    "w": 111,
+    "h": 22,
+    "label": "Primary weapon",
+    "tip": "Include every primary weapon choice in the auto-sweep."
+   },
+   {
+    "x": 39,
+    "y": 423,
+    "w": 71,
+    "h": 22,
+    "label": "Off-hand",
+    "tip": "Include every off-hand choice (shield or weapon) in the auto-sweep."
+   },
+   {
+    "x": 179,
+    "y": 423,
+    "w": 90,
+    "h": 22,
+    "label": "Default style",
+    "tip": "Try each fighting style on the default (Always) strategy row."
+   },
+   {
+    "x": 291,
+    "y": 423,
+    "w": 104,
+    "h": 22,
+    "label": "Default activity",
+    "tip": "Try each activity level on the default (Always) strategy row."
+   },
+   {
+    "x": 39,
+    "y": 449,
+    "w": 118,
+    "h": 22,
+    "label": "Style/activity grid",
+    "tip": "Also test every style and activity combination and draw it as a heat map on the Style grid tab."
+   },
+   {
+    "x": 662,
+    "y": 398,
+    "w": 375,
+    "h": 28,
+    "label": "Strategy row to optimize",
+    "tip": "The row whose style and activity the grid and sweep will vary."
+   },
+   {
+    "x": 662,
+    "y": 432,
+    "w": 207,
+    "h": 28,
+    "label": "PY_VAR72",
+    "tip": "When the grid adds a new row, this is the trigger it uses."
+   },
+   {
+    "x": 662,
+    "y": 466,
+    "w": 375,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "Who the sweep fights. One opponent is much faster than many."
+   },
+   {
+    "x": 28,
+    "y": 518,
+    "w": 119,
+    "h": 32,
+    "label": "Run auto-sweep",
+    "tip": "Tries each option in the ticked categories, one at a time, on top of the current loadout, and ranks them by win rate. Sweeps use at most 50 fights per matchup."
+   },
+   {
+    "x": 153,
+    "y": 518,
+    "w": 105,
+    "h": 32,
+    "label": "Resume sweep",
+    "tip": "Continue the sweep that was stopped, without redoing finished options."
+   },
+   {
+    "x": 68,
+    "y": 600,
+    "w": 123,
+    "h": 28,
+    "label": "PY_VAR73",
+    "tip": "Show all sweep results or only one category (armor, helm, weapons, styles...)."
+   },
+   {
+    "x": 258,
+    "y": 600,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR74",
+    "tip": "Order of the sweep results."
+   },
+   {
+    "x": 425,
+    "y": 598,
+    "w": 183,
+    "h": 32,
+    "label": "Apply selected option to editor",
+    "tip": "Put the selected sweep result into the editors. Press Compare vs original to confirm it with more fights."
+   }
+  ]
+ },
+ "lab_grid": {
+  "file": "lab_grid.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Loadout Lab: style grid",
+  "caption": "A heat map of every style and activity combination for the chosen strategy row. Green cells win the most.",
+  "group": "Loadout Lab",
+  "hot": [
+   {
+    "x": 121,
+    "y": 167,
+    "w": 105,
+    "h": 28,
+    "label": "PY_VAR44",
+    "tip": "Which arena the warrior fights in."
+   },
+   {
+    "x": 307,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR45",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 167,
+    "w": 171,
+    "h": 28,
+    "label": "PY_VAR46",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 916,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR47",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 121,
+    "y": 203,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR48",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 307,
+    "y": 203,
+    "w": 255,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 203,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Compare vs original",
+    "tip": "Runs the original loadout and your modified loadout against the same opponents and shows the difference on the Compare results tab."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 112,
+    "h": 32,
+    "label": "Reset to original",
+    "tip": "Reloads the warrior as saved, discarding every edit in the gear and strategy editors."
+   },
+   {
+    "x": 403,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Save build...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 505,
+    "y": 282,
+    "w": 128,
+    "h": 32,
+    "label": "Stop & refresh data",
+    "tip": "Stops any running simulation immediately, re-reads the saves, and keeps your edits."
+   },
+   {
+    "x": 645,
+    "y": 282,
+    "w": 256,
+    "h": 32,
+    "label": "View sample fight (modified) vs selected row",
+    "tip": "Plays one fight using your modified loadout against the opponent selected in Compare results."
+   },
+   {
+    "x": 28,
+    "y": 410,
+    "w": 171,
+    "h": 32,
+    "label": "Open grid in its own window",
+    "tip": "Show the style grid in a larger separate window."
+   }
+  ]
+ },
+ "lab_builds": {
+  "file": "lab_builds.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Loadout Lab: saved builds",
+  "caption": "Save a loadout under a name and reuse it on any warrior. Load into editor, Load and compare, Edit and Delete manage the list.",
+  "group": "Loadout Lab",
+  "hot": [
+   {
+    "x": 121,
+    "y": 167,
+    "w": 105,
+    "h": 28,
+    "label": "PY_VAR44",
+    "tip": "Which arena the warrior fights in."
+   },
+   {
+    "x": 307,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR45",
+    "tip": "Whose warriors to choose from. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 167,
+    "w": 171,
+    "h": 28,
+    "label": "PY_VAR46",
+    "tip": "One of this manager's teams."
+   },
+   {
+    "x": 916,
+    "y": 167,
+    "w": 147,
+    "h": 28,
+    "label": "PY_VAR47",
+    "tip": "The warrior to work with. The challenge pool is recalculated each time you change it."
+   },
+   {
+    "x": 121,
+    "y": 203,
+    "w": 111,
+    "h": 28,
+    "label": "PY_VAR48",
+    "tip": "Limit the targets to one manager's warriors, or leave on All managers."
+   },
+   {
+    "x": 307,
+    "y": 203,
+    "w": 255,
+    "h": 28,
+    "label": "PY_VAR49",
+    "tip": "A single opponent to fight. Type to jump to a name."
+   },
+   {
+    "x": 682,
+    "y": 203,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 26,
+    "y": 282,
+    "w": 139,
+    "h": 32,
+    "label": "Compare vs original",
+    "tip": "Runs the original loadout and your modified loadout against the same opponents and shows the difference on the Compare results tab."
+   },
+   {
+    "x": 171,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stops the run in progress. Results already finished are kept."
+   },
+   {
+    "x": 285,
+    "y": 282,
+    "w": 112,
+    "h": 32,
+    "label": "Reset to original",
+    "tip": "Reloads the warrior as saved, discarding every edit in the gear and strategy editors."
+   },
+   {
+    "x": 403,
+    "y": 282,
+    "w": 96,
+    "h": 32,
+    "label": "Save build...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 505,
+    "y": 282,
+    "w": 128,
+    "h": 32,
+    "label": "Stop & refresh data",
+    "tip": "Stops any running simulation immediately, re-reads the saves, and keeps your edits."
+   },
+   {
+    "x": 645,
+    "y": 282,
+    "w": 256,
+    "h": 32,
+    "label": "View sample fight (modified) vs selected row",
+    "tip": "Plays one fight using your modified loadout against the opponent selected in Compare results."
+   },
+   {
+    "x": 68,
+    "y": 366,
+    "w": 159,
+    "h": 28,
+    "label": "PY_VAR75",
+    "tip": "Which saved builds to list: this warrior's, this team's, or everyone's."
+   },
+   {
+    "x": 243,
+    "y": 364,
+    "w": 145,
+    "h": 32,
+    "label": "Save current loadout...",
+    "tip": "Store the gear and strategy tables now in the editors under a name, so you can reuse them later or on another warrior. If you ran Compare on exactly this loadout, its result is saved with it."
+   },
+   {
+    "x": 396,
+    "y": 364,
+    "w": 109,
+    "h": 32,
+    "label": "Load into editor",
+    "tip": "Put the selected saved build into the editors (on the warrior currently selected). Nothing is changed in the game; press Compare vs original to test it."
+   },
+   {
+    "x": 513,
+    "y": 364,
+    "w": 123,
+    "h": 32,
+    "label": "Load and compare",
+    "tip": "Load the selected build and immediately run Compare vs original."
+   },
+   {
+    "x": 644,
+    "y": 364,
+    "w": 121,
+    "h": 32,
+    "label": "Edit name / note...",
+    "tip": "Rename the selected build or change its note."
+   },
+   {
+    "x": 773,
+    "y": 364,
+    "w": 96,
+    "h": 32,
+    "label": "Delete",
+    "tip": "Remove the selected build from your saved list."
+   }
+  ]
+ },
+ "settings": {
+  "file": "settings.png",
+  "w": 1320,
+  "h": 770,
+  "title": "Settings tab",
+  "caption": "Folders, the Server group for fetching data away from home, the strategy templates folder and the simulation settings. The tab scrolls on small screens.",
+  "group": "Settings",
+  "hot": [
+   {
+    "x": 161,
+    "y": 175,
+    "w": 492,
+    "h": 28,
+    "label": "PY_VAR0",
+    "tip": "The server's saves folder: the one holding teams, elite, veteran and league."
+   },
+   {
+    "x": 661,
+    "y": 173,
+    "w": 96,
+    "h": 32,
+    "label": "Browse...",
+    "tip": "Choose a folder."
+   },
+   {
+    "x": 161,
+    "y": 239,
+    "w": 492,
+    "h": 28,
+    "label": "PY_VAR1",
+    "tip": "The folder containing combat.py and warrior.py. Restart the app after changing it."
+   },
+   {
+    "x": 661,
+    "y": 237,
+    "w": 96,
+    "h": 32,
+    "label": "Browse...",
+    "tip": "Choose a folder."
+   },
+   {
+    "x": 161,
+    "y": 301,
+    "w": 104,
+    "h": 32,
+    "label": "Reload saves",
+    "tip": "Re-reads the saves folder and refreshes every tab. Use it after new turn files arrive."
+   },
+   {
+    "x": 156,
+    "y": 393,
+    "w": 372,
+    "h": 28,
+    "label": "PY_VAR7",
+    "tip": "Your website's address, for example https://example.com. Use https so the password is encrypted."
+   },
+   {
+    "x": 156,
+    "y": 427,
+    "w": 192,
+    "h": 28,
+    "label": "PY_VAR8",
+    "tip": "The league host password. Used for this download only; never saved to disk."
+   },
+   {
+    "x": 156,
+    "y": 465,
+    "w": 161,
+    "h": 32,
+    "label": "Fetch latest from server",
+    "tip": "Download the newest teams, champions and latest turn files from the server's admin panel into the server_data folder, then load them. If it fails, your current data is left untouched."
+   },
+   {
+    "x": 325,
+    "y": 465,
+    "w": 96,
+    "h": 32,
+    "label": "Cancel",
+    "tip": "Stop the download."
+   },
+   {
+    "x": 139,
+    "y": 627,
+    "w": 492,
+    "h": 28,
+    "label": "PY_VAR6",
+    "tip": "Where Export as client template starts. Use the strategy_templates folder in your manager's client folder."
+   },
+   {
+    "x": 827,
+    "y": 625,
+    "w": 96,
+    "h": 32,
+    "label": "Browse...",
+    "tip": "Choose a folder."
+   },
+   {
+    "x": 147,
+    "y": 739,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR2",
+    "tip": "Fights simulated per opponent (1 to 2000). More is steadier but slower. Shared with the Settings tab, the Lab and the Planner."
+   },
+   {
+    "x": 147,
+    "y": 767,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR3",
+    "tip": "How many ranked opponents the table lists (1 to 500). The CSV export always has everyone."
+   },
+   {
+    "x": 147,
+    "y": 795,
+    "w": 61,
+    "h": 28,
+    "label": "PY_VAR4",
+    "tip": "How many processes simulate at the same time. More is faster, up to your CPU's core count."
+   },
+   {
+    "x": 43,
+    "y": 831,
+    "w": 336,
+    "h": 22,
+    "label": "New random seeds each run (leave off for repeatable results)",
+    "tip": "Off: the same inputs always give the same results. On: every run uses fresh random seeds."
+   }
+  ]
+ }
+}

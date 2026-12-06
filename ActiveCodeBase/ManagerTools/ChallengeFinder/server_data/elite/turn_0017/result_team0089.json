@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "elite",
+  "team_id": 89,
+  "team_name": "PIXEL HEROES",
+  "manager_name": "Darian Dargard",
+  "bouts": [
+    {
+      "warrior_name": "MARIO",
+      "opponent_name": "Matt the Basement Dweller",
+      "result": "WIN",
+      "minutes": 1,
+      "fight_id": 24,
+      "wins": 38,
+      "losses": 27,
+      "kills": 7,
+      "warrior_slain": false,
+      "opponent_slain": true,
+      "fight_type": "peasant"
+    }
+  ],
+  "fight_logs": {
+    "24": "============================================================================\nMARIO                                vs            MATT THE BASEMENT DWELLER\n37-27-6                              vs                                0-0-0\nTEAM: PIXEL HEROES                   vs                   TEAM: THE PEASANTS\nMANAGER: DARIAN DARGARD              vs                   MANAGER: THE ARENA\nElf Male                             vs                         Peasant Male\n============================================================================\n\nMARIO is 4'10\"\nMARIO weighs 119 lbs.\nMARIO A Legendary Hero. (pop. 94)\nMARIO enters the arena in SCALE and will wear a STEEL CAP.\nMARIO fights using a GREAT AXE.\n\nMATT THE BASEMENT DWELLER is 5'11\"\nMATT THE BASEMENT DWELLER weighs 185 lbs.\nMATT THE BASEMENT DWELLER Largely Unknown. (pop. 0)\nMATT THE BASEMENT DWELLER enters the arena in BRIGANDINE and wears no helm.\nMATT THE BASEMENT DWELLER fights using a FLAIL.\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You are very tired                     Counterstrike           1  None            None\n2: You have taken heavy damage            Counterstrike           2  None            None\n3: You have taken medium damage           Parry                   5  None            None\nD: Always (Default Loop)                  Counterstrike           1  None            None\n\n============================================================================\n\nA trumpet fanfare echoes through the Elite Spire as nobles settle into their private viewing balconies.\n\n\nMINUTE 1\nThe sand shifts beneath the warriors' feet, eager for what comes next!\nWeapons gleam as the warriors circle the pit\nMatt the Basement Dweller shouts: \"THE MAGIC FOX TELLS ME EVERYTHING I NEED TO KNOW!\"\nEvery action from MARIO shows years of refined training.\n\n * MATT THE BASEMENT DWELLER switches to strategy D\nMATT THE BASEMENT DWELLER steps in and prepares to drive forward\nMATT THE BASEMENT DWELLER whips at MARIO's sternum with his flail\nMARIO turns the blow aside with skill!\nMARIO turns the tables, striking before MATT THE BASEMENT DWELLER can recover!\nMARIO's great axe cleaves into MATT THE BASEMENT DWELLER's torso!\n   A deep gash is hacked open!\nMARIO hacks at MATT THE BASEMENT DWELLER's torso with his great axe\nMARIO's great axe punches into MATT THE BASEMENT DWELLER's body!\n   A devastating chop tears the flesh away!\n   Gore flecks the cheering crowd!\nMARIO swings at MATT THE BASEMENT DWELLER's body with his great axe\nMARIO's great axe chops into MATT THE BASEMENT DWELLER's body!\n   The blow hacks into the muscle!\nMATT THE BASEMENT DWELLER sizes MARIO up and looks for the angle\nMATT THE BASEMENT DWELLER swings at MARIO's torso with his flail\nMARIO catches the weapon smoothly and diverts it!\nMARIO pounces on the moment with immediate, brutal retaliation!\nMARIO's great axe bites into MATT THE BASEMENT DWELLER's body!\n   The chop lands with a wet crunch!\nThe announcer's voice cracks with excitement\nMATT THE BASEMENT DWELLER advances and lines up the strike\nMATT THE BASEMENT DWELLER flails at MARIO's chest with his flail\nMARIO makes it look easy, turning the strike aside!\nMARIO wastes no time, unleashing a counter at full commitment!\nMARIO's great axe cleaves into MATT THE BASEMENT DWELLER's body!\n   The chop opens a long, ugly wound!\nMATT THE BASEMENT DWELLER appeals to the Blood Master for mercy!\nThe ref turns away, the fight goes on!\nMARIO prepares a measured blow at MATT THE BASEMENT DWELLER's torso with his great axe\nMARIO attacks with savage intent!\nMARIO's great axe punches into MATT THE BASEMENT DWELLER's torso!\n   A massive wound is hacked open!\nMATT THE BASEMENT DWELLER is undone by a strike of such brutality that his body goes slack and still!!!\n   A hush falls before the crowd roars!\nMARIO hums a soft, melodic tune from his ancient homeland, indifferent to the carnage.\n\nMARIO stands over the fallen, the undisputed victor of the pit!\n\nMARIO has trained in Strength"
+  }
+}

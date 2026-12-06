@@ -1,0 +1,241 @@
+Date: December 02, 2026
+[1;999mTHE ELITE SPIRE[0m[1;998mTurn - 17[0m
+
+
+[1;99mThe Top Teams  [0mTHE ELITE SPIRE CAREER STANDINGS
+===============================================================================================
+POS   Team Name                        (Manager)                   W    L    K       %
+===============================================================================================
+1     CRIMSON STRIX                    [1;31m(Darian Dargard)        [0m    16    1    2   94.1%
+2     LAST COMMAND                     [1;31m(Ilneval)               [0m    15    2    2   88.2%
+3     THE MARONIC BOZOS                [1;31m(Bloodied Entrails)     [0m    12    3    1   80.0%
+4     JUST SAY IT                      [1;31m(B4youwereborn)         [0m     3    1    0   75.0%
+5     LEGION OF DENIAL                 [1;31m(Modofo)                [0m     3    1    0   75.0%
+6     VESTIAN RENEGADES                [1;31m(Ilneval)               [0m    20    7    2   74.1%
+7     RIEKLAND REAVERS                 [1;31m(Ilneval)               [0m    35   13    7   72.9%
+8     PROFITS OF DOOM                  [1;31m(Sleazee P Martinee)    [0m    22   12    3   64.7%
+9     ENSANGUINE                       [1;31m(Sanguine Savior)       [0m    11    6    3   64.7%
+10    ALPHA                            [1;31m(Nalkor Ironsides)      [0m    11    6    2   64.7%
+11    BOZOS FROM DOWN THE STREET       [1;31m(Bloodied Entrails)     [0m    11    6    0   64.7%
+12    VIOLENCE HAS ARRIVED             [1;31m(Sleazee P Martinee)    [0m    34   25    6   57.6%
+13    COME OUT AND PLAY                [1;31m(Sanguine Savior)       [0m    18   16    4   52.9%
+14    GAMMA                            [1;31m(Nalkor Ironsides)      [0m     9    8    2   52.9%
+15    BETA                             [1;31m(Nalkor Ironsides)      [0m    13   13    2   50.0%
+16    OPERATION: MINDCRIME             [1;31m(Sleazee P Martinee)    [0m     9   10    1   47.4%
+17    THE RAGE TO OVERCOME             [1;31m(Sleazee P Martinee)    [0m    16   18    4   47.1%
+18    AT SEA                           [1;31m(Darian Dargard)        [0m     8    9    0   47.1%
+19    MISFIT BOZOS                     [1;31m(Bloodied Entrails)     [0m     7    9    2   43.8%
+20    ILLITERATES                      [1;31m(B4youwereborn)         [0m     7   10    0   41.2%
+21    DIMWITTED BOZOS                  [1;31m(Bloodied Entrails)     [0m     7   10    1   41.2%
+22    HITCHHIKERS                      [1;31m(B4youwereborn)         [0m     7   10    1   41.2%
+23    PIXEL HEROES                     [1;31m(Darian Dargard)        [0m     7   10    3   41.2%
+24    SILENT RAGE                      [1;31m(Ilneval)               [0m     7   10    1   41.2%
+25    IRON WARRIORS                    [1;31m(Nalkor Ironsides)      [0m    13   21    3   38.2%
+26    PIXEL VILLAINS                   [1;31m(Darian Dargard)        [0m     5    9    1   35.7%
+27    ECLIPSE                          [1;31m(The Chosen One)        [0m     5   12    1   29.4%
+28    SPIRITUAL ENTITIES               [1;31m(Grey Phantom)          [0m     8   23    1   25.8%
+29    The Replacments                  [1;31m(Nalkor Ironsides)      [0m     4   13    1   23.5%
+30    ON THE PROWL                     [1;31m(Grey Phantom)          [0m     3   14    1   17.6%
+31    CRIMSON LEGION                   [1;31m(Grey Phantom)          [0m     3   14    0   17.6%
+32    THE HOWL OF WAR                  [1;31m(The Chosen One)        [0m     1   16    0    5.9%
+===============================================================================================
+
+
+[1;99mThe Top Managers This Turn (17)                                   [0m                    [1;99mThe Top Managers Career[0m
+  MANAGER                               W     L    K      % TOTAL                      MANAGER                               W     L    K      % TOTAL
+======================================================================================================================================================
+ Modofo                                 2     0    0 100.0%     2                     Modofo                                 3     1    0  75.0%     4
+ Sleazee P Martinee                     8     2    2  80.0%    10                     Ilneval                               77    32   12  70.6%   109
+ Darian Dargard                         3     1    1  75.0%     4                     Bloodied Entrails                     37    28    4  56.9%    65
+ B4youwereborn                          2     1    0  66.7%     3                     Sanguine Savior                       29    22    7  56.9%    51
+ Ilneval                                4     4    0  50.0%     8                     Sleazee P Martinee                    81    65   14  55.5%   146
+ Nalkor Ironsides                       3     4    0  42.9%     7                     Darian Dargard                        36    29    6  55.4%    65
+ Sanguine Savior                        1     2    0  33.3%     3                     Nalkor Ironsides                      50    61   10  45.0%   111
+ Bloodied Entrails                      1     3    0  25.0%     4                     B4youwereborn                         17    21    1  44.7%    38
+ The Chosen One                         0     2    0   0.0%     2                     Grey Phantom                          14    51    2  21.5%    65
+ Grey Phantom                           0     4    0   0.0%     4                     The Chosen One                         6    28    1  17.6%    34
+
+
+[1;31;98mArena Happenings[0m
+
+I have been reporting from THE ELITE SPIRE for longer than I care to admit, and I still find myself pausing before writing this particular kind of newsletter. Turn 17 reminded me why. Death came calling, briefly.
+
+KILL THY ENEMIES came with a plan for taking the THE ELITE SPIRE title. FERAS BASI of RIEKLAND REAVERS came with 58 victories worth of experience in not allowing that to happen. FERAS BASI demonstrated the point clearly enough.
+
+If DUGAER OREVEIN left the sands with a lesson, it was probably this. FART CHICKEN of COME OUT AND PLAY is faster than expected and more patient than he appears. The combination is effective. GNOBB NEEDLEDORF of LEGION OF DENIAL gave ARNICK AXEHELM an education in why some fighters are harder to beat than others. The tuition was paid in full and quickly. The match between RE-ARRANGE YOU and KHORLON THE SMITH was over before I finished writing down both names. I have since written them down completely and stand by my account. NOTHING LEFT ALIVE gave STERRENHEMEL very little time to express an opinion about the outcome, settling the matter efficiently and moving on with the calm of someone who had better things to do.
+
+If BAD MR. FROSTY is remembered for anything from turn 17, it should be for making GOLDBELLOW of LEGION OF DENIAL take 3 full minutes to finish the job. The Spire applauds effort as well as results. There were moments in the THE NEW PLAGUE-FUSH fight where I was not certain who would prevail. After 2 minutes, THE NEW PLAGUE answered the question. FUSH had made it a genuine question. If you needed evidence that DIGGER DUG of THE MARONIC BOZOS belongs in THE ELITE SPIRE, the extended fight against TRALIA GEMEYS provided it. Winning was one thing. How he did it was another.
+
+I do not know what THE BURNING RED of THE RAGE TO OVERCOME told himself before the fight with BILARIA MOONSTONE. Whatever it was, it worked. BOFUVUM of ILLITERATES asked a question of PHOLORO COPPER this turn, and PHOLORO COPPER did not have a satisfying answer. ARTHUR of HITCHHIKERS does not appear to have received the message that GLURB THE GOLDEN was the more experienced fighter. This is either ignorance or confidence. The outcome suggests the latter.
+
+The crowd knew how the last meeting of FART CHICKEN and DUGAER OREVEIN ended. The fifth meeting ended the same way, and nobody in the stands seemed surprised. The fifth fight between these two, and FART CHICKEN now stands 5 to 0 over DUGAER OREVEIN. The series is not finished, but it is leaning. NOTHING LEFT ALIVE defeated STERRENHEMEL again. At this point the pairing is starting to look less like a rivalry and more like a habit. If anyone is keeping a ledger of NOTHING LEFT ALIVE and STERRENHEMEL, and in this circuit someone always is, the count after 4 fights is 4 to 0.
+
+FERAS BASI has now won 17 straight in the Spire. The stretch is starting to attract attention it did not ask for. A streak of 6 is a rare thing in THE ELITE SPIRE. TI STEELE is currently living through one.
+
+GOLDBELLOW of LEGION OF DENIAL has crossed over. The mortal ledger closes at 34-7, and a new one opens here. The opening bout went to GOLDBELLOW, over BAD MR. FROSTY.
+
+Not every fight in THE ELITE SPIRE ends with a handshake. NOTHING LEFT ALIVE of VIOLENCE HAS ARRIVED ended this one with STERRENHEMEL on the sand and nothing left to argue about. The tally of STERRENHEMEL's deaths in the Spire now stands at 2. No one has found a number that stops STERRENHEMEL from showing up. Let the record show that ENDLESS APOCALYPSE of VIOLENCE HAS ARRIVED killed 7 MINUTE ABS in turn 17. The record will also show a great deal of silence in the stands afterward. 7 MINUTE ABS has now fallen 3 times in the Spire. Every time, 7 MINUTE ABS came back and kept fighting. Most would call that stubbornness. I do not enjoy reporting a death, even here. MARIO ended MATT THE BASEMENT DWELLER's bout permanently in every way that mattered to those watching. MARIO has now killed 3 times in THE ELITE SPIRE. Opponents are beginning to notice.
+
+A good turn, as these things go, and I say that with the tepid enthusiasm the occasion deserves.
+
+The current order in THE ELITE SPIRE has VIOLENCE HAS ARRIVED leading. LEGION OF DENIAL has opinions about this and has been expressing them through their fight record. The opinions are gaining traction.
+
+The Blood Master does not take sides in the Spire. The Blood Master takes notes, and the gods read them.
+
+Every turn in THE ELITE SPIRE is both an ending and a beginning. Turn 17 has ended. The beginning of turn 18 is already underway in training rooms and sleep-deprived minds across this circuit. Vesper Crane, The Summit Dispatch
+
+
+[1;31;98mWARRIOR RANKINGS[0m
+
+[1;31;99mSOVEREIGN[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+FERAS BASI                      58   7  11   57  RIEKLAND REAVERS
+
+[1;31;99mSPIREBLADES[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+KANGUR BLADESTRIDER             45  11   8   53  CRIMSON STRIX
+NOTHING LEFT ALIVE              34  13   5   51  VIOLENCE HAS ARRIVED
+CRITICAL MASS                   43  22   6   51  LAST COMMAND
+STERRENHEMEL                    34  15   7   49  RIEKLAND REAVERS
+I M SOFA KING                   34  19   7   45  ENSANGUINE
+THE AMAZING KRESKIN             42  11  12   43  PROFITS OF DOOM
+KARINA LIGHTFOOT                34  23   6   43  ALPHA
+THE ELEPHANT RIDER              45  13   7   41  PROFITS OF DOOM
+DIGGER DUG                      36  15   3   41  THE MARONIC BOZOS
+
+[1;31;99mSPIREGUARD[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+GLURB THE GOLDEN                50  12   3   39  BOZOS FROM DOWN THE STREET
+DELOIR GNATBASHER               38  13   5   39  GAMMA
+FART CHICKEN                    30  16   7   39  COME OUT AND PLAY
+THE BURNING RED                 31  23   7   39  THE RAGE TO OVERCOME
+7 MINUTE ABS                    30  24   6   39  COME OUT AND PLAY
+TRALIA GEMEYS                   31  17   6   37  IRON WARRIORS
+RUUBOLM KRASK                   31  20   7   37  VESTIAN RENEGADES
+ENDLESS APOCALYPSE              32  21   6   37  VIOLENCE HAS ARRIVED
+MARIO                           38  27   7   37  PIXEL HEROES
+PHOLORO COPPER                  35  23   3   36  BETA
+RE-ARRANGE YOU                  30  17   4   35  OPERATION: MINDCRIME
+KILL THY ENEMIES                40  25   6   35  THE RAGE TO OVERCOME
+THRASHING TERESA                28  24   4   34  MISFIT BOZOS
+HMS HOOD                        44  19   6   33  AT SEA
+COME THE CARNIVORE              40  24   9   33  VIOLENCE HAS ARRIVED
+DANXEN WORGAR                   36  29   7   33  SILENT RAGE
+GIGGLES THE GOON                32  28   6   33  DIMWITTED BOZOS
+ARTHUR                          32  31   2   33  HITCHHIKERS
+SHADE                           31  19   6   31  SPIRITUAL ENTITIES
+BOFUVUM                         33  25   1   31  ILLITERATES
+TI STEELE                       38  13   4   30  VESTIAN RENEGADES
+BILARIA MOONSTONE               37  20   5   29  ECLIPSE
+KHORLON THE SMITH               24  24   4   29  IRON WARRIORS
+POLMORI HINXON                  31  33   3   27  The Replacments
+TRIGARD                         26  24   4   26  RIEKLAND REAVERS
+DHALSIM                         27  26   4   26  PIXEL VILLAINS
+
+[1;31;99mSPIREBORN[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+BOOTS                           24  30   1   25  ON THE PROWL
+TINK RAZORSTEP                  33  22   2   23  CRIMSON LEGION
+ARNICK AXEHELM                  23  25   3   20  BETA
+DUGAER OREVEIN                  21  23   2   19  THE HOWL OF WAR
+THE NEW PLAGUE                  34  15   5   18  VIOLENCE HAS ARRIVED
+LICH LORD                       26  25   3   18  SPIRITUAL ENTITIES
+
+[1;31;99mNEWBLOOD[0m
+NAME                             W   L   K  REC  TEAM
+================================================================================
+FUSH                            31  16   2   10  JUST SAY IT
+GNOBB NEEDLEDORF                36   8   6    7  LEGION OF DENIAL
+SPREADING THE DISEASE           35  14   5    4  OPERATION: MINDCRIME
+BAD MR. FROSTY                  29  13   3    4  VESTIAN RENEGADES
+GOLDBELLOW                      35   7   5    3  LEGION OF DENIAL
+
+(-) denotes a warrior that did not fight this turn
+
+
+[1;31;98mLAST TURN'S FIGHTS[0m
+===============================================================================================
+[1;31;99mIMMORTAL ARENA MATCHUPS[0m
+===============================================================================================
+GOLDBELLOW narrowly overcame BAD MR. FROSTY in a 3 minute solid standard bout.
+FART CHICKEN outclassed DUGAER OREVEIN in a 1 minute crushing standard bout.
+GNOBB NEEDLEDORF crushed ARNICK AXEHELM in a 1 minute decisive standard bout.
+RE-ARRANGE YOU vanquished KHORLON THE SMITH in a 1 minute decisive standard bout.
+NOTHING LEFT ALIVE executed STERRENHEMEL in a 1 minute crushing standard bout.
+THE NEW PLAGUE barely defeated FUSH in a 2 minute competent standard bout.
+DIGGER DUG handily defeated TRALIA GEMEYS in a 2 minute competent standard bout.
+SPREADING THE DISEASE crushed TRIGARD in a 2 minute solid standard bout.
+TI STEELE overpowered SHADE in a 1 minute decisive standard bout.
+DELOIR GNATBASHER barely defeated THRASHING TERESA in a 2 minute competent standard bout.
+RUUBOLM KRASK overpowered LICH LORD in a 2 minute solid standard bout.
+KANGUR BLADESTRIDER edged out THE AMAZING KRESKIN in a 1 minute crushing standard bout.
+ENDLESS APOCALYPSE mutilated 7 MINUTE ABS in a 1 minute swift standard bout.
+DHALSIM overpowered BOOTS in a 1 minute decisive standard bout.
+CRITICAL MASS crushed I M SOFA KING in a 1 minute swift standard bout.
+THE BURNING RED overpowered BILARIA MOONSTONE in a 1 minute one-sided standard bout.
+KARINA LIGHTFOOT vanquished TINK RAZORSTEP in a 1 minute one-sided standard bout.
+BOFUVUM vanquished PHOLORO COPPER in a 2 minute solid standard bout.
+THE ELEPHANT RIDER edged out GIGGLES THE GOON in a 2 minute solid standard bout.
+ARTHUR overpowered GLURB THE GOLDEN in a 1 minute crushing standard bout.
+COME THE CARNIVORE handily defeated HMS HOOD in a 1 minute decisive standard bout.
+POLMORI HINXON bested DANXEN WORGAR in a 2 minute competent standard bout.
+FERAS BASI bested KILL THY ENEMIES in a 2 minute clean standard bout.
+MARIO viciously butchered Matt the Basement Dweller in a 1 minute swift peasant bout.
+
+
+[1;31;98mTHE DEAD[0m
+NAME                             W   L   K  TEAM                          SLAIN BY                       TURN
+=============================================================================================================
+STERRENHEMEL                    34  15   7  RIEKLAND REAVERS              NOTHING LEFT ALIVE               17
+7 MINUTE ABS                    30  24   6  COME OUT AND PLAY             ENDLESS APOCALYPSE               17
+
+
+                      [1;31;98mBATTLE REPORT[0m
+
+MOST POPULAR RACE          RECORD IN THE ELITE SPIRE             
+===========================================================================
+|RACE              FIGHTS  RACE                  W -    L -    K  PERCENT|
+===========================================================================
+|Gnome                250  Gnome               134 -  116 -   12      53%|
+|Dwarf                109  Dwarf                40 -   69 -    8      36%|
+|Human                 98  Human                52 -   46 -   12      53%|
+|Tabaxi                68  Tabaxi               28 -   40 -    8      41%|
+|Half-Elf              51  Half-Elf             26 -   25 -    5      50%|
+|Half-Orc              49  Half-Orc             33 -   16 -    4      67%|
+|Elf                   46  Elf                  30 -   16 -    7      65%|
+|Lizardfolk            17  Lizardfolk            7 -   10 -    1      41%|
+===========================================================================
+
+
+
+                      [1;31;98mTOP WARRIOR by MANAGER[0m
+
+MANAGER               WARRIOR                          W   L  K  TEAM NAME
+=====================================================================================
+B4youwereborn         ARTHUR                           7  10  1  HITCHHIKERS
+Bloodied Entrails     DIGGER DUG                      12   3  1  THE MARONIC BOZOS
+Darian Dargard        KANGUR BLADESTRIDER             16   1  2  CRIMSON STRIX
+Grey Phantom          SHADE                            7  10  0  SPIRITUAL ENTITIES
+Ilneval               FERAS BASI                      17   0  3  RIEKLAND REAVERS
+Modofo                GNOBB NEEDLEDORF                 2   1  0  LEGION OF DENIAL
+Nalkor Ironsides      KARINA LIGHTFOOT                11   6  2  ALPHA
+Sanguine Savior       I M SOFA KING                   11   6  3  ENSANGUINE
+Sleazee P Martinee    NOTHING LEFT ALIVE              14   3  3  VIOLENCE HAS ARRIVED
+The Chosen One        BILARIA MOONSTONE                5  12  1  ECLIPSE
+
+
+[1;31;98mHALL OF CHAMPIONS[0m
+===============================================================================================
+
+[1;31;99mPrevious Reigns[0m
+NOTHING LEFT ALIVE (VIOLENCE HAS ARRIVED) — Turns 14-14 (1T), 2 defenses
+STERRENHEMEL (RIEKLAND REAVERS) — Turns 11-11 (1T), 0 defenses
+TRALIA GEMEYS (IRON WARRIORS) — Turns 10-10 (1T), 1 defenses
+NOTHING LEFT ALIVE (VIOLENCE HAS ARRIVED) — Turns 8-8 (1T), 0 defenses
+STERRENHEMEL (RIEKLAND REAVERS) — Turns 7-7 (1T), 0 defenses
+
+===============================================================================================

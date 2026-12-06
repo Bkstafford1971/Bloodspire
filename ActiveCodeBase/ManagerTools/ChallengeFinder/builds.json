@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "builds": [
+    {
+      "id": "46dc7b7649ba",
+      "name": "Great Axe / Half-Plate Brahm",
+      "note": "",
+      "saved": "2026-11-17 21:34",
+      "arena": "normal",
+      "team_id": 43,
+      "warrior": "BRAHM STONEMANTLE",
+      "gear": {
+        "armor": "Half-Plate",
+        "helm": "Full Helm",
+        "primary": "Great Axe",
+        "secondary": "Tower Shield",
+        "backup": "Great Axe"
+      },
+      "sets": {
+        "Standard": [
+          {
+            "trigger": "You are very tired",
+            "style": "Counterstrike",
+            "activity": 0,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "You have taken heavy damage",
+            "style": "Parry",
+            "activity": 1,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "You are on the ground",
+            "style": "Counterstrike",
+            "activity": 0,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "Always (Default Loop)",
+            "style": "Parry",
+            "activity": 0,
+            "aim_point": "None",
+            "defense_point": "None"
+          }
+        ],
+        "Challenge": [
+          {
+            "trigger": "You are very tired",
+            "style": "Counterstrike",
+            "activity": 1,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "You have taken heavy damage",
+            "style": "Wall of Steel",
+            "activity": 7,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "You have taken medium damage",
+            "style": "Sure Strike",
+            "activity": 2,
+            "aim_point": "None",
+            "defense_point": "None"
+          },
+          {
+            "trigger": "Always (Default Loop)",
+            "style": "Counterstrike",
+            "activity": 1,
+            "aim_point": "None",
+            "defense_point": "None"
+          }
+        ]
+      },
+      "chal_on": false,
+      "same_skill": false,
+      "result": null
+    }
+  ]
+}

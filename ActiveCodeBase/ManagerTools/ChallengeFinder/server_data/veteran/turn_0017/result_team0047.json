@@ -1,0 +1,25 @@
+{
+  "turn": 17,
+  "arena": "veteran",
+  "team_id": 47,
+  "team_name": "ENSANGUINE",
+  "manager_name": "Sanguine Savior",
+  "bouts": [
+    {
+      "warrior_name": "PIMPLE FARMER",
+      "opponent_name": "SPECTER",
+      "result": "LOSS",
+      "minutes": 1,
+      "fight_id": 54,
+      "wins": 21,
+      "losses": 21,
+      "kills": 2,
+      "warrior_slain": false,
+      "opponent_slain": false,
+      "fight_type": "standard"
+    }
+  ],
+  "fight_logs": {
+    "54": "============================================================================\nSPECTER                              vs                        PIMPLE FARMER\n25-16-3                              vs                              21-20-2\nTEAM: SPIRITUAL ENTITIES             vs                     TEAM: ENSANGUINE\nMANAGER: GREY PHANTOM                vs             MANAGER: SANGUINE SAVIOR\nDwarf Male                           vs                           Gnome Male\n============================================================================\n\nSPECTER is 4'1\"\nSPECTER weighs 187 lbs.\nSPECTER Popular With The Kids. (pop. 54)\nSPECTER enters the arena in SCALE and will wear a HELM.\nSPECTER fights using a BATTLE AXE with an off-hand TARGET SHIELD.\nSPECTER carries a BATTLE AXE slung over his shoulder.\n\nPIMPLE FARMER is 3'1\"\nPIMPLE FARMER weighs 68 lbs.\nPIMPLE FARMER Has A Few Fans. (pop. 31)\nPIMPLE FARMER enters the arena in BRIGANDINE and will wear a STEEL CAP.\nPIMPLE FARMER fights using an OPEN HAND.\n\n\n\nSTRATEGY TABLE\nTRIGGER                                   FIGHTING STYLE      LEVEL  AIMING POINT    DEFENSE POINT\n--------------------------------------------------------------------------------------------------\n1: You have taken heavy damage            Wall of Steel           6  Head            Head\n2: You have taken medium damage           Counterstrike           6  Primary Arm     Chest\n3: Your foe has taken heavy damage        Calculated Attack       5  Secondary Arm   Chest\n4: Your foe has taken medium damage       Lunge                   8  Primary Leg     Chest\nD: Always (Default Loop)                  Total Kill              7  Head            Head\n\n============================================================================\n\nThe air turns cold and fetid. The combatants walk among the dead, where victory is the only escape.\n\n\nMINUTE 1\nThunder rumbles ominously in the distance\nFootwork and positioning are everything in these opening seconds!\nPIMPLE FARMER storms the line, bringing down a desperate, bone-crushing strike\nPIMPLE FARMER strikes at SPECTER's skull with his open hand\nSPECTER tightens his grip and watches for the opening!\nSPECTER's guard is unshakable!\nSPECTER doesn't hesitate, turning the defense into a devastating strike!\nSPECTER's battle axe chops into PIMPLE FARMER's armor!\n   A clot of dead, blackened gore is hacked free by the blow!\n * PIMPLE FARMER switches to strategy 2\nPIMPLE FARMER prepares a measured blow at SPECTER's primary arm with his open hand\nSPECTER commits to a solid defense!\nSPECTER turns the blow aside with skill!\nSPECTER explodes forward with a follow-up that PIMPLE FARMER never saw coming!\nSPECTER's battle axe punches into PIMPLE FARMER's body!\n   The chop tears open the corpse-flesh, releasing a dry, graveyard reek!\nSPECTER tracks PIMPLE FARMER's stance, ready to capitalize instantly\nSPECTER cleaves at PIMPLE FARMER's midsection with his battle axe\nPIMPLE FARMER isn't planning to stand still for this!\nPIMPLE FARMER miscalculates the weapon's speed!\nSPECTER's battle axe bites into PIMPLE FARMER's armor!\n   Rotten muscle parts under the heavy edge, weeping thin black fluid!\n * PIMPLE FARMER switches to strategy 1\nPIMPLE FARMER attacks relentlessly at SPECTER's face with his open hand\nSPECTER takes a deep breath and readies the defense!\nSPECTER is visibly unnerved by PIMPLE FARMER's relentless pace!\nSPECTER's defense is absolute, the attack goes nowhere!\nSPECTER delivers a counter that tests PIMPLE FARMER's remaining composure!\nSPECTER's battle axe cleaves into PIMPLE FARMER's torso!\n   The weapon chops a deep gouge from the decayed flesh, which sloughs away wetly!\nPIMPLE FARMER raises a ruined hand, yielding to the Soul Keeper!\nThe Soul Keeper calls an end to the bout!\n\nSPECTER has won this affair of honor!\n\nThe ground is stained with the memory of combat. The Spire waits for more.\n\nPIMPLE FARMER has trained in Initiative\nSPECTER has trained in Skill"
+  }
+}
