@@ -2989,6 +2989,8 @@ def _run_turn_inner(request_password, rerun_turn=None):
             e = standings[mid]
             if res.get("team_id") not in (None, ""):
                 e["team_id"] = res["team_id"]
+            if res.get("team_name"):
+                e["team_name"] = res["team_name"]   # keeps the roster page able to name a team once it stops running
             if "turns_counted" not in e:
                 e["turns_counted"] = []
             if turn_num not in e["turns_counted"]:
@@ -4050,7 +4052,11 @@ def _run_immortal_turn(arena: str, request_password: str) -> dict:
         _n = 0
     try:
         with _turn_log(f"turn_{_n:04d}_{arena}"):
-            return _run_immortal_turn_inner(arena, request_password)
+            _result = _run_immortal_turn_inner(arena, request_password)
+        # Mirror-only backup (no restore zip): the zips are named after the regular turn number,
+        # which has already moved on by the time the Spires run. Own thread, never raises.
+        _start_cloud_backup(None)
+        return _result
     finally:
         _unlock_downloads(arena)
 

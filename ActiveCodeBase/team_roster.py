@@ -27,6 +27,20 @@ def _spire_death_this_turn(w, turn_num: int) -> bool:
                and (h.get("arena") or "normal") == "normal" for h in hist)
 
 
+def _saved_team_name(team_id) -> Optional[str]:
+    """Team name from saves/teams/team_NNNN.json, or None.
+
+    A team that has stopped running (auto-run paused after missed turns) has no live Team
+    object, and standings.json may not carry its name, so the saved team file is the last
+    place the name is guaranteed to be."""
+    try:
+        path = os.path.join(os.path.dirname(__file__), "saves", "teams", f"team_{int(team_id):04d}.json")
+        with open(path, "r", encoding="utf-8") as f:
+            return (json.load(f).get("team_name") or "").strip() or None
+    except Exception:
+        return None
+
+
 def generate_team_roster_html(uploads: dict, team_map: dict, turn_num: int) -> str:
     """Build and return the team_roster.html content string.
 
@@ -217,7 +231,7 @@ def _build_html(uploads: dict, team_map: dict, turn_num: int, results: dict = No
             team_data["team_id"] = team_id
             team_data["team_name"] = (
                 getattr(team_obj, "team_name", None) if team_obj else None
-            ) or team_data.get("team_name") or "?"
+            ) or team_data.get("team_name") or _saved_team_name(team_id) or "?"
 
         if existing_idx is not None:
             # Already have a block for this team_id - only replace it if the
