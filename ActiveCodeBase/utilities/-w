@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodspire Strategy Workbench</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #1a1a1a; color: #e5e5e5; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .gold-text { color: #d4af37; }
+        .blood-bg { background-color: #7f1d1d; }
+        .blood-border { border-color: #991b1b; }
+        .card { background-color: #262626; border: 1px solid #404040; border-radius: 8px; }
+        input, select { background-color: #333; color: white; border: 1px solid #555; padding: 5px; border-radius: 4px; }
+        .win-rate-display { font-size: 4rem; font-weight: bold; text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+        .progress-container { display: none; }
+        .progress-container.active { display: block; }
+        .progress-bar { width: 100%; height: 24px; background-color: #1a1a1a; border: 1px solid #555; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #d4af37, #ffed4e); transition: width 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #000; }
+        .status-text { font-size: 14px; color: #b0b0b0; margin: 4px 0; }
+        .pulse { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-6xl mx-auto">
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-bold gold-text uppercase tracking-widest">Bloodspire Strategy Workbench</h1>
+            <p class="text-gray-400 mt-2">Precision Combat Optimization & Empirical Validation</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Sidebar: Selection -->
+            <div class="space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4 gold-text">Combatants</h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">My Warrior</label>
+                            <select id="my-warrior-select" class="w-full" onchange="selectMyWarrior()">
+                                <option value="">Loading...</option>
+                            </select>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-700">
+                            <label class="block text-sm text-gray-400 mb-1">Opponent</label>
+                            <select id="opp-warrior-select" class="w-full mb-4" onchange="selectOpponent()">
+                                <option value="">Loading opponents...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-6 text-center">
+                    <h2 class="text-lg font-bold mb-2 gold-text">Estimated Win Rate</h2>
+                    <div id="win-rate" class="win-rate-display gold-text">--%</div>
+                    <p class="text-xs text-gray-500 mt-2">Based on 50 Monte Carlo Simulations</p>
+                </div>
+            </div>
+
+            <!-- Main Area: Strategy Editor -->
+            <div class="md:col-span-2 space-y-6">
+                <div class="card p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold gold-text">Strategy Workbench</h2>
+                        <div class="flex gap-2">
+                            <button id="optimize-btn" onclick="autoOptimize()" class="bg-yellow-600 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded transition">
+                                ✨ Auto-Optimize
+                            </button>
+                            <button id="cancel-btn" onclick="cancelOptimization()" class="bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-4 rounded transition" style="display: none;">
+                                ⏹ Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress indicator -->
+                    <div id="progress-container" class="progress-container mb-6 p-4 bg-gray-800 bg-opacity-50 rounded border border-gray-700">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="pulse">⚙️</span>
+                            <span class="text-lg font-bold gold-text">Optimizing Strategy...</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill" style="width: 0%;">0%</div>
+                        </div>
+                        <div class="status-text">Phase: <span id="phase-text">Initializing...</span></div>
+                        <div class="status-text">Stage: <span id="stage-text">-</span></div>
+                        <div class="status-text">Progress: <span id="progress-text">0/0</span></div>
+                        <div class="status-text">Current Best WR: <span id="current-wr-text" class="gold-text font-bold">--%</span></div>
+                        <div class="status-text">Elapsed: <span id="elapsed-text">0s</span></div>
+                    </div>
+
+                    <div id="strategy-rows" class="space-y-4">
+                        <!-- Rows generated by JS -->
+                    </div>
+
+                    <div class="mt-8 p-4 bg-black bg-opacity-40 rounded border border-gray-800">
+                        <p class="text-sm text-gray-400 italic">
+                            Tweak styles and activities. The win rate updates automatically as you adjust the parameters.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const styles = [
+            "Total Kill", "Wall of Steel", "Lunge", "Bash", "Slash", "Strike", "Martial Combat",
+            "Parry", "Defend", "Sure Strike", "Calculated Attack", "Counterstrike", "Engage & Withdraw",
+            "Decoy", "Opportunity Throw"
+        ];
+
+        const triggers = [
+            { key: "Very Tired", game: "You are very tired" },
+            { key: "Heavy Damage", game: "You have taken heavy damage" },
+            { key: "Medium Damage", game: "You have taken medium damage" },
+            { key: "Default Loop", game: "Always (Default Loop)" }
+        ];
+
+        let currentStrats = [];
+        let optimizationJobId = null;
+        let optimizationPollInterval = null;
+
+        async function init() {
+            // Load my warriors
+            const resp = await fetch('/load_my_warrior');
+            const names = await resp.json();
+            const select = document.getElementById('my-warrior-select');
+            select.innerHTML = '<option value="">Select Warrior...</option>';
+            names.forEach(n => {
+                const opt = document.createElement('option');
+                opt.value = n;
+                opt.innerText = n;
+                select.appendChild(opt);
+            });
+
+            // Load opponents
+            const oppResp = await fetch('/load_opponents');
+            const opponents = await oppResp.json();
+            const oppSelect = document.getElementById('opp-warrior-select');
+            oppSelect.innerHTML = '<option value="">Select Opponent...</option>';
+            if (opponents.status === 'error') {
+                oppSelect.innerHTML = '<option value="">Error loading opponents</option>';
+            } else {
+                opponents.forEach(o => {
+                    const opt = document.createElement('option');
+                    opt.value = `${o.team_id}|${o.name}`;
+                    opt.innerText = `${o.name} (Team ${o.team_id})`;
+                    oppSelect.appendChild(opt);
+                });
+            }
+
+            // Build rows
+            const container = document.getElementById('strategy-rows');
+            triggers.forEach((t, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center gap-4 p-3 bg-gray-800 bg-opacity-50 rounded border border-gray-700';
+                row.innerHTML = `
+                    <div class="w-1/3 font-bold text-gray-300">${t.key}</div>
+                    <div class="w-1/3">
+                        <select id="style-${idx}" class="w-full" onchange="updateAndSim()">
+                            ${styles.map(s => `<option value="${s}">${s}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="w-1/3 flex items-center gap-2">
+                        <input type="range" id="act-${idx}" min="1" max="10" value="5" class="w-full" oninput="updateAndSim()">
+                        <span id="act-val-${idx}" class="w-4 text-center font-mono">5</span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        async function selectMyWarrior() {
+            const name = document.getElementById('my-warrior-select').value;
+            if (!name) return;
+            const resp = await fetch(`/select_my_warrior?name=${encodeURIComponent(name)}`);
+            const data = await resp.json();
+            if (data.status === 'success') {
+                console.log("Warrior locked: " + name);
+
+                // Update the workbench UI with the warrior's actual current strategies
+                const strats = data.strategies;
+                triggers.forEach((t, idx) => {
+                    const actual = strats[t.game];
+                    if (actual) {
+                        document.getElementById(`style-${idx}`).value = actual.style;
+                        document.getElementById(`act-${idx}`).value = actual.activity;
+                        document.getElementById(`act-val-${idx}`).innerText = actual.activity;
+                    }
+                });
+
+                updateAndSim();
+            }
+        }
+
+        async function selectOpponent() {
+            const val = document.getElementById('opp-warrior-select').value;
+            if (!val) return;
+            const [teamId, name] = val.split('|');
+            const resp = await fetch(`/select_opp_warrior?name=${encodeURIComponent(name)}&team_id=${teamId}`);
+            const data = await resp.json();
+            if (data.status === 'success') {
+                console.log("Target locked: " + name);
+                updateAndSim();
+            } else {
+                alert("Error: " + data.message);
+            }
+        }
+
+        async function updateAndSim() {
+            const strats = [];
+            triggers.forEach((t, idx) => {
+                const style = document.getElementById(`style-${idx}`).value;
+                const act = document.getElementById(`act-${idx}`).value;
+                document.getElementById(`act-val-${idx}`).innerText = act;
+                strats.push({ trigger: t.game, style: style, activity: act });
+            });
+
+            const resp = await fetch('/simulate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ strategies: strats })
+            });
+
+            // Note: The backend route was defined as GET in the code, but simulation needs a body.
+            // I should fix the backend to use POST.
+        }
+
+        // Fixing the fetch call to match the a potential POST route
+        async function runSim() {
+            const strats = [];
+            triggers.forEach((t, idx) => {
+                const style = document.getElementById(`style-${idx}`).value;
+                const act = document.getElementById(`act-${idx}`).value;
+                document.getElementById(`act-val-${idx}`).innerText = act;
+                strats.push({ trigger: t.game, style: style, activity: act });
+            });
+
+            try {
+                const resp = await fetch('/simulate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ strategies: strats })
+                });
+                const data = await resp.json();
+                if (data.win_rate !== undefined) {
+                    document.getElementById('win-rate').innerText = data.win_rate.toFixed(1) + '%';
+                }
+            } catch (e) {
+                console.error("Sim error", e);
+            }
+        }
+
+        async function autoOptimize() {
+            const btn = document.getElementById('optimize-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const progressContainer = document.getElementById('progress-container');
+
+            btn.disabled = true;
+            cancelBtn.style.display = 'block';
+            progressContainer.classList.add('active');
+
+            try {
+                // Start optimization and get job_id
+                const resp = await fetch('/optimize', { method: 'POST' });
+                const data = await resp.json();
+
+                if (data.status === 'success') {
+                    optimizationJobId = data.job_id;
+
+                    // Update UI with initial results
+                    updateStrategyUI(data.strategies, data.win_rate);
+
+                    // Start polling for progress
+                    pollOptimizationProgress();
+                } else {
+                    alert("Optimization Error: " + data.message);
+                    stopOptimizationUI();
+                }
+            } catch (e) {
+                alert("Network error during optimization.");
+                console.error(e);
+                stopOptimizationUI();
+            }
+        }
+
+        function pollOptimizationProgress() {
+            optimizationPollInterval = setInterval(async () => {
+                if (!optimizationJobId) {
+                    clearInterval(optimizationPollInterval);
+                    return;
+                }
+
+                try {
+                    const resp = await fetch(`/optimize_status?job_id=${optimizationJobId}`);
+                    const data = await resp.json();
+
+                    if (data.status === 'error') {
+                        console.error("Status polling error: " + data.message);
+                        clearInterval(optimizationPollInterval);
+                        return;
+                    }
+
+                    // Update elapsed time
+                    document.getElementById('elapsed-text').innerText = data.elapsed_seconds + 's';
+                    document.getElementById('current-wr-text').innerText = data.current_best_wr.toFixed(1) + '%';
+
+                    // Update progress if available
+                    if (data.progress) {
+                        const progress = data.progress;
+                        const percent = progress.total > 0 ? Math.round((progress.current / progress.total) * 100) : 0;
+
+                        document.getElementById('progress-fill').style.width = percent + '%';
+                        document.getElementById('progress-fill').innerText = percent + '%';
+                        document.getElementById('phase-text').innerText = progress.phase;
+                        document.getElementById('stage-text').innerText = progress.stage;
+                        document.getElementById('progress-text').innerText = `${progress.current}/${progress.total}`;
+                    }
+
+                    // Check if complete
+                    if (data.status === 'complete') {
+                        clearInterval(optimizationPollInterval);
+                        document.getElementById('progress-fill').style.width = '100%';
+                        document.getElementById('progress-fill').innerText = '100%';
+                        document.getElementById('phase-text').innerText = 'Complete!';
+                        updateStrategyUI(data.strategies, data.current_best_wr);
+                        setTimeout(stopOptimizationUI, 2000);
+                    }
+                    // Check if cancelled
+                    else if (data.status === 'cancelled') {
+                        clearInterval(optimizationPollInterval);
+                        stopOptimizationUI();
+                    }
+                    // Check if error
+                    else if (data.status === 'error') {
+                        clearInterval(optimizationPollInterval);
+                        alert("Optimization error: " + (data.error || "Unknown error"));
+                        stopOptimizationUI();
+                    }
+                } catch (e) {
+                    console.error("Poll error: ", e);
+                    clearInterval(optimizationPollInterval);
+                }
+            }, 500);  // Poll every 500ms for smooth updates
+        }
+
+        function updateStrategyUI(strats, wr) {
+            strats.forEach((s, idx) => {
+                document.getElementById(`style-${idx}`).value = s.style;
+                document.getElementById(`act-${idx}`).value = s.activity;
+                document.getElementById(`act-val-${idx}`).innerText = s.activity;
+            });
+            document.getElementById('win-rate').innerText = wr.toFixed(1) + '%';
+        }
+
+        function stopOptimizationUI() {
+            const btn = document.getElementById('optimize-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const progressContainer = document.getElementById('progress-container');
+
+            clearInterval(optimizationPollInterval);
+            optimizationJobId = null;
+            btn.disabled = false;
+            cancelBtn.style.display = 'none';
+            progressContainer.classList.remove('active');
+        }
+
+        async function cancelOptimization() {
+            if (!optimizationJobId) return;
+
+            try {
+                const resp = await fetch(`/optimize_cancel?job_id=${optimizationJobId}`, { method: 'POST' });
+                const data = await resp.json();
+
+                if (data.status === 'success') {
+                    clearInterval(optimizationPollInterval);
+                    updateStrategyUI(data.strategies, data.best_wr_found);
+                    stopOptimizationUI();
+                }
+            } catch (e) {
+                console.error("Cancel error: ", e);
+            }
+        }
+
+        // Override the updateAndSim to call runSim
+        window.updateAndSim = runSim;
+
+        init();
+    </script>
+</body>
+</html>

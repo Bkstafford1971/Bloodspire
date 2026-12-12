@@ -1,0 +1,134 @@
+import os
+import copy
+import random
+from typing import List, Tuple, Dict, Any
+from dataclasses import dataclass
+
+from warrior import Warrior, Strategy
+from combat import CombatEngine
+from strategy import STYLE_PROPERTIES
+
+@dataclass
+class OptimizationResult:
+    best_strategies: List[Strategy]
+    win_rate: float
+    iterations: int
+    details: Dict[str, Any]
+
+class StrategyOptimizer:
+    """
+    Uses Monte Carlo simulations to find the mathematically optimal fighting styles
+    and activity levels for a specific warrior against a specific opponent.
+    """
+
+    TRIGGER_MAP = {
+        "Very Tired": "You are very tired",
+        "Heavy Damage": "You have taken heavy damage",
+        "Medium Damage": "You have taken medium damage",
+        "Default Loop": "Always (Default Loop)"
+    }
+
+    def __init__(self, simulations_per_config: int = 100):
+        self.sims = simulations_per_config
+
+    def evaluate_setup(self, my_warrior: Warrior, opp_warrior: Warrior, strategies: List[Strategy]) -> float:
+        """Runs N simulations for a specific strategy set and returns the win rate."""
+        wins = 0
+
+        for _ in range(self.sims):
+            w_a = copy.deepcopy(my_warrior)
+            w_b = copy.deepcopy(opp_warrior)
+            w_a.strategies = strategies
+
+            engine = CombatEngine(w_a, w_b)
+            engine._emit = lambda x: None # Silent mode for speed
+
+            res = engine.resolve_fight()
+            if res.winner == w_a:
+                wins += 1
+
+        return (wins / self.sims) * 100
+
+    def _coordinate_descent(self, my_warrior: Warrior, opp_warrior: Warrior, start_map: Dict[str, Tuple[str, int]]) -> Tuple[float, Dict[str, Tuple[str, int]]]:
+        """Performs coordinate descent starting from a given configuration."""
+        optimized_map = copy.deepcopy(start_map)
+        current_wr = self.evaluate_setup(my_warrior, opp_warrior, self._map_to_strategies(optimized_map))
+
+        improved = True
+        while improved:
+            improved = False
+            for b_key in self.TRIGGER_MAP.keys():
+                best_style, best_act = optimized_map[b_key]
+                best_wr = current_wr
+
+                for style in STYLE_PROPERTIES.keys():
+                    for act in range(1, 11):
+                        old_val = optimized_map[b_key]
+                        optimized_map[b_key] = (style, act)
+
+                        wr = self.evaluate_setup(my_warrior, opp_warrior, self._map_to_strategies(optimized_map))
+
+                        if wr > best_wr:
+                            best_wr = wr
+                            best_style, best_act = style, act
+
+                        optimized_map[b_key] = old_val
+
+                if best_wr > current_wr + 0.1: # Small threshold to ensure progress
+                    optimized_map[b_key] = (best_style, best_act)
+                    current_wr = best_wr
+                    improved = True
+
+        return current_wr, optimized_map
+
+    def optimize(self, my_warrior: Warrior, opp_warrior: Warrior, goal_wr: float = 80.0) -> OptimizationResult:
+        """
+        Finds a strategy that hits the goal win rate, then continues to maximize it.
+        Uses randomized restarts to avoid local maxima.
+        """
+        trigger_keys = list(self.TRIGGER_MAP.keys())
+
+        # 1. First attempt: Coordinate Descent from current strategies
+        initial_map = {}
+        for strat in my_warrior.strategies:
+            for b_key, g_trig in self.TRIGGER_MAP.items():
+                if strat.trigger == g_trig:
+                    initial_map[b_key] = (strat.style, strat.activity)
+
+        for b_key in trigger_keys:
+            if b_key not in initial_map:
+                initial_map[b_key] = ("Strike", 5)
+
+        best_wr, best_map = self._coordinate_descent(my_warrior, opp_warrior, initial_map)
+
+        # 2. "Hunt for 80%": Randomized Restarts
+        # We continue searching until we hit the goal_wr or reach max_attempts.
+        attempts = 0
+        max_attempts = 5
+
+        while best_wr < goal_wr and attempts < max_attempts:
+            attempts += 1
+            random_start = {}
+            for b_key in trigger_keys:
+                random_start[b_key] = (random.choice(list(STYLE_PROPERTIES.keys())), random.randint(1, 10))
+
+            wr, r_map = self._coordinate_descent(my_warrior, opp_warrior, random_start)
+            if wr > best_wr:
+                best_wr = wr
+                best_map = r_map
+
+        return OptimizationResult(
+            best_strategies=self._map_to_strategies(best_map),
+            win_rate=best_wr,
+            iterations=attempts + 1,
+            details={"final_map": best_map, "hit_goal": best_wr >= goal_wr}
+        )
+
+    def _map_to_strategies(self, optimized_map: Dict[str, Tuple[str, int]]) -> List[Strategy]:
+        """Converts the internal optimization map back to a sorted list of Strategy objects."""
+        canonical_order = ["Very Tired", "Heavy Damage", "Medium Damage", "Default Loop"]
+        strategies = []
+        for b_key in canonical_order:
+            style, act = optimized_map[b_key]
+            strategies.append(Strategy(trigger=self.TRIGGER_MAP[b_key], style=style, activity=act))
+        return strategies

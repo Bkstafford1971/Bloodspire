@@ -1,0 +1,204 @@
+import os
+import json
+import glob
+from collections import defaultdict
+from typing import List, Tuple, Dict, Any
+
+# Import game logic and loaders
+from warrior import Warrior, Strategy
+from warrior_sandbox import LeagueLoader, WarriorLoader
+
+class MetaAnalyzer:
+    """
+    Mines league results to identify winning strategy combinations across
+    different races, armors, and opposing styles.
+    """
+
+    TRIGGER_MAP = {
+        "Very Tired": "You are very tired",
+        "Heavy Damage": "You have taken heavy damage",
+        "Medium Damage": "You have taken medium damage",
+        "Default Loop": "Always (Default Loop)"
+    }
+
+    def __init__(self, player_dir: str, league_dir: str):
+        self.player_dir = player_dir
+        self.league_dir = league_dir
+        self.league_loader = LeagueLoader(league_dir)
+        self.player_loader = WarriorLoader(player_dir)
+
+        # stats[trigger][my_style][opp_attr_val][result]
+        # result: 'win' or 'loss'
+        self.stats = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {'win': 0, 'loss': 0})))
+
+    def _get_strategy_for_trigger(self, warrior: Warrior, blueprint_key: str) -> str:
+        """Finds the style used for a specific blueprint trigger key."""
+        game_trigger = self.TRIGGER_MAP.get(blueprint_key)
+        for strat in warrior.strategies:
+            if strat.trigger == game_trigger:
+                return strat.style
+
+        # Fallback to Default Loop if specifically requested trigger isn't found
+        if blueprint_key != "Default Loop":
+            default_style = self._get_strategy_for_trigger(warrior, "Default Loop")
+            return default_style
+
+        return "Unknown"
+
+    def process_turn(self, turn: str):
+        """Processes all result files for a given turn."""
+        # Load all team uploads for this turn into the cache
+        self.league_loader.load_turn_teams(turn)
+
+        # 1. Search for results in the player's directory
+        result_files = glob.glob(os.path.join(self.player_dir, "results", f"team_*_turn_{turn}.json"))
+
+        # 2. Search for results in the league directory
+        league_results_dir = os.path.join(self.league_dir, f"turn_{turn.zfill(4)}")
+        if os.path.exists(league_results_dir):
+            league_results = glob.glob(os.path.join(league_results_dir, "result_*.json"))
+            result_files.extend(league_results)
+
+        if not result_files:
+            print(f"No result files found for turn {turn}.")
+            return
+
+        print(f"Processing {len(result_files)} result files for turn {turn}...")
+
+        for file_path in result_files:
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+            except Exception as e:
+                print(f"Error reading {file_path}: {e}")
+                continue
+
+            # We need the warriors involved in each bout
+            # result_*.json files usually have a 'bouts' list
+            bouts = data.get("bouts", [])
+            for bout in bouts:
+                try:
+                    # Get warrior and opponent
+                    # The result file tells us the names and team IDs
+                    my_w_name = bout.get("warrior_name")
+                    my_team_id = data.get("team_id")
+
+                    opp_w_name = bout.get("opponent_name")
+                    opp_team_id = bout.get("opponent_team_id")
+
+                    # Instantiate Warrior objects to access strategies/stats
+                    # Note: We need the Warrior object to get the strategy for specific triggers
+                    # We try to load the warrior from the league cache if available, else from player dir
+                    my_warrior = None
+                    if my_team_id:
+                        try:
+                            my_warrior = self.league_loader.get_warrior(my_team_id, my_w_name)
+                        except:
+                            pass
+
+                    if not my_warrior:
+                        # Try player loader as fallback
+                        all_p = self.player_loader.load_all_warriors()
+                        my_warrior = next((w for w in all_p if w.name == my_w_name), None)
+
+                    opp_warrior = None
+                    if opp_team_id:
+                        try:
+                            opp_warrior = self.league_loader.get_warrior(opp_team_id, opp_w_name)
+                        except:
+                            pass
+
+                    if not my_warrior or not opp_warrior:
+                        continue
+
+                    result = bout.get("result", "").upper()
+                    if result not in ("WIN", "LOSS"):
+                        continue
+
+                    # Analyze for each of the 4 key triggers
+                    for trig_key in self.TRIGGER_MAP.keys():
+                        my_style = self._get_strategy_for_trigger(my_warrior, trig_key)
+
+                        # interaction attributes of the opponent
+                        # 1. Opponent Race
+                        opp_race = opp_warrior.race.name
+                        res_key = 'win' if result == 'WIN' else 'loss'
+                        self.stats[trig_key][my_style][f"RACE:{opp_race}"][res_key] += 1
+
+                        # 2. Opponent Armor
+                        opp_armor = opp_warrior.armor or "None"
+                        self.stats[trig_key][my_style][f"ARMOR:{opp_armor}"][res_key] += 1
+
+                        # 3. Opponent Default Style
+                        opp_def_style = self._get_strategy_for_trigger(opp_warrior, "Default Loop")
+                        self.stats[trig_key][my_style][f"STYLE:{opp_def_style}"][res_key] += 1
+
+                except Exception as e:
+                    # Skip bouts with missing data
+                    continue
+
+    def print_matrix(self, trigger: str, attr_prefix: str):
+        """
+        Prints a win-rate matrix for a specific trigger and attribute type.
+        attr_prefix: 'RACE:', 'ARMOR:', or 'STYLE:'
+        """
+        if trigger not in self.stats:
+            print(f"No data found for trigger: {trigger}")
+            return
+
+        trigger_data = self.stats[trigger]
+        styles = sorted(trigger_data.keys())
+
+        # Find all unique attributes for this prefix
+        all_attrs = set()
+        for style_data in trigger_data.values():
+            for attr in style_data.keys():
+                if attr.startswith(attr_prefix):
+                    all_attrs.add(attr.replace(attr_prefix, ""))
+
+        sorted_attrs = sorted(list(all_attrs))
+
+        if not styles or not sorted_attrs:
+            print(f"No interaction data for {trigger} {attr_prefix}")
+            return
+
+        # Header
+        header = f" {attr_prefix.strip(':')}: " + " | ".join([f"{a:<15}" for a in sorted_attrs])
+        print(f"\n--- {trigger} vs {attr_prefix.strip(':')} ---")
+        print(header)
+        print("-" * len(header))
+
+        for style in styles:
+            row = [f"{style:<15}"]
+            for attr in sorted_attrs:
+                full_attr = attr_prefix + attr
+                counts = trigger_data[style].get(full_attr, {'win': 0, 'loss': 0})
+                wins = counts['win']
+                losses = counts['loss']
+                total = wins + losses
+                wr = (wins / total * 100) if total > 0 else 0
+                row.append(f"{wr:>6.1f}% ({wins}/{total})")
+            print(f"{row[0]} | " + " | ".join(row[1:]))
+
+def main():
+    player_dir = r"C:\BloodspirePlaytestArena"
+    league_dir = r"C:\BPClone_ClaudeProdCurrent\saves\league"
+
+    analyzer = MetaAnalyzer(player_dir, league_dir)
+
+    # Analyze the most recent turn (example: 43)
+    # In a real scenario, we could loop through all turns
+    analyzer.process_turn("043")
+
+    # Print matrices for the Default Loop
+    analyzer.print_matrix("Default Loop", "RACE:")
+    analyzer.print_matrix("Default Loop", "ARMOR:")
+    analyzer.print_matrix("Default Loop", "STYLE:")
+
+    # Print matrices for "Very Tired"
+    analyzer.print_matrix("Very Tired", "RACE:")
+    analyzer.print_matrix("Very Tired", "ARMOR:")
+    analyzer.print_matrix("Very Tired", "STYLE:")
+
+if __name__ == "__main__":
+    main()

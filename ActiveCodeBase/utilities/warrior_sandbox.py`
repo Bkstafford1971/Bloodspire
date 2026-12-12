@@ -1,0 +1,226 @@
+import os
+import json
+import glob
+import random
+import copy
+from typing import List, Tuple, Dict, Any
+from dataclasses import dataclass
+
+from warrior import Warrior, Strategy
+from combat import CombatEngine
+from warrior_analyzer import WarriorLoader, BlueprintEngine, CombatHeuristics
+
+@dataclass
+class SimResult:
+    winner_name: str
+    loser_name: str
+    minutes: int
+    winner_hp_pct: float
+    loser_hp_pct: float
+    loser_died: bool
+
+class LeagueLoader:
+    """Loads opponent data from league save files."""
+    def __init__(self, league_dir: str):
+        self.league_dir = league_dir
+        self.teams_cache: Dict[int, Dict] = {}
+
+    def load_turn_teams(self, turn: str):
+        """Load all team uploads for a specific turn."""
+        turn_dir = os.path.join(self.league_dir, f"turn_{turn}")
+        if not os.path.exists(turn_dir):
+            print(f"Warning: Turn directory {turn_dir} not found.")
+            return
+
+        upload_files = glob.glob(os.path.join(turn_dir, "upload_*.json"))
+        for file in upload_files:
+            try:
+                with open(file, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    team_id = data.get("team_id")
+                    if team_id:
+                        self.teams_cache[team_id] = data
+            except Exception as e:
+                print(f"Error loading {file}: {e}")
+
+    def get_warrior(self, team_id: int, warrior_name: str) -> Warrior:
+        """Retrieve a specific warrior from a team."""
+        team_data = self.teams_cache.get(team_id)
+        if not team_data:
+            raise ValueError(f"Team {team_id} not found in cache. Did you load the turn?")
+
+        warriors = team_data.get("warriors", [])
+        for w_data in warriors:
+            if w_data.get("name") == warrior_name:
+                return Warrior.from_dict(w_data)
+
+        raise ValueError(f"Warrior {warrior_name} not found in team {team_id}.")
+
+    def get_recent_opponents(self, player_dir: str, team_id: int, warrior_name: str, turn: str) -> List[Tuple[str, int]]:
+        """
+        Identify opponents fought by the warrior in the specified turn.
+        Reads from: C:\BloodspirePlaytestArena\results\team_XXXX_turn_XXXX.json
+        """
+        result_file = os.path.join(player_dir, "results", f"team_{team_id:04d}_turn_{turn}.json")
+        if not os.path.exists(result_file):
+            print(f"Warning: Result file {result_file} not found.")
+            return []
+
+        try:
+            with open(result_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                bouts = data.get("bouts", [])
+                opponents = []
+                for bout in bouts:
+                    if bout.get("warrior_name") == warrior_name:
+                        opponents.append((bout.get("opponent_name"), bout.get("opponent_team_id")))
+                return opponents
+        except Exception as e:
+            print(f"Error reading result file {result_file}: {e}")
+            return []
+
+class WarriorSandbox:
+    """Orchestrates A/B simulations to validate strategy recommendations."""
+    def __init__(self, player_dir: str, league_dir: str):
+        self.player_dir = player_dir
+        self.league_dir = league_dir
+        self.loader = WarriorLoader(player_dir)
+        self.league = LeagueLoader(league_dir)
+        self.heuristics = CombatHeuristics()
+
+    def run_ab_test(self, warrior_name: str, team_id: int, sims_per_match: int = 10):
+        # 1. Setup
+        turn = self.loader.get_current_turn()
+        all_warriors = self.loader.load_all_warriors()
+        target_warrior = next((w for w in all_warriors if w.name == warrior_name), None)
+
+        if not target_warrior:
+            print(f"Warrior {warrior_name} not found in player directory.")
+            return
+
+        print(f"\n--- SANDBOX ANALYSIS: {target_warrior.name} (Turn {turn}) ---")
+
+        # Get recommended blueprint
+        findings, identity_data = self.heuristics.analyze(target_warrior)
+        identity = identity_data.get("identity", "Standard Combatant")
+        blueprint = BlueprintEngine.get_recommended_blueprint(target_warrior, identity, findings)
+
+        print(f"Identity: {identity}")
+        print(f"Recommended Blueprint: {blueprint}")
+
+        # Load turn data for opponents
+        self.league.load_turn_teams(turn)
+
+        # Get recent opponents
+        opponents = self.league.get_recent_opponents(self.player_dir, team_id, warrior_name, turn)
+        if not opponents:
+            print("No recent opponents found to simulate against.")
+            return
+
+        print(f"Found {len(opponents)} recent opponents. Running {sims_per_match} sims per match...")
+
+        overall_baseline_wins = 0
+        overall_blueprint_wins = 0
+        total_matches = 0
+
+        results_summary = []
+
+        for opp_name, opp_team_id in opponents:
+            try:
+                opp_warrior = self.league.get_warrior(opp_team_id, opp_name)
+            except ValueError as e:
+                print(f"Skipping {opp_name}: {e}")
+                continue
+
+            # Test A: Baseline (Current Strategies)
+            baseline_wins = 0
+            for _ in range(sims_per_match):
+                # Deep copy to avoid state mutation
+                w_a = copy.deepcopy(target_warrior)
+                w_b = copy.deepcopy(opp_warrior)
+                engine = CombatEngine(w_a, w_b)
+                res = engine.resolve_fight()
+                if res.winner == w_a:
+                    baseline_wins += 1
+
+            # Test B: Blueprint (Recommended Strategies)
+            # Apply blueprint to target_warrior copy
+            blueprint_wins = 0
+            for _ in range(sims_per_match):
+                w_a = copy.deepcopy(target_warrior)
+                # Convert blueprint to Strategy objects
+                new_strats = []
+                # Map trigger labels to the internal format used in warrior.py if necessary
+                # But for simplicity, we create Strategy objects directly
+                for trig, (style, act) in blueprint.items():
+                    # We need to make the trigger look like the game triggers
+                    # (e.g., "Very Tired" -> "You are very tired")
+                    game_trigger = trig
+                    if trig == "Very Tired": game_trigger = "You are very tired"
+                    elif trig == "Medium Damage": game_trigger = "You have taken medium damage"
+                    elif trig == "Heavy Damage": game_trigger = "You have taken heavy damage"
+                    elif trig == "Default Loop": game_trigger = "Always (Default Loop)"
+
+                    new_strats.append(Strategy(trigger=game_trigger, style=style, activity=act, aim_point="None", defense_point="None"))
+
+                w_a.strategies = new_strats
+                w_b = copy.deepcopy(opp_warrior)
+                engine = CombatEngine(w_a, w_b)
+                res = engine.resolve_fight()
+                if res.winner == w_a:
+                    blueprint_wins += 1
+
+            win_rate_a = (baseline_wins / sims_per_match) * 100
+            win_rate_b = (blueprint_wins / sims_per_match) * 100
+            delta = win_rate_b - win_rate_a
+
+            results_summary.append({
+                "opponent": opp_name,
+                "baseline": win_rate_a,
+                "blueprint": win_rate_b,
+                "delta": delta
+            })
+
+            overall_baseline_wins += baseline_wins
+            overall_blueprint_wins += blueprint_wins
+            total_matches += 1
+
+            print(f"Vs {opp_name}: Baseline {win_rate_a:.1f}% | Blueprint {win_rate_b:.1f}% | Delta: {delta:+.1f}%")
+
+        if total_matches == 0:
+            print("No successful simulations run.")
+            return
+
+        total_sims = total_matches * sims_per_match
+        final_baseline_wr = (overall_baseline_wins / total_sims) * 100
+        final_blueprint_wr = (overall_blueprint_wins / total_sims) * 100
+        final_delta = final_blueprint_wr - final_baseline_wr
+
+        print("\n" + "="*40)
+        print(f"FINAL VERDICT for {target_warrior.name}")
+        print(f"Baseline Win Rate: {final_baseline_wr:.2f}%")
+        print(f"Blueprint Win Rate: {final_blueprint_wr:.2f}%")
+        print(f"Overall Delta: {final_delta:+.2f}%")
+
+        if final_delta > 5:
+            print("Verdict: 🚀 HIGH IMPACT - The recommended blueprint significantly improves results.")
+        elif final_delta > 0:
+            print("Verdict: 📈 MODEST GAIN - The blueprint provides a slight edge.")
+        elif final_delta > -5:
+            print("Verdict: ⚖️ NEUTRAL - The blueprint is roughly equivalent to current strategy.")
+        else:
+            print("Verdict: ⚠️ REGRESSION - The blueprint performed worse than current strategy.")
+        print("="*40)
+
+def main():
+    player_dir = r"C:\BloodspirePlaytestArena"
+    league_dir = r"C:\BPClone_ClaudeProdCurrent\saves\league"
+
+    sandbox = WarriorSandbox(player_dir, league_dir)
+
+    # Example: Test Critical Mass (Team 42)
+    # In a real app, these would come from user input
+    sandbox.run_ab_test(warrior_name="RUUBOLM KRASK", team_id=42)
+
+if __name__ == "__main__":
+    main()

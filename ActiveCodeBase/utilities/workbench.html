@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodspire Strategy Workbench</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+            border-left: 4px solid #0066cc;
+        }
+
+        .section h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0052a3;
+        }
+
+        .btn-primary:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .btn-secondary:hover {
+            background-color: #dee2e6;
+        }
+
+        .result-display {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .result-display.active {
+            display: block;
+        }
+
+        .strategy-list {
+            list-style: none;
+        }
+
+        .strategy-list li {
+            padding: 10px;
+            background-color: white;
+            margin-bottom: 8px;
+            border-left: 3px solid #0066cc;
+            border-radius: 4px;
+        }
+
+        .strategy-list strong {
+            color: #0066cc;
+        }
+
+        /* =====================================================================
+           OPTIMIZATION MODAL & PROGRESS UI
+           ===================================================================== */
+
+        .optimization-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            font-family: Arial, sans-serif;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background-color: #f8f9fa;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 30px 20px;
+        }
+
+        /* Phase Section */
+        .phase-section {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .phase-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        #phase-timer {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background-color: #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #dee2e6;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0066cc, #0052a3);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .progress-text {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        #progress-label {
+            font-weight: 500;
+        }
+
+        /* Win Rate Display */
+        .win-rate-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .win-rate-item {
+            text-align: center;
+        }
+
+        .win-rate-item label {
+            display: block;
+            font-size: 0.85em;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .win-rate-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .win-rate-value.previous {
+            color: #666;
+        }
+
+        .win-rate-value span {
+            font-size: 1em;
+        }
+
+        /* Details Section */
+        .details-section {
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: #f0f4ff;
+            border-left: 3px solid #0066cc;
+            border-radius: 4px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        #details-text {
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .modal-footer button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            min-width: 120px;
+        }
+
+        .modal-footer .btn-primary {
+            background-color: #0066cc;
+            color: white;
+        }
+
+        .modal-footer .btn-primary:hover {
+            background-color: #0052a3;
+        }
+
+        .modal-footer .btn-secondary {
+            background-color: #e9ecef;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+
+        .modal-footer .btn-secondary:hover {
+            background-color: #dee2e6;
+        }
+
+        .modal-footer button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            animation: toastSlideIn 0.3s ease-out;
+            min-width: 300px;
+            max-width: 400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toast.success {
+            background-color: #28a745;
+        }
+
+        .toast.info {
+            background-color: #0066cc;
+        }
+
+        .toast.error {
+            background-color: #dc3545;
+        }
+
+        @keyframes toastSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes toastSlideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(400px);
+            }
+        }
+
+        .toast.removing {
+            animation: toastSlideOut 0.3s ease-out;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 0 0 0 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚔️ Bloodspire Strategy Workbench</h1>
+
+        <!-- My Warrior Section -->
+        <div class="section">
+            <h2>Your Warrior</h2>
+            <div class="form-group">
+                <label for="my-warrior">Select Your Warrior:</label>
+                <select id="my-warrior" onchange="selectMyWarrior()">
+                    <option value="">-- Select a Warrior --</option>
+                </select>
+            </div>
+            <div id="my-warrior-info" class="result-display"></div>
+        </div>
+
+        <!-- Opponent Section -->
+        <div class="section">
+            <h2>Opponent</h2>
+            <div class="form-group">
+                <label for="opponent-warrior">Select Opponent Warrior:</label>
+                <select id="opponent-warrior" onchange="selectOpponentWarrior()">
+                    <option value="">-- Select an Opponent --</option>
+                </select>
+            </div>
+            <div id="opponent-info" class="result-display"></div>
+        </div>
+
+        <!-- Actions Section -->
+        <div class="section">
+            <h2>Actions</h2>
+            <div class="button-group">
+                <button class="btn-primary" onclick="runSimulation()">
+                    🎯 Simulate Single Fight
+                </button>
+                <button class="btn-primary" onclick="startOptimization()">
+                    ⚡ Optimize Strategy
+                </button>
+            </div>
+            <div id="simulation-result" class="result-display">
+                <strong>Simulation Result:</strong>
+                <p id="sim-result-text"></p>
+            </div>
+        </div>
+
+        <!-- Current Strategies Section -->
+        <div class="section">
+            <h2>Current Strategies</h2>
+            <ul id="strategies-list" class="strategy-list"></ul>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         OPTIMIZATION MODAL
+         ========================================================================= -->
+    <div id="optimization-modal" class="optimization-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Strategy Optimization in Progress</h2>
+                <button id="close-modal-btn" class="close-btn" onclick="closeOptimizationModal()">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Phase Indicator -->
+                <div class="phase-section">
+                    <div class="phase-label">
+                        <span id="phase-text">Initial Optimization</span>
+                        <span id="phase-timer">0s</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="progress-label">Initializing...</span>
+                    </div>
+                </div>
+
+                <!-- Win Rate Display -->
+                <div class="win-rate-container">
+                    <div class="win-rate-item">
+                        <label>Current Best:</label>
+                        <div class="win-rate-value">
+                            <span id="current-wr">0.0</span>%
+                        </div>
+                    </div>
+                    <div class="win-rate-item">
+                        <label>Previous Best:</label>
+                        <div class="win-rate-value previous">
+                            <span id="previous-wr">0.0</span>%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="details-section">
+                    <small id="details-text">Analyzing strategy combinations...</small>
+                </div>
+
+                <!-- Buttons -->
+                <div class="modal-footer">
+                    <button id="cancel-opt-btn" class="btn-secondary" onclick="cancelOptimization()">
+                        Cancel Optimization
+                    </button>
+                    <button id="close-opt-btn" class="btn-primary" style="display: none;" onclick="closeOptimizationModal()">
+                        Accept Results & Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- =========================================================================
+         JAVASCRIPT
+         ========================================================================= -->
+    <script>
+        // ====================================================================
+        // PAGE INITIALIZATION
+        // ====================================================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadMyWarriors();
+            loadOpponents();
+        });
+
+        // ====================================================================
+        // WARRIOR SELECTION
+        // ====================================================================
+
+        async function loadMyWarriors() {
+            try {
+                const response = await fetch('/load_my_warrior');
+                const warriors = await response.json();
+                
+                const select = document.getElementById('my-warrior');
+                warriors.forEach(name => {
+                    const option = document.createElement('option');
+                    option.value = name;
+                    option.textContent = name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading warriors:', error);
+                showToast('Error loading warriors', 'error');
+            }
+        }
+
+        async function selectMyWarrior() {
+            const name = document.getElementById('my-warrior').value;
+            if (!name) return;
+
+            try {
+                const response = await fetch(`/select_my_warrior?name=${encodeURIComponent(name)}`);
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    document.getElementById('my-warrior-info').classList.add('active');
+                    document.getElementById('my-warrior-info').innerHTML = `<strong>${data.name}</strong> selected!`;
+                    displayStrategies(data.strategies);
+                    showToast(`${data.name} selected`, 'success');
+                }
+            } catch (error) {
+                console.error('Error selecting warrior:', error);
+                showToast('Error selecting warrior', 'error');
+            }
+        }
+
+        async function loadOpponents() {
+            try {
+                const response = await fetch('/load_opponents');
+                const opponents = await response.json();
+                
+                const select = document.getElementById('opponent-warrior');
+                opponents.forEach(opp => {
+                    const option = document.createElement('option');
+                    option.value = JSON.stringify(opp);
+                    option.textContent = opp.name;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading opponents:', error);
+                showToast('Error loading opponents', 'error');
+            }
+        }
+
+        async function selectOpponentWarrior() {
+            const value = document.getElementById('opponent-warrior').value;
+            if (!value) return;
+
+            try {
+                const opp = JSON.parse(value);
+                const response = await fetch(
+                    `/select_opp_warrior?name=${encodeURIComponent(opp.name)}&team_id=${opp.team_id}`
+                );
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    document.getElementById('opponent-info').classList.add('active');
+                    document.getElementById('opponent-info').innerHTML = `<strong>${data.name}</strong> (Opponent) selected!`;
+                    showToast(`${data.name} selected as opponent`, 'success');
+                }
+            } catch (error) {
+                console.error('Error selecting opponent:', error);
+                showToast('Error selecting opponent', 'error');
+            }
+        }
+
+        function displayStrategies(strategies) {
+            const list = document.getElementById('strategies-list');
+            list.innerHTML = '';
+
+            if (typeof strategies === 'object' && !Array.isArray(strategies)) {
+                // Strategies as object {trigger: {style, activity}}
+                for (const [trigger, data] of Object.entries(strategies)) {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${trigger}:</strong> ${data.style} (Activity: ${data.activity})`;
+                    list.appendChild(li);
+                }
+            } else if (Array.isArray(strategies)) {
+                // Strategies as array
+                strategies.forEach(strat => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${strat.trigger}:</strong> ${strat.style} (Activity: ${strat.activity})`;
+                    list.appendChild(li);
+                });
+            }
+        }
+
+        // ====================================================================
+        // SIMULATION
+        // ====================================================================
+
+        async function runSimulation() {
+            const myWarriorSelect = document.getElementById('my-warrior');
+            const oppWarriorSelect = document.getElementById('opponent-warrior');
+
+            if (!myWarriorSelect.value || !oppWarriorSelect.value) {
+                showToast('Please select both warriors', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/simulate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('simulation-result').classList.add('active');
+                    document.getElementById('sim-result-text').textContent = 
+                        `Win Rate: ${data.win_rate.toFixed(1)}%`;
+                    showToast(`Simulation Complete: ${data.win_rate.toFixed(1)}%`, 'success');
+                }
+            } catch (error) {
+                console.error('Simulation error:', error);
+                showToast('Error running simulation', 'error');
+            }
+        }
+
+        // ====================================================================
+        // OPTIMIZATION UI STATE
+        // ====================================================================
+
+        let currentOptimizationJob = {
+            id: null,
+            startTime: null,
+            pollInterval: null,
+            previousBestWr: 0,
+            initialWr: 0,
+            isRunning: false
+        };
+
+        // ====================================================================
+        // OPTIMIZATION FLOW
+        // ====================================================================
+
+        async function startOptimization() {
+            const myWarriorSelect = document.getElementById('my-warrior');
+            const oppWarriorSelect = document.getElementById('opponent-warrior');
+
+            if (!myWarriorSelect.value || !oppWarriorSelect.value) {
+                showToast('Please select both warriors', 'error');
+                return;
+            }
+
+            try {
+                showOptimizationModal();
+                updateProgressDisplay("Connecting to optimizer...", 5);
+                
+                const response = await fetch('/optimize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    showToast(`Error: ${error.message}`, 'error');
+                    closeOptimizationModal();
+                    return;
+                }
+
+                const data = await response.json();
+                
+                currentOptimizationJob.id = data.job_id;
+                currentOptimizationJob.startTime = Date.now();
+                currentOptimizationJob.initialWr = data.win_rate;
+                currentOptimizationJob.previousBestWr = data.win_rate;
+                currentOptimizationJob.isRunning = true;
+
+                updateInitialResults(data.win_rate);
+                startPolling();
+                
+                showToast("Initial strategy found. Optimizing in background...", 'info');
+
+            } catch (error) {
+                console.error("Optimization error:", error);
+                showToast(`Error: ${error.message}`, 'error');
+                closeOptimizationModal();
+            }
+        }
+
+        function startPolling() {
+            if (currentOptimizationJob.pollInterval) {
+                clearInterval(currentOptimizationJob.pollInterval);
+            }
+
+            currentOptimizationJob.pollInterval = setInterval(async () => {
+                if (!currentOptimizationJob.id || !currentOptimizationJob.isRunning) {
+                    clearInterval(currentOptimizationJob.pollInterval);
+                    return;
+                }
+
+                try {
+                    const response = await fetch(
+                        `/optimize_status?job_id=${currentOptimizationJob.id}`
+                    );
+                    
+                    if (!response.ok) {
+                        console.error("Status check failed");
+                        return;
+                    }
+
+                    const data = await response.json();
+
+                    if (data.status === 'running' && data.progress) {
+                        updateProgressFromStatus(data);
+                    }
+
+                    if (data.status === 'complete') {
+                        handleOptimizationComplete(data);
+                    }
+
+                    if (data.status === 'error') {
+                        handleOptimizationError(data.error);
+                    }
+
+                } catch (error) {
+                    console.error("Polling error:", error);
+                }
+            }, 500);
+        }
+
+        // ====================================================================
+        // UPDATE FUNCTIONS
+        // ====================================================================
+
+        function updateInitialResults(winRate) {
+            document.getElementById('phase-text').textContent = 'Phase 1: Initial Optimization';
+            document.getElementById('current-wr').textContent = winRate.toFixed(1);
+            document.getElementById('previous-wr').textContent = winRate.toFixed(1);
+            document.getElementById('progress-label').textContent = 'Running initial strategy search...';
+            updateProgressDisplay(winRate + '%', 10);
+        }
+
+        function updateProgressFromStatus(statusData) {
+            const elapsed = statusData.elapsed_seconds || 0;
+            const currentWr = statusData.current_best_wr || 0;
+            const progress = statusData.progress || {};
+            
+            document.getElementById('phase-timer').textContent = `${Math.floor(elapsed)}s`;
+            
+            const phase = progress.phase === 'initial_cd' ? 'Phase 1: Initial' : 
+                         `Phase 2: Attempt ${progress.phase.split('_')[1] || '?'}`;
+            document.getElementById('phase-text').textContent = phase;
+            
+            document.getElementById('current-wr').textContent = currentWr.toFixed(1);
+            
+            const progressPercent = progress.current && progress.total ? 
+                Math.min(100, (progress.current / progress.total) * 100) : 50;
+            updateProgressDisplay(
+                `${progress.stage || 'Optimizing'} (${progress.current}/${progress.total})`, 
+                progressPercent
+            );
+            
+            if (currentWr > currentOptimizationJob.previousBestWr + 0.5) {
+                const improvement = (currentWr - currentOptimizationJob.initialWr).toFixed(1);
+                showToast(`Better strategy found! +${improvement}% improvement`, 'success');
+                currentOptimizationJob.previousBestWr = currentWr;
+            }
+            
+            const details = `Trigger: ${progress.stage || 'N/A'} | Best: ${currentWr.toFixed(1)}% | Elapsed: ${elapsed.toFixed(1)}s`;
+            document.getElementById('details-text').textContent = details;
+        }
+
+        function updateProgressDisplay(label, percent) {
+            const progressFill = document.getElementById('progress-fill');
+            progressFill.style.width = Math.max(0, Math.min(100, percent)) + '%';
+            document.getElementById('progress-label').textContent = label;
+        }
+
+        function handleOptimizationComplete(data) {
+            currentOptimizationJob.isRunning = false;
+            clearInterval(currentOptimizationJob.pollInterval);
+
+            document.getElementById('phase-text').textContent = 'Phase 2: Optimization Complete ✓';
+            document.getElementById('current-wr').textContent = data.current_best_wr.toFixed(1);
+            updateProgressDisplay('Optimization finished!', 100);
+            
+            const finalWr = data.current_best_wr.toFixed(1);
+            const improvement = (data.current_best_wr - currentOptimizationJob.initialWr).toFixed(1);
+            showToast(
+                `Optimization complete! Final: ${finalWr}% (+${improvement}%)`,
+                'success'
+            );
+
+            if (data.strategies) {
+                updateStrategiesInUI(data.strategies);
+            }
+
+            document.getElementById('cancel-opt-btn').style.display = 'none';
+            document.getElementById('close-opt-btn').style.display = 'block';
+        }
+
+        function handleOptimizationError(errorMsg) {
+            currentOptimizationJob.isRunning = false;
+            clearInterval(currentOptimizationJob.pollInterval);
+            
+            showToast(`Optimization error: ${errorMsg}`, 'error');
+            document.getElementById('details-text').textContent = `Error: ${errorMsg}`;
+            document.getElementById('cancel-opt-btn').textContent = 'Close';
+            document.getElementById('cancel-opt-btn').onclick = closeOptimizationModal;
+        }
+
+        // ====================================================================
+        // MODAL FUNCTIONS
+        // ====================================================================
+
+        function showOptimizationModal() {
+            const modal = document.getElementById('optimization-modal');
+            modal.style.display = 'flex';
+            
+            document.getElementById('cancel-opt-btn').style.display = 'block';
+            document.getElementById('close-opt-btn').style.display = 'none';
+            document.getElementById('cancel-opt-btn').textContent = 'Cancel Optimization';
+            document.getElementById('cancel-opt-btn').disabled = false;
+        }
+
+        function closeOptimizationModal() {
+            const modal = document.getElementById('optimization-modal');
+            modal.style.display = 'none';
+            
+            if (currentOptimizationJob.pollInterval) {
+                clearInterval(currentOptimizationJob.pollInterval);
+            }
+            
+            currentOptimizationJob.isRunning = false;
+        }
+
+        // ====================================================================
+        // CANCEL HANDLER
+        // ====================================================================
+
+        async function cancelOptimization() {
+            if (!currentOptimizationJob.id) {
+                closeOptimizationModal();
+                return;
+            }
+
+            try {
+                document.getElementById('cancel-opt-btn').disabled = true;
+                document.getElementById('cancel-opt-btn').textContent = 'Cancelling...';
+
+                const response = await fetch(
+                    `/optimize_cancel?job_id=${currentOptimizationJob.id}`,
+                    { method: 'POST' }
+                );
+
+                if (response.ok) {
+                    const data = await response.json();
+                    showToast(
+                        `Cancelled. Best found: ${data.best_wr_found.toFixed(1)}%`, 
+                        'info'
+                    );
+                    
+                    if (data.strategies) {
+                        updateStrategiesInUI(data.strategies);
+                    }
+                }
+
+                closeOptimizationModal();
+
+            } catch (error) {
+                console.error("Cancel error:", error);
+                showToast("Error cancelling optimization", 'error');
+                document.getElementById('cancel-opt-btn').disabled = false;
+                document.getElementById('cancel-opt-btn').textContent = 'Cancel Optimization';
+            }
+        }
+
+        // ====================================================================
+        // TOAST NOTIFICATION SYSTEM
+        // ====================================================================
+
+        function showToast(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toast-container');
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button class="toast-close" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('removing');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // ====================================================================
+        // UI INTEGRATION HELPER
+        // ====================================================================
+
+        function updateStrategiesInUI(strategies) {
+            console.log("Updated strategies:", strategies);
+            displayStrategies(strategies);
+        }
+    </script>
+</body>
+</html>
