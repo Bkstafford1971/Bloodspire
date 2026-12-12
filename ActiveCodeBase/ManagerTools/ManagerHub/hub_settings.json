@@ -1,6 +1,6 @@
 {
-  "saves_dir": "C:\\BloodspireTestEnv\\ManagerTools\\ChallengeFinder\\server_data",
-  "engine_dir": "C:\\BloodspireTestEnv",
+  "saves_dir": "C:\\BPClone_Claude\\saves",
+  "engine_dir": "C:\\BPClone_Claude",
   "manager_files": "C:\\BloodspireArena",
   "manager": "Ilneval",
   "server_url": "https://bloodspirearena.dpdns.org"

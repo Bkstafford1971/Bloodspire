@@ -107,6 +107,30 @@
       "gui": true,
       "icon": "scroll",
       "group": "Reports"
+    },
+    {
+      "id": "promotionwatch",
+      "name": "Promotion Watch",
+      "description": "See which regular-arena warriors are close to Elite Spire promotion and exactly what each still needs (fights, win rate, trains). Opens an HTML report in your browser.",
+      "cwd": "PromotionWatch",
+      "cmd": [
+        "promotion_watch.py"
+      ],
+      "gui": true,
+      "icon": "spyglass",
+      "group": "Reports"
+    },
+    {
+      "id": "soulspirewatch",
+      "name": "Soul Spire Watch",
+      "description": "Soul Spire warriors on their last life and those close to ascending to the Elite Spire, with what each still needs. Open the latest turn report, or generate a fresh one any time.",
+      "cwd": "SoulSpireWatch",
+      "cmd": [
+        "soul_spire_watch.py"
+      ],
+      "gui": true,
+      "icon": "spyglass",
+      "group": "Reports"
     }
   ]
 }
