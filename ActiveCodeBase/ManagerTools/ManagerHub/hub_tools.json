@@ -97,6 +97,18 @@
       "group": "Plan and optimize"
     },
     {
+      "id": "hpcalculator",
+      "name": "HP Calculator",
+      "description": "Pick a race and STR, CON and SIZ to see a warrior's max HP, what one more point of each stat is worth, and how every race compares. Uses the game's own formula and race bonuses.",
+      "cwd": "HPCalculator",
+      "cmd": [
+        "hp_calculator.py"
+      ],
+      "gui": true,
+      "icon": "cross",
+      "group": "Plan and optimize"
+    },
+    {
       "id": "charactersheets",
       "name": "Character Sheets",
       "description": "Build a printable HTML character sheet for every warrior in your saves (Regular, Elite and Soul Spire), and open the saved sheets folder from inside the tool.",
@@ -157,6 +169,42 @@
       "gui": true,
       "icon": "cross",
       "group": "Reports"
+    },
+    {
+      "id": "matchupsim",
+      "name": "Matchup Simulator",
+      "description": "Replay the matchmaker on any turn's uploads and see every pairing, tier by tier: experience gaps, which managers meet most, repeated pairings. Export to Excel. Read-only; host PC.",
+      "cwd": "MatchupSimulator",
+      "cmd": [
+        "matchup_simulator.py"
+      ],
+      "gui": true,
+      "icon": "versus",
+      "group": "Combat Planning"
+    },
+    {
+      "id": "combatsandbox",
+      "name": "Combat Sandbox",
+      "description": "Pit any two warriors against each other, or one against a random fair opponent, change their gear, skills and strategies, and run up to 100 fights. Works on copies; read-only; host PC.",
+      "cwd": "CombatSandbox",
+      "cmd": [
+        "combat_sandbox.py"
+      ],
+      "gui": true,
+      "icon": "dummy",
+      "group": "Combat Planning"
+    },
+    {
+      "id": "spirecombatsandbox",
+      "name": "Spire Combat Sandbox",
+      "description": "The Combat Sandbox for the Elite Spire and the Soul Spire: one tab per arena, loaded only with that arena's warriors, so matchups never cross arenas. Works on copies; read-only; host PC.",
+      "cwd": "SpireCombatSandbox",
+      "cmd": [
+        "spire_combat_sandbox.py"
+      ],
+      "gui": true,
+      "icon": "spire",
+      "group": "Combat Planning"
     }
   ]
 }

@@ -34,7 +34,7 @@ FIELDS = [
     ("manager", "Manager name", "BS_MANAGER", False),
     ("server_url", "Server URL", "BS_SERVER_URL", False),
 ]
-GROUP_ORDER = ["Plan and optimize", "Scout your rivals", "Reports"]       # other groups follow, in file order
+GROUP_ORDER = ["Plan and optimize", "Combat Planning", "Scout your rivals", "Reports"]       # other groups follow, in file order
 GOOD = "#6DBB63"
 CARD_MIN = 430                                                            # narrowest a card gets before the grid drops a column
 
@@ -130,8 +130,31 @@ def _cross(c, col, dk):
     c.create_line(14, 24, 34, 24, fill=col, width=2)
 
 
+def _versus(c, col, dk):
+    c.create_polygon(4, 11, 20, 11, 20, 29, 12, 40, 4, 29, fill=dk, outline=col, width=2, joinstyle="round")      # one shield
+    c.create_polygon(28, 11, 44, 11, 44, 29, 36, 40, 28, 29, fill=dk, outline=col, width=2, joinstyle="round")    # the other
+    c.create_polygon(27, 4, 21, 22, 25, 22, 22, 44, 32, 19, 27, 19, fill=col, outline=col, joinstyle="round")     # the clash between them
+
+
+def _dummy(c, col, dk):
+    c.create_line(24, 15, 24, 40, fill=col, width=4, capstyle="round")                 # post
+    c.create_line(8, 24, 40, 24, fill=col, width=4, capstyle="round")                  # arms
+    c.create_oval(16, 4, 32, 20, fill=dk, outline=col, width=2)                        # head
+    c.create_line(12, 42, 36, 42, fill=col, width=4, capstyle="round")                 # base
+    c.create_line(19, 30, 29, 36, fill=col, width=2)                                   # straps
+    c.create_line(29, 30, 19, 36, fill=col, width=2)
+
+
+def _spire(c, col, dk):
+    c.create_polygon(20, 42, 20, 22, 24, 4, 28, 22, 28, 42, fill=dk, outline=col, width=2, joinstyle="round")     # the spire
+    c.create_polygon(8, 42, 8, 30, 12, 24, 16, 30, 16, 42, fill=dk, outline=col, width=2, joinstyle="round")      # low tower
+    c.create_polygon(32, 42, 32, 30, 36, 24, 40, 30, 40, 42, fill=dk, outline=col, width=2, joinstyle="round")    # low tower
+    c.create_line(4, 42, 44, 42, fill=col, width=3, capstyle="round")                                             # ground
+    c.create_line(24, 28, 24, 34, fill=col, width=2)                                                              # doorway
+
+
 ICONS = {"swords": _swords, "scroll": _scroll, "quill": _quill, "eye": _eye, "shield": _shield, "spyglass": _spyglass,
-         "anvil": _anvil, "cross": _cross}
+         "anvil": _anvil, "cross": _cross, "versus": _versus, "dummy": _dummy, "spire": _spire}
 
 
 class IconBadge(tk.Canvas):
