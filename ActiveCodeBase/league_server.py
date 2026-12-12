@@ -5914,9 +5914,9 @@ function openTab(evt, tabId) {{
   </div>
  </div>
  <div style="margin-top:8px">
-  <button onclick="validateWarriorIds()" title="Writes Turn_XX_Warrior_Registry.md to the game folder">🆔 Generate Warrior Registry</button>
+  <button onclick="validateWarriorIds()" title="Writes Turn_XX_Warrior_Registry.md to the warrior_registry_files folder">🆔 Generate Warrior Registry</button>
   <button onclick="loadSpireSittingOut()" title="Lists Elite Spire and Soul Spire warriors set to sit out the next turn">🚫 Spire Sit-Outs</button>
-  <button onclick="generateSpireRegistry()" title="Writes Turn_XX_Spire_Warrior_Registry.md (Elite Spire and Soul Spire) to the game folder">🏛 Generate Spire Registry</button>
+  <button onclick="generateSpireRegistry()" title="Writes Turn_XX_Spire_Warrior_Registry.md (Elite Spire and Soul Spire) to the warrior_registry_files folder">🏛 Generate Spire Registry</button>
  </div>
  <div id="spire-sitout-results" style="display:none;margin-top:8px;border:1px solid #ccc;max-height:300px;overflow-y:auto;background:#fff;font-size:11px;"></div>
 </div>
@@ -12000,8 +12000,9 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
             for label in ("Elite Spire", "Soul Spire"):
                 lines += [f"## {label} ({by_arena[label]})", ""] + hdr + [_row(e) for e in entries if e["arena"] == label] + [""]
 
-            filename = f"Turn_{turn}_Spire_Warrior_Registry.md"
+            filename = f"warrior_registry_files/Turn_{turn}_Spire_Warrior_Registry.md"
             try:
+                os.makedirs(os.path.join(BASE_DIR, "warrior_registry_files"), exist_ok=True)
                 with open(os.path.join(BASE_DIR, filename), "w", encoding="utf-8") as f:
                     f.write("\n".join(lines) + "\n")
             except Exception as e:
@@ -12066,7 +12067,7 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
 
             import datetime as _dt
             turn = cfg.get("current_turn", 1)
-            filename = f"Turn_{turn}_Warrior_Registry.md"
+            filename = f"warrior_registry_files/Turn_{turn}_Warrior_Registry.md"
 
             def _md(v):
                 return str(v if v is not None else "--").replace("|", "\\|")
@@ -12098,6 +12099,7 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                       f"| {_md(e['manager_name'])} | {e['slot']} | {e['status'].upper()} |" for e in all_warriors]
 
             try:
+                os.makedirs(os.path.join(BASE_DIR, "warrior_registry_files"), exist_ok=True)
                 with open(os.path.join(BASE_DIR, filename), "w", encoding="utf-8") as f:
                     f.write("\n".join(lines) + "\n")
             except Exception as e:
