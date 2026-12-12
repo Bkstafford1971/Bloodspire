@@ -131,6 +131,32 @@
       "gui": true,
       "icon": "spyglass",
       "group": "Reports"
+    },
+    {
+      "id": "turnwatchdog",
+      "name": "Turn Watchdog",
+      "description": "League health check after each turn: autopilot, schedule, backups, logs, teams. Builds a fresh green / yellow / red report and opens it in your browser. Read-only.",
+      "cwd": "TurnWatchdog",
+      "cmd": [
+        "turn_watchdog.py",
+        "--open",
+        "--quiet"
+      ],
+      "gui": true,
+      "icon": "shield",
+      "group": "Reports"
+    },
+    {
+      "id": "playerdoctor",
+      "name": "Player Doctor",
+      "description": "Host only. Pick a manager and see whether their teams will play the next turn, what is wrong, and a friendly message to send them. Read-only.",
+      "cwd": "PlayerDoctor",
+      "cmd": [
+        "player_doctor.py"
+      ],
+      "gui": true,
+      "icon": "cross",
+      "group": "Reports"
     }
   ]
 }

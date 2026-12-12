@@ -51,7 +51,7 @@ def load_tools():
     return load_json(TOOLS_FILE, {}).get("tools", [])
 
 
-def tool_paths(t):
+def tool_location(t):
     cwd = os.path.normpath(os.path.join(ROOT, t.get("cwd", "")))
     cmd = t.get("cmd") or []
     ok = bool(cmd) and os.path.isfile(os.path.join(cwd, cmd[0]))
@@ -123,8 +123,15 @@ def _anvil(c, col, dk):
     c.create_line(9, 17, 36, 17, fill=col, width=2)                                    # striking face
 
 
+def _cross(c, col, dk):
+    c.create_polygon(18, 6, 30, 6, 30, 18, 42, 18, 42, 30, 30, 30, 30, 42, 18, 42, 18, 30, 6, 30, 6, 18, 18, 18,
+                     fill=dk, outline=col, width=2, joinstyle="round")                 # the doctor's cross
+    c.create_line(24, 14, 24, 34, fill=col, width=2)                                   # pulse mark
+    c.create_line(14, 24, 34, 24, fill=col, width=2)
+
+
 ICONS = {"swords": _swords, "scroll": _scroll, "quill": _quill, "eye": _eye, "shield": _shield, "spyglass": _spyglass,
-         "anvil": _anvil}
+         "anvil": _anvil, "cross": _cross}
 
 
 class IconBadge(tk.Canvas):
@@ -270,7 +277,7 @@ class Hub(ttk.Frame):
             self.sections.append((head, cards))
 
     def make_card(self, t):
-        cwd, ok = tool_paths(t)
+        cwd, ok = tool_location(t)
         card = tk.Frame(self.inner, bg=theme.SLAB, highlightthickness=1, highlightbackground=theme.EDGE, cursor="hand2" if ok else "")
         badge = IconBadge(card, t.get("icon", ""), size=64, bg=theme.SLAB)
         badge.grid(row=0, column=0, rowspan=3, padx=(16, 14), pady=14, sticky="n")
@@ -386,7 +393,7 @@ class Hub(ttk.Frame):
         if p and p.poll() is None:
             self.note.config(text="%s is already running." % t["name"])
             return
-        cwd, ok = tool_paths(t)
+        cwd, ok = tool_location(t)
         if not ok:
             return
         try:
