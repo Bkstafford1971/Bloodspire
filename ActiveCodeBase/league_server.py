@@ -1703,6 +1703,27 @@ def _run_turn_inner(request_password, rerun_turn=None):
         turn_num = rerun_turn if rerun_turn else cfg["current_turn"]
         uploads = _load_uploads(turn_num)
 
+        # Autopilot teams that START the turn with an open slot (a death or promotion the owner never
+        # replaced) would be skipped below for having fewer than 5 active warriors, and the after-fight
+        # replacement never sees a skipped team. Fill them now so they play this turn. Before autopilot.run so
+        # the new warrior is configured with the rest. Not on a re-run, which must reproduce a finished turn.
+        # Never allowed to fail the turn.
+        if not rerun_turn:
+            try:
+                import auto_replace as _ar_pre
+                from save import load_team as _ar_load_team
+                _pre_lines, _pre_tids = _ar_pre.fill_before_turn(
+                    turn_num, uploads, _load_managers(),
+                    check_new_warrior=_check_new_warrior, replace_warrior=_replace_warrior,
+                    roll_registry=_roll_registry, save_upload=_save_upload, load_team=_ar_load_team,
+                    log_activity=_log_activity)
+                if _pre_tids:
+                    print(f"  [AUTO-REPLACE] {len(_pre_lines)} open slot(s) filled before the turn for teams {_pre_tids}")
+            except Exception as _pre_e:
+                import traceback
+                traceback.print_exc()
+                print(f"  WARNING: automatic replacement before the turn failed (turn continues): {_pre_e}")
+
         # Autopilot: AI-run human manager accounts (saves/league/autopilot.json).
         # Never allowed to fail the turn.
         try:
