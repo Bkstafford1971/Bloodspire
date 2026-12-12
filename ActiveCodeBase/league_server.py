@@ -1647,6 +1647,17 @@ def _backup_admin(path, cfg, b):
     return {"success": False, "error": "Unknown action."}
 
 
+def _autopilot_exempt_from_auto_run_limit(manager_id, team_id):
+    """True when the live autopilot runs this team, so its auto-carried turns must not count toward the
+    3-turn auto-run limit (team.AUTO_RUN_TURN_LIMIT). Any error means False: the normal limit applies."""
+    try:
+        import autopilot
+        real_id = str(manager_id).split("_team")[0]
+        return bool(autopilot.is_autopilot_team(real_id, team_id))
+    except Exception:
+        return False
+
+
 def _run_turn(request_password, rerun_turn=None):
     try:
         _n = int(rerun_turn) if rerun_turn else int(_load_config().get("current_turn", 0))
@@ -2699,7 +2710,10 @@ def _run_turn_inner(request_password, rerun_turn=None):
             # Reruns are not new turns, so they don't move the counter.
             if not rerun_turn and not str(manager_id).startswith("ai_"):
                 from team import AUTO_RUN_TURN_LIMIT
-                if team.record_turn_run(getattr(team, "_ran_on_auto", False)):
+                _ran_auto = getattr(team, "_ran_on_auto", False)
+                if _ran_auto and _autopilot_exempt_from_auto_run_limit(manager_id, team.team_id):
+                    _ran_auto = False   # autopilot teams are not paused by the auto-run limit
+                if team.record_turn_run(_ran_auto):
                     print(f"  [AUTO-RUN] {team.team_name} (ID:{team.team_id}) ran "
                           f"{AUTO_RUN_TURN_LIMIT} turns on auto-run and is now paused. "
                           f"The manager must turn auto-run back on to resume.")
