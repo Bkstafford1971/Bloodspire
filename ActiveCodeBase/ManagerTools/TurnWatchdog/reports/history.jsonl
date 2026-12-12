@@ -1,0 +1,7 @@
+{"ts": "2026-12-12 00:44:01", "status": "RED", "red": ["Duplicate team ids", "Autopilot is ON in autopilot.json but did nothing in turn 76"], "yellow": ["4 team(s) were skipped", "server.pid points at pid 294, which is not a running Python process"]}
+{"ts": "2026-12-12 00:44:21", "status": "RED", "red": ["Autopilot is ON in autopilot.json but did nothing in turn 76"], "yellow": ["4 team(s) were skipped"]}
+{"ts": "2026-12-12 00:44:36", "status": "YELLOW", "red": [], "yellow": ["4 team(s) were skipped", "Autopilot is ON in autopilot.json but did nothing in turn 76"]}
+{"ts": "2026-12-12 00:45:58", "status": "YELLOW", "red": [], "yellow": ["4 team(s) were skipped", "Autopilot is ON in autopilot.json but did nothing in turn 76"]}
+{"ts": "2026-12-12 00:49:20", "status": "YELLOW", "red": [], "yellow": ["4 team(s) were skipped", "Autopilot is ON in autopilot.json but did nothing in turn 76"]}
+{"ts": "2026-12-12 00:49:41", "status": "YELLOW", "red": [], "yellow": ["4 team(s) were skipped", "Autopilot is ON in autopilot.json but did nothing in turn 76"]}
+{"ts": "2026-12-12 03:00:00", "status": "YELLOW", "red": [], "yellow": ["4 team(s) were skipped", "Autopilot is ON in autopilot.json but did nothing in turn 76"]}
