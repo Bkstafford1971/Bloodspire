@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>BLOODSPIRE Client - v4.1.2</title>
+<title>BLOODSPIRE Client - v4.2.1</title>
 <style id="skin-modern">
 /* ============================================================
    WINDOWS CLASSIC - REFINED
@@ -1095,7 +1095,7 @@ window.testUpdateCheck = async () => {
 /* ============================================================
    STANDALONE CLIENT CONFIG
    ============================================================ */
-const CLIENT_VERSION = "4.1.2";
+const CLIENT_VERSION = "4.2.1";
 // Tell the league server which client version this is on every API call (login, upload,
 // download, rolls...). The server refuses clients older than its minimum version and
 // replies with an update message and download link. Done once here so no call site is missed.
@@ -9172,7 +9172,9 @@ async function initCreateTeam(isReplacing) {
     // Always ask the server which roll set is current. Within a turn it returns the same
     // set (so asking again is no way to re-roll); after a turn runs it hands out a new
     // one, and then any saved copy of the old set must be dropped.
-    const r = await API.get('/api/rollup');
+    // Replacing a team gets its own roll set (one per team slot), separate from the new-team set.
+    const r = await API.get('/api/rollup' + (S.replacingTeam && S.replacingTeam.old_team_id != null
+      ? '?replace_team_id=' + encodeURIComponent(S.replacingTeam.old_team_id) : ''));
     const gotRolls = !!(r && !r.error && r.rolls);
     if (gotRolls && S.ct) {
       const ids = r.roll_ids || [];
@@ -9311,6 +9313,7 @@ async function doSaveTeam() {
       manager_name: S.account.manager_name,
       team_name   : tName,
       warriors,
+      replace_team_id: S.replacingTeam ? S.replacingTeam.old_team_id : null,
     });
     
     if (!r.success) { 

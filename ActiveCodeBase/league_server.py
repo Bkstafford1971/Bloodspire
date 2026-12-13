@@ -9632,7 +9632,18 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
             rr = _roll_registry()
             if path == "/api/rollup":
                 from team import TEAM_SIZE
-                rolls = rr.get_team_rolls(mid, TEAM_SIZE)
+                # Replacing a whole team gets its own set (one per team slot), separate from the
+                # new-team set. A client that does not say which team is being replaced gets the
+                # new-team set, as before.
+                rep_tid = None
+                if b.get("replace_team_id") not in (None, ""):
+                    try:
+                        rep_tid = int(b.get("replace_team_id"))
+                    except (TypeError, ValueError):
+                        self.send_json({"success": False, "error": "replace_team_id must be a team number."}); return
+                    if str(rep_tid) not in owned_ids:
+                        self.send_json({"success": False, "error": "Team not found for this manager."}); return
+                rolls = rr.get_team_rolls(mid, TEAM_SIZE, rep_tid)
                 self.send_json({"rolls": [r["base"] for r in rolls],
                                 "roll_ids": [r["roll_id"] for r in rolls]}); return
             try:
@@ -9703,6 +9714,15 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                 if len(mgrs[mid].get("team_ids", [])) >= 5:
                     self.send_json({"success":False,"error":"Maximum of 5 teams allowed per manager."}); return
                 manager_name = mgrs[mid]["manager_name"]
+                # Replacing a team draws on that team's own roll set (see /api/rollup).
+                rep_tid = None
+                if b.get("replace_team_id") not in (None, ""):
+                    try:
+                        rep_tid = int(b.get("replace_team_id"))
+                    except (TypeError, ValueError):
+                        self.send_json({"success":False,"error":"replace_team_id must be a team number."}); return
+                    if str(rep_tid) not in [str(t) for t in mgrs[mid].get("team_ids", [])]:
+                        self.send_json({"success":False,"error":"Team not found for this manager."}); return
             from team    import Team, TEAM_SIZE # This will be replaced by save_json_protected
             from warrior import Warrior, ATTRIBUTES
             from save    import save_team, next_team_id
@@ -9716,7 +9736,7 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
             checked = []
             seen_rolls = set()
             for wd in warriors_data:
-                ok, res = _check_new_warrior(wd, lambda rid: rr.find_team_roll(mid, rid), rr)
+                ok, res = _check_new_warrior(wd, lambda rid: rr.find_team_roll(mid, rid, rep_tid), rr)
                 if not ok:
                     self.send_json({"success":False,"error":res}); return
                 if wd.get("roll_id") in seen_rolls:
@@ -9745,7 +9765,7 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                     w.secondary_weapon = cw["secondary_weapon"]
                     w.backup_weapon = cw["backup_weapon"]
                     team.add_warrior(w)
-                rr.consume_team_rolls(mid)
+                rr.consume_team_rolls(mid, rep_tid)
                 save_team(team) # Protected
             except Exception as e:
                 import traceback; traceback.print_exc()

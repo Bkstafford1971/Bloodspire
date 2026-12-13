@@ -7,6 +7,15 @@
 # points. Rolls are also sticky: asking again returns the same roll, so
 # clearing the client cache is not a way to re-roll. Replacement warriors get
 # exactly one re-roll.
+#
+# Three separate pools, so the same stats never turn up in two places (balance round 2026-12-13):
+#   "team"          : one set of 5 per manager, for creating a NEW team
+#                     (refreshed each turn if unused)
+#   "team_replace"  : one set of 5 per manager AND team slot, for replacing a whole team
+#                     (refreshed each turn if unused)
+#   "replacement"   : one roll per manager, team and warrior slot (replacing one warrior).
+#                     It is STATIC: it never refreshes with time, so waiting a turn gains
+#                     nothing. The player gets that roll plus exactly one re-roll.
 # =============================================================================
 
 import json
@@ -56,7 +65,25 @@ def _load() -> dict:
                 return data
         except (OSError, ValueError):
             pass
-    return {"team": {}, "replacement": {}}
+    return {"team": {}, "team_replace": {}, "replacement": {}}
+
+
+def _pool(data: dict, manager_id: str, replace_team_id=None):
+    """(bucket dict, key) for a team roll set: the new-team pool, or the pool of one team being replaced."""
+    if replace_team_id is None:
+        return data.setdefault("team", {}), str(manager_id)
+    return data.setdefault("team_replace", {}), f"{manager_id}:{int(replace_team_id)}"
+
+
+def _stale(entry: dict, turn) -> bool:
+    """True when `entry` was issued in an earlier turn. An entry from before turn tracking existed is stamped
+    with the current turn (so nobody's roll is swapped mid-build) and refreshes after the next turn."""
+    if turn is None:
+        return False
+    if entry.get("issued_turn") is None:
+        entry["issued_turn"] = turn
+        return False
+    return entry["issued_turn"] != turn
 
 
 def _save(data: dict) -> None:
@@ -77,36 +104,35 @@ def _new_roll() -> dict:
 # ISSUING
 # ---------------------------------------------------------------------------
 
-def get_team_rolls(manager_id: str, count: int) -> List[dict]:
-    """Return this manager's pending set of rolls for a new team (or a whole-team
-    replacement), creating it the first time. Within one turn the same set is
-    returned every time, so asking again is no way to re-roll. Once a turn has run,
-    an unused set is thrown away and the next request gets a brand-new one. The set
-    is kept until the team is created."""
+def get_team_rolls(manager_id: str, count: int, replace_team_id=None) -> List[dict]:
+    """Return this manager's pending set of rolls for a new team (replace_team_id None), or for
+    replacing the given team (its own separate set), creating it the first time. Within one turn
+    the same set is returned every time, so asking again is no way to re-roll. Once a turn has run,
+    an unused set is thrown away and the next request gets a brand-new one. The set is kept until
+    the team is created."""
     with _lock:
         data = _load()
-        entry = data["team"].get(manager_id)
+        bucket, key = _pool(data, manager_id, replace_team_id)
+        entry = bucket.get(key)
         turn = _current_turn()
-        if entry and len(entry.get("rolls", [])) == count and turn is not None:
-            if entry.get("issued_turn") is None:
-                # A set issued before turn tracking existed: treat it as issued this
-                # turn (so nobody's roll-up is swapped mid-build); it refreshes after
-                # the next turn like any other.
-                entry["issued_turn"] = turn
-                _save(data)
-            elif entry["issued_turn"] != turn:
+        if entry and len(entry.get("rolls", [])) == count:
+            was = entry.get("issued_turn")
+            if _stale(entry, turn):
                 entry = None    # a turn has run since it was issued: refresh
+            elif was is None and turn is not None:
+                _save(data)     # persist the stamp
         if not entry or len(entry.get("rolls", [])) != count:
             entry = {"rolls": [_new_roll() for _ in range(count)], "issued_at": time.time(),
                      "issued_turn": turn}
-            data["team"][manager_id] = entry
+            bucket[key] = entry
             _save(data)
         return entry["rolls"]
 
 
 def get_replacement_roll(manager_id: str, team_id: int, slot: int, reroll: bool = False) -> dict:
     """Return the pending roll for a replacement warrior. `reroll` hands out one
-    new roll; after that the roll is locked and further requests return it."""
+    new roll; after that the roll is locked and further requests return it. The roll
+    is static: it stays the same, turn after turn, until the warrior is replaced."""
     key = f"{manager_id}:{team_id}:{slot}"
     with _lock:
         data = _load()
@@ -154,19 +180,21 @@ def final_stats(base: Dict[str, int], submitted: dict) -> Dict[str, int]:
     return stats
 
 
-def find_team_roll(manager_id: str, roll_id) -> Optional[dict]:
+def find_team_roll(manager_id: str, roll_id, replace_team_id=None) -> Optional[dict]:
     with _lock:
-        entry = _load()["team"].get(manager_id)
+        bucket, key = _pool(_load(), manager_id, replace_team_id)
+        entry = bucket.get(key)
         for r in (entry or {}).get("rolls", []):
             if r.get("roll_id") == roll_id:
                 return r
     return None
 
 
-def consume_team_rolls(manager_id: str) -> None:
+def consume_team_rolls(manager_id: str, replace_team_id=None) -> None:
     with _lock:
         data = _load()
-        if data["team"].pop(manager_id, None) is not None:
+        bucket, key = _pool(data, manager_id, replace_team_id)
+        if bucket.pop(key, None) is not None:
             _save(data)
 
 
