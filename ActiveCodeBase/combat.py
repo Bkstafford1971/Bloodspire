@@ -4836,7 +4836,18 @@ class CombatEngine:
         elif ca_precision_landed:
             _attack_text.append(N.calculated_precision_line(att.name, dfr.name, wpn, aim, att.gender))
         elif sig:
-            _attack_text.append(sig)
+            # Don't stack a signature line on top of the favorite-weapon line: when the
+            # favorite line is about to show on this hit, it stands in for the signature
+            # line. If this weapon has no favorite lines, keep the signature line.
+            from weapons import FAVORITE_WEAPON_LINES
+            _fav_line_due = bool(
+                att.favorite_weapon and wpn == att.favorite_weapon
+                and not as_.used_favorite_weapon_this_fight
+                and not _weapon_thrown_away
+                and FAVORITE_WEAPON_LINES.get(wpn)
+            )
+            if not _fav_line_due:
+                _attack_text.append(sig)
         else:
             _attack_text.extend(N.hit_line(att.name, dfr.name, wpn, cat, aim, precision, attacker_race=att.race.name, style=ax.style))
         for ln in _attack_text:

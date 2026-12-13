@@ -1359,7 +1359,7 @@ FAVORITE_WEAPON_LINES = {
         "{name}'s war hammer comes down with the force of a thunderclap. This is clearly {name}'s favored weapon.",
         "{name}'s war hammer means to end the fight. A weapon built for breaking armor. {name}'s weapon of choice.",
         "{name}'s war hammer swings with devastating concentrated power. The pit knows this is {name}'s favorite.",
-        "With half orc strength behind it {name}'s war hammer becomes a siege engine. This is the weapon {name} loves most.",
+        "With half-orc strength behind it {name}'s war hammer lands like a battering ram. This is the weapon {name} loves most.",
         "{name}'s war hammer falls like divine judgment on the unworthy. {name}'s true favorite.",
     ],
     "Maul": [
@@ -1431,7 +1431,7 @@ FAVORITE_WEAPON_LINES = {
         "{name}'s war flail swings with devastating crushing force. This is clearly {name}'s favored weapon.",
         "{name}'s war flail means to end resistance. A brutal and heavy weapon. {name}'s weapon of choice.",
         "{name}'s war flail comes down like a falling building unstoppable once in motion. The pit knows this is {name}'s favorite.",
-        "With half orc strength behind it {name}'s war flail becomes a siege engine. This is the weapon {name} loves most.",
+        "With half-orc strength behind it {name}'s war flail lands like a battering ram. This is the weapon {name} loves most.",
         "{name}'s war flail moves with terrifying momentum promising broken bones and shattered shields. {name}'s true favorite.",
     ],
     "Battle Flail": [
@@ -1475,7 +1475,7 @@ FAVORITE_WEAPON_LINES = {
         "{name}'s tower shield moves like a moving wall imposing and unbreakable. This is clearly {name}'s favored weapon.",
         "{name}'s tower shield dares the enemy to strike. A massive barrier of steel. {name}'s weapon of choice.",
         "{name}'s tower shield advances with deliberate crushing presence. The pit knows this is {name}'s favorite.",
-        "With half orc strength behind it {name}'s tower shield becomes an iron fortress. This is the weapon {name} loves most.",
+        "With half-orc strength behind it {name}'s tower shield becomes an iron fortress. This is the weapon {name} loves most.",
         "{name}'s tower shield moves with the weight of certainty nothing will pass. {name}'s true favorite.",
     ],
     # Oddballs

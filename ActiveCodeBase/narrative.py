@@ -3991,7 +3991,7 @@ SIGNATURE_LINES: dict[str, list[str]] = {
         "The war hammer strikes with the force of a thunderclap!",
         "{name} swings the war hammer with devastating, concentrated force!",
         "The heavy hammer crashes down with bone-crushing intent!",
-        "With giant like strength behind it {name} makes the war hammer a siege engine!",
+        "With giant-like strength behind it {name} makes the war hammer a siege engine!",
         "The war hammer falls like divine judgment!",
         "{name} delivers a crushing blow with the war hammer!",
         "The war hammer means to end the fight decisively!",
