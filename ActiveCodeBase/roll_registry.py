@@ -24,10 +24,27 @@ _lock = threading.RLock()
 _PATH: Optional[str] = None
 
 
+_CONFIG_PATH: Optional[str] = None
+
+
 def configure(saves_dir: str) -> None:
     """Point the registry at the saves folder (called once at server start)."""
-    global _PATH
+    global _PATH, _CONFIG_PATH
     _PATH = os.path.join(saves_dir, "pending_rolls.json")
+    _CONFIG_PATH = os.path.join(saves_dir, "league", "config.json")
+
+
+def _current_turn() -> Optional[int]:
+    """The regular arena's current turn number (it goes up when a turn finishes),
+    read from the league config. None if it can't be read, in which case team
+    roll sets simply stay as they are (never refreshed by mistake)."""
+    if not _CONFIG_PATH:
+        return None
+    try:
+        with open(_CONFIG_PATH, "r", encoding="utf-8") as f:
+            return int(json.load(f).get("current_turn"))
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
 
 
 def _load() -> dict:
@@ -61,13 +78,27 @@ def _new_roll() -> dict:
 # ---------------------------------------------------------------------------
 
 def get_team_rolls(manager_id: str, count: int) -> List[dict]:
-    """Return this manager's pending set of rolls for a new team, creating it
-    the first time. Same set is returned until the team is created."""
+    """Return this manager's pending set of rolls for a new team (or a whole-team
+    replacement), creating it the first time. Within one turn the same set is
+    returned every time, so asking again is no way to re-roll. Once a turn has run,
+    an unused set is thrown away and the next request gets a brand-new one. The set
+    is kept until the team is created."""
     with _lock:
         data = _load()
         entry = data["team"].get(manager_id)
+        turn = _current_turn()
+        if entry and len(entry.get("rolls", [])) == count and turn is not None:
+            if entry.get("issued_turn") is None:
+                # A set issued before turn tracking existed: treat it as issued this
+                # turn (so nobody's roll-up is swapped mid-build); it refreshes after
+                # the next turn like any other.
+                entry["issued_turn"] = turn
+                _save(data)
+            elif entry["issued_turn"] != turn:
+                entry = None    # a turn has run since it was issued: refresh
         if not entry or len(entry.get("rolls", [])) != count:
-            entry = {"rolls": [_new_roll() for _ in range(count)], "issued_at": time.time()}
+            entry = {"rolls": [_new_roll() for _ in range(count)], "issued_at": time.time(),
+                     "issued_turn": turn}
             data["team"][manager_id] = entry
             _save(data)
         return entry["rolls"]

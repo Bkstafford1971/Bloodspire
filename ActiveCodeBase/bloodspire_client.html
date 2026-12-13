@@ -9169,9 +9169,21 @@ async function initCreateTeam(isReplacing) {
       } catch(_) {}
     }
 
+    // Always ask the server which roll set is current. Within a turn it returns the same
+    // set (so asking again is no way to re-roll); after a turn runs it hands out a new
+    // one, and then any saved copy of the old set must be dropped.
+    const r = await API.get('/api/rollup');
+    const gotRolls = !!(r && !r.error && r.rolls);
+    if (gotRolls && S.ct) {
+      const ids = r.roll_ids || [];
+      const sameSet = (S.ct.warriors || []).length === ids.length &&
+                      S.ct.warriors.every((w, i) => w && w.roll_id === ids[i]);
+      if (!sameSet) S.ct = null;     // new turn, new roll-up: forget the old one
+    }
+    // (If the server can't be reached, a saved set is kept; the server checks it again at creation.)
+
     if (!S.ct) {
-      const r = await API.get('/api/rollup');
-      if (!r || r.error || !r.rolls) {
+      if (!gotRolls) {
         setMsg('Failed to fetch warrior rollups: ' + (r?.error || 'Check server connection'), 'err');
         S.view = 'main';
         S.replacingTeam = null;
