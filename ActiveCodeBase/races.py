@@ -82,6 +82,16 @@ class RacialModifiers:
     acrobatic_advantage: bool = False    # Tabaxi: high resist to knockdowns, acrobatic maneuvers on good rolls
     frenzy_ability: bool = False         # Tabaxi: +3 attack rate burst once per fight for 3-4 actions
     spear_exception: bool = False        # Tabaxi: spears exempt from heavy weapon penalty
+    relentless: bool = False             # Lizardfolk: cold-blooded stamina - 15% lower endurance burn, softer exhaustion attack penalty (read by combat.py)
+    wounded_fury: bool = False           # Lizardfolk: at or below 50% HP, +2 attack and +2 damage (read by combat.py)
+    adaptable_fighter: bool = False      # Human: +2 attack and +2 defense per full minute fought, capped at +6 (read by combat.py)
+    underdogs_grit: bool = False         # Human: +4 dodge and parry while their HP is below the foe's (read by combat.py)
+    bloodrage: bool = False              # Half-Orc: +1 damage per 10% of max HP lost, capped at +8 (read by combat.py)
+    brute_force: bool = False            # Half-Orc: hits ignore 2 points of the foe's armor defense (read by combat.py)
+    dirty_fighter: bool = False          # Goblin: +6 attack and +4 damage against foes below 50% HP (read by combat.py)
+    cornered_rat: bool = False           # Goblin: +6 dodge while at or below 50% HP (read by combat.py)
+    weapon_savant: bool = False          # Half-Elf: +4 attack with a preferred weapon (read by combat.py)
+    dual_heritage: bool = False          # Half-Elf: full Elf dual-wield damage and parry bonus with two finesse weapons (read by combat.py)
 
     # --- Flavor / Soft Mechanics ---
     preferred_weapons: List[str] = field(default_factory=list)
@@ -135,13 +145,16 @@ RACES: dict[str, Race] = {
         description=(
             "The adaptable everyman. No extreme strengths or weaknesses, "
             "but supremely adaptable. Humans train attributes more easily "
-            "and suffer fewer permanent injuries."
+            "and suffer fewer permanent injuries. In a fight they learn their "
+            "opponent as it goes on, and fight harder when behind."
         ),
         base_height_in=67,    # 5'7" male SIZE-12 midpoint (range 5'2"–6'4")
         base_weight_lbs=165,
         modifiers=RacialModifiers(
             trains_stats_faster=True,   # +7 flat to the training success chance (skills and attributes; cap 90)
             fewer_perms=True,           # -20% permanent injury chance
+            adaptable_fighter=True,     # Balance round 2026-12-13
+            underdogs_grit=True,        # Balance round 2026-12-13
             damage_bonus=1,             # New combat edge (balance round 2026-11)
             dodge_bonus=3,              # New combat edge (balance round 2026-11)
             parry_bonus=3,              # New combat edge (balance round 2026-11)
@@ -157,12 +170,15 @@ RACES: dict[str, Race] = {
         is_playable=True,
         description=(
             "Pure brute force. Devastating damage and high durability, "
-            "but slow, clumsy, and easy to outmaneuver. DEX investment unlocks penalties."
+            "but slow, clumsy, and easy to outmaneuver. DEX investment unlocks penalties. "
+            "The more hurt they are the harder they hit, and their blows punch through armor."
         ),
         base_height_in=75,    # 6'3" male SIZE-12 midpoint (range 5'5"–7'6")
         base_weight_lbs=259,
         modifiers=RacialModifiers(
             damage_bonus=5,              # Significant offensive advantage (reduced from 8)
+            bloodrage=True,              # Balance round 2026-12-13
+            brute_force=True,            # Balance round 2026-12-13
             hp_bonus=6,                  # Very tough
             attack_rate_penalty=0,       # No penalty (heavy weapons already slow them down)
             initiative_bonus=-2,         # Reduced from -3
@@ -251,12 +267,15 @@ RACES: dict[str, Race] = {
         is_playable=True,
         description=(
             "Versatile and capable. Slight edge in weapon handling "
-            "with no major weaknesses or strengths."
+            "with no major weaknesses or strengths. Skilled with their favored weapons, "
+            "and able to wield two finesse weapons with an Elf's grace."
         ),
         base_height_in=64,    # 5'4" male SIZE-12 midpoint (range 5'0"–6'0")
         base_weight_lbs=144,
         modifiers=RacialModifiers(
             bigger_weapons_bonus=True,   # Can use slightly heavier weapons
+            weapon_savant=True,          # Balance round 2026-12-13
+            dual_heritage=True,          # Balance round 2026-12-13
             attack_rate_bonus=2,         # Raised from 1 (balance round 2026-11)
             initiative_bonus=4,          # 2026-11-25: attack-rate 2 converted to initiative (half the Halfling x4 rate)
             dodge_bonus=4,               # Raised from 2 (balance round 2026-11)
@@ -308,7 +327,8 @@ RACES: dict[str, Race] = {
         description=(
             "Tiny dirty fighters. Extremely fast and tricky with thrown weapons, "
             "surprisingly tough for their size and hard-hitting, but physically weak: "
-            "heavy weapons and armor are a poor fit."
+            "heavy weapons and armor are a poor fit. They finish wounded foes without mercy "
+            "and scramble hardest when cornered."
         ),
         base_height_in=42,    # 3'6" male - tiny
         base_weight_lbs=48,
@@ -323,6 +343,8 @@ RACES: dict[str, Race] = {
             thrown_mastery=True,
             scavenger=True,
             heavy_weapon_penalty=True,
+            dirty_fighter=True,          # Balance round 2026-12-13
+            cornered_rat=True,           # Balance round 2026-12-13
             preferred_weapons=[
                 "Dagger", "Stiletto", "Short Sword", "Hatchet", "Javelin",
                 "Throwing Knife", "Blowgun", "Shortbow",
@@ -374,7 +396,8 @@ RACES: dict[str, Race] = {
         is_playable=True,
         description=(
             "Savage reptilian predators. Tough, relentless, with natural "
-            "armor and weapons, but cold-blooded and slower to accelerate."
+            "armor and weapons, but cold-blooded and slower to accelerate. "
+            "They tire slowly and grow more dangerous when wounded."
         ),
         base_height_in=72,    # 6'0" male - larger than humans, muscular
         base_weight_lbs=240,  # Muscular / dense
@@ -383,6 +406,8 @@ RACES: dict[str, Race] = {
             natural_weapon_bonus=True,   # +3 with Martial Combat / claws
             martial_combat_bonus=True,
             natural_armor=True,
+            relentless=True,             # Balance round 2026-12-13
+            wounded_fury=True,           # Balance round 2026-12-13
             dodge_bonus=2,
             attack_rate_penalty=1,       # Reduced from 3
             preferred_weapons=[

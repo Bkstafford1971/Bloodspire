@@ -1255,6 +1255,111 @@ def _check_sweep(attacker: Warrior, defender: Warrior, state: _CState,
     return random.randint(1, 100) <= max(0, chance)
 
 
+# --- Lizardfolk racial traits (balance round 2026-12-13) -------------------------------------
+LIZ_FURY_HP_PCT       = 0.50   # Wounded Fury applies at or below this fraction of max HP
+LIZ_FURY_ATTACK_BONUS = 2
+LIZ_FURY_DAMAGE_BONUS = 2
+LIZ_RELENTLESS_BURN   = 0.15   # fraction of endurance burn removed
+LIZ_EXHAUST_ATK_PEN   = 8      # exhaustion attack penalty for Relentless (normal races: 15)
+
+# --- Human racial traits (balance round 2026-12-13) -------------------------------------------
+HUMAN_ADAPT_STEP     = 2   # attack and defense bonus per full minute fought
+HUMAN_ADAPT_CAP      = 6   # maximum Adaptable Fighter bonus
+HUMAN_UNDERDOG_BONUS = 4   # dodge and parry bonus while behind on HP
+
+# --- Half-Orc racial traits (balance round 2026-12-13) -----------------------------------------
+ORC_BLOODRAGE_STEP  = 0.10   # one damage point per this fraction of max HP lost
+ORC_BLOODRAGE_CAP   = 8      # maximum Bloodrage damage bonus
+ORC_BRUTE_ARMOR_PEN = 2      # points of the foe's armor defense ignored on every hit
+
+# --- Goblin racial traits (balance round 2026-12-13) -------------------------------------------
+GOB_DIRTY_FOE_HP_PCT  = 0.50   # Dirty Fighter applies while the foe is below this fraction of max HP
+GOB_DIRTY_ATTACK      = 6
+GOB_DIRTY_DAMAGE      = 4
+GOB_CORNERED_HP_PCT   = 0.50   # Cornered Rat applies at or below this fraction of the Goblin's own max HP
+GOB_CORNERED_DODGE    = 6
+
+# --- Half-Elf racial traits (balance round 2026-12-13) ------------------------------------------
+HALF_ELF_SAVANT_ATTACK = 4   # Weapon Savant: attack bonus with a preferred weapon
+
+# Fight context for race traits that need live fight state inside the roll functions.
+# Rebuilt every action in CombatEngine just before endurance is updated. Missing key = no bonus.
+#   "st"     : {id(warrior): _CState} for both fighters
+#   "foe"    : {id(warrior): the OTHER fighter's _CState}
+#   "minute" : current fight minute
+_TRAIT_CTX = {"st": {}, "foe": {}, "minute": 1}
+
+
+def _bloodrage_bonus(warrior: Warrior, state) -> int:
+    """Half-Orc Bloodrage: +1 damage per ORC_BLOODRAGE_STEP of max HP lost, up to ORC_BLOODRAGE_CAP."""
+    if not warrior.race.modifiers.bloodrage or state is None:
+        return 0
+    lost = max(0.0, 1.0 - state.hp_pct)
+    return min(ORC_BLOODRAGE_CAP, int(lost / ORC_BLOODRAGE_STEP + 1e-9))
+
+
+def _dirty_foe_wounded(warrior: Warrior, foe_state) -> bool:
+    """Goblin Dirty Fighter condition: the foe is below GOB_DIRTY_FOE_HP_PCT of max HP."""
+    return bool(warrior.race.modifiers.dirty_fighter and foe_state is not None
+                and foe_state.hp_pct < GOB_DIRTY_FOE_HP_PCT)
+
+
+def _is_dual_heritage_active(warrior: Warrior) -> bool:
+    """Half-Elf Dual Heritage: wielding two finesse weapons (same rule as the Elf; no shields)."""
+    if not warrior.race.modifiers.dual_heritage:
+        return False
+    if not warrior.primary_weapon or not warrior.secondary_weapon:
+        return False
+    if not _is_finesse_weapon(_weapon_skill_key(warrior.primary_weapon)):
+        return False
+    if not _is_finesse_weapon(_weapon_skill_key(warrior.secondary_weapon)):
+        return False
+    try:
+        if get_weapon(warrior.primary_weapon).is_shield or get_weapon(warrior.secondary_weapon).is_shield:
+            return False
+    except ValueError:
+        return False
+    return True
+
+
+def _dual_heritage_damage(warrior: Warrior) -> int:
+    """Same scale as the Elf: +3 (secondary skill 0) to +7 (skill 9)."""
+    if not _is_dual_heritage_active(warrior):
+        return 0
+    skill = warrior.skills.get(_weapon_skill_key(warrior.secondary_weapon), 0)
+    return 3 + int((4.0 * skill) / 9.0)
+
+
+def _dual_heritage_parry(warrior: Warrior) -> int:
+    """Same scale as the Elf: +10 (secondary skill 0) to +20 (skill 9)."""
+    if not _is_dual_heritage_active(warrior):
+        return 0
+    skill = warrior.skills.get(_weapon_skill_key(warrior.secondary_weapon), 0)
+    return 10 + int((10.0 * skill) / 9.0)
+
+
+def _adapt_bonus(warrior: Warrior) -> int:
+    """Human Adaptable Fighter: grows by HUMAN_ADAPT_STEP for each full minute fought (minute 1 = 0)."""
+    if not warrior.race.modifiers.adaptable_fighter:
+        return 0
+    return min(HUMAN_ADAPT_CAP, max(0, _TRAIT_CTX["minute"] - 1) * HUMAN_ADAPT_STEP)
+
+
+def _underdog_bonus(warrior: Warrior, state, foe: Warrior) -> int:
+    """Human Underdog's Grit: bonus to dodge and parry while the warrior has a lower HP fraction than the foe."""
+    if not warrior.race.modifiers.underdogs_grit:
+        return 0
+    foe_state = _TRAIT_CTX["st"].get(id(foe))
+    if foe_state is not None and state.hp_pct < foe_state.hp_pct:
+        return HUMAN_UNDERDOG_BONUS
+    return 0
+
+
+def _fury_active(warrior: Warrior, state) -> bool:
+    return bool(warrior.race.modifiers.wounded_fury and state is not None
+                and state.hp_pct <= LIZ_FURY_HP_PCT)
+
+
 def _attack_roll(attacker: Warrior, strategy: Strategy, state: _CState, foe_style: str = "",
                  weapon: Optional[str] = None, foe_race: str = "") -> int:
     """d100 + DEX + weapon_skill*5 + luck + style_mod + feint + lunge bonuses + favorite_weapon bonus.
@@ -1280,6 +1385,8 @@ def _attack_roll(attacker: Warrior, strategy: Strategy, state: _CState, foe_styl
     sure_strike_b = 15 if strategy.style == "Sure Strike" else 0
     _phase2   = state.warrior.max_endurance * 0.25
     end_pen   = 15 if state.endurance < _phase2 and strategy.style in _AGGRESSIVE_STYLES else 0
+    if end_pen and attacker.race.modifiers.relentless:
+        end_pen = LIZ_EXHAUST_ATK_PEN
     hp0_pen   = 30 if state.current_hp <= 0 else 0
 
     # Favorite weapon bonus: +5 to hit when using favorite weapon
@@ -1354,6 +1461,18 @@ def _attack_roll(attacker: Warrior, strategy: Strategy, state: _CState, foe_styl
 
     if state.armor_penalty > 0:
         total = int(total * (1.0 - state.armor_penalty))
+
+    if _fury_active(attacker, state):
+        total += LIZ_FURY_ATTACK_BONUS
+
+    total += _adapt_bonus(attacker)
+
+    if _dirty_foe_wounded(attacker, _TRAIT_CTX["foe"].get(id(attacker))):
+        total += GOB_DIRTY_ATTACK
+
+    if (attacker.race.modifiers.weapon_savant
+            and attacker.primary_weapon in attacker.race.modifiers.preferred_weapons):
+        total += HALF_ELF_SAVANT_ATTACK
 
     return max(1, total)
 
@@ -1508,6 +1627,15 @@ def _defense_roll(
             total += 2 if attacker.race.name == "Half-Orc" else 4
         elif atk_style in _TACTICIAN_DISFAVORED:
             total -= 4
+
+    total += _adapt_bonus(defender) + _underdog_bonus(defender, state, attacker)
+
+    if (not is_parry and defender.race.modifiers.cornered_rat
+            and state.hp_pct <= GOB_CORNERED_HP_PCT):
+        total += GOB_CORNERED_DODGE
+
+    if is_parry:
+        total += _dual_heritage_parry(defender)
 
     return max(1, total)
 
@@ -1772,10 +1900,19 @@ def _calc_damage_hybrid(
         if halfling_dmg_mod != 0:
             raw += halfling_dmg_mod
 
+    if _fury_active(attacker, _TRAIT_CTX["st"].get(id(attacker))):
+        raw += LIZ_FURY_DAMAGE_BONUS
+    raw += _bloodrage_bonus(attacker, _TRAIT_CTX["st"].get(id(attacker)))
+    if _dirty_foe_wounded(attacker, _TRAIT_CTX["st"].get(id(defender))):
+        raw += GOB_DIRTY_DAMAGE
+    raw += _dual_heritage_damage(attacker)
+
     # Calculate armor reduction
     armor_nm = defender.armor or "None"
     helm_nm = defender.helm or "None"
     defense = get_effective_defense_for_race(armor_nm, helm_nm, defender.race.name)
+    if attacker.race.modifiers.brute_force:
+        defense = max(0, defense - ORC_BRUTE_ARMOR_PEN)
 
     # Armor-piercing weapons reduce defense effectiveness
     if weapon.armor_piercing and is_ap_vulnerable(armor_nm):
@@ -2826,6 +2963,8 @@ def _update_endurance(
 
     burn = (base_burn * act_mult) + (gear_tax * (1.0 - mastery_reduction))
     burn *= (1.0 - mit)
+    if warrior.race.modifiers.relentless:
+        burn *= (1.0 - LIZ_RELENTLESS_BURN)
 
     # Overencumbrance burn penalty
     if state.armor_penalty > 0:
@@ -4399,6 +4538,9 @@ class CombatEngine:
 
         # --- Update attacker's endurance for this action ---
         # This needs to happen before strategy re-evaluation for fatigue triggers
+        _TRAIT_CTX["st"] = {id(as_.warrior): as_, id(ds_.warrior): ds_}
+        _TRAIT_CTX["foe"] = {id(as_.warrior): ds_, id(ds_.warrior): as_}
+        _TRAIT_CTX["minute"] = minute
         _end_lines, _self_burn = _update_endurance(as_, ax, ds_, apm_as, minute)
         for ln in _end_lines:
             self._emit(ln)
@@ -4836,18 +4978,7 @@ class CombatEngine:
         elif ca_precision_landed:
             _attack_text.append(N.calculated_precision_line(att.name, dfr.name, wpn, aim, att.gender))
         elif sig:
-            # Don't stack a signature line on top of the favorite-weapon line: when the
-            # favorite line is about to show on this hit, it stands in for the signature
-            # line. If this weapon has no favorite lines, keep the signature line.
-            from weapons import FAVORITE_WEAPON_LINES
-            _fav_line_due = bool(
-                att.favorite_weapon and wpn == att.favorite_weapon
-                and not as_.used_favorite_weapon_this_fight
-                and not _weapon_thrown_away
-                and FAVORITE_WEAPON_LINES.get(wpn)
-            )
-            if not _fav_line_due:
-                _attack_text.append(sig)
+            _attack_text.append(sig)
         else:
             _attack_text.extend(N.hit_line(att.name, dfr.name, wpn, cat, aim, precision, attacker_race=att.race.name, style=ax.style))
         for ln in _attack_text:

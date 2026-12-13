@@ -418,9 +418,10 @@ def get_effective_defense_for_race(
 
     For Lizardfolk: natural scales (defense 5) + layering cap:
       - No armor: 5 (scales only)
-      - Cloth:    6 (cloth over scales)
-      - Leather:  7 (natural + leather = maximum useful layering)
-      - Cuir Boulli and heavier: CAPPED at 7 - the armor provides no additional
+      - Cloth:       6 (cloth over scales; equals Chain for other races)
+      - Leather:     8 (equals Half-Plate; balance round 2026-12-13, was 7)
+      - Cuir Boulli: 9 (balance round 2026-12-13, was 8)
+      - Brigandine and heavier: CAPPED at 7 - the armor provides no additional
         protection because it cannot conform to Lizardfolk scale geometry;
         they still suffer all the heavy-armor mobility penalties.
     Helm defense always stacks normally on top.
@@ -440,11 +441,11 @@ def get_effective_defense_for_race(
     elif armor_name == "Cloth":
         body_defense = NATURAL_SCALES + 1   # = 6
     elif armor_name == "Leather":
-        body_defense = NATURAL_SCALES + 2   # = 7
+        body_defense = 8                    # balance round 2026-12-13: equals Half-Plate for other races (was 7)
     elif armor_name == "Cuir Boulli":
-        body_defense = 8                    # balance round 2026-11: equals Half-Plate for other races
+        body_defense = 9                    # balance round 2026-12-13 (was 8)
     else:
-        # Brigandine and heavier: no benefit beyond natural + leather
+        # Brigandine and heavier: capped at 7, no benefit beyond natural + cloth/leather
         body_defense = NATURAL_SCALES + 2   # = 7 cap
 
     return body_defense + helm_defense
