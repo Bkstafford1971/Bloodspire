@@ -2656,8 +2656,11 @@ def _run_turn_inner(request_password, rerun_turn=None):
     for team in all_player_teams:
         team_id = team.team_id
         if team_id in weapon_loadout_backup:
-            for w in team.active_warriors:
-                if w and w.name in weapon_loadout_backup[team_id]:
+            # All roster warriors, not just team.active_warriors: a warrior killed in this
+            # turn's fight is no longer "active", and skipping him saved the weapon state he
+            # died with (e.g. Open Hand) - which then followed him into the Spire.
+            for w in team.warriors:
+                if w and not isinstance(w, dict) and w.name in weapon_loadout_backup[team_id]:
                     w.primary_weapon, w.secondary_weapon, w.backup_weapon = \
                         weapon_loadout_backup[team_id][w.name]
 
@@ -3848,9 +3851,14 @@ _SERVER_OWNED_WARRIOR_FIELDS = ("soul_spire_deaths", "soul_spire_final_death")
 
 
 def _keep_server_owned_fields(upload_td: dict, base_td: dict) -> None:
-    """A client upload is applied over the saved Spire team at turn time. Fields only the
-    server may change (the Soul Spire death counter and final-death flag) are copied back
-    from the saved copy, so an out-of-date upload can never reset or revive anyone."""
+    """A client upload is applied over the saved Spire team at turn time. Only the settings
+    a manager may change (gear, training picks, strategies, flags, taunts: see
+    upload_guard.CLIENT_OWNED_FIELDS) are taken from the upload. Everything else (skills,
+    record, favorite weapon, death counter...) comes from the saved copy, so an
+    out-of-date upload can never undo a correction made to the saved file after it was
+    sent, reset or revive anyone."""
+    import copy as _copy
+    from upload_guard import CLIENT_OWNED_FIELDS as _CLIENT_OWNED
     base = {}
     for sec in ("warriors", "archived_warriors"):
         for w in (base_td.get(sec) or []):
@@ -3865,11 +3873,12 @@ def _keep_server_owned_fields(upload_td: dict, base_td: dict) -> None:
             src = src or base.get(w.get("name"))
             if src is None:
                 continue
-            for k in _SERVER_OWNED_WARRIOR_FIELDS:
-                if k in src:
-                    w[k] = src[k]
-                else:
-                    w.pop(k, None)
+            merged = _copy.deepcopy(src)
+            for k in _CLIENT_OWNED:
+                if k in w:
+                    merged[k] = w[k]
+            w.clear()
+            w.update(merged)
 
 
 def _soul_fallen_path() -> str:
@@ -4211,7 +4220,9 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
     # cap) into team.warriors so build_global_fight_card can see them via
     # active_warriors.  We track each injection so we can write updated stats back
     # to archived_warriors after combat and then remove them before save.
-    _injected: dict = {}  # warrior_name -> (team_obj, archived_list_index)
+    # Tracked by object (not by name): two living warriors can share a name, and a
+    # name-keyed table kept only the last one, so the other's results were never saved.
+    _injected: list = []  # (team_obj, archived_list_index, warrior_obj)
     for _t in all_teams:
         for _idx, _aw in enumerate(getattr(_t, 'archived_warriors', []) or []):
             if not _aw or not isinstance(_aw, dict):
@@ -4226,7 +4237,7 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
             try:
                 _w = Warrior.from_dict(_aw)
                 _t.warriors.append(_w)
-                _injected[_w.name] = (_t, _idx)
+                _injected.append((_t, _idx, _w))
                 print(f"  Injected archived warrior: {_w.name} ({_t.team_name})")
             except Exception as _ie:
                 print(f"  WARNING: could not inject archived warrior "
@@ -4513,27 +4524,11 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
             except Exception as _ce:
                 print(f"  WARNING: Could not update Crypt entry for {_fd['name']}: {_ce}")
 
-    # --- Write updated stats back to archived_warriors dicts, then remove injections ---
-    for _wname, (_t, _idx) in _injected.items():
-        _inj_w = next(
-            (w for w in _t.warriors
-             if w is not None and not isinstance(w, dict) and w.name == _wname),
-            None,
-        )
-        if _inj_w is not None:
-            _t.archived_warriors[_idx] = _inj_w.to_dict()
-    # Strip injected Warrior objects from team.warriors so they aren't double-saved
-    _injected_names = set(_injected.keys())
-    for _t in all_teams:
-        _t.warriors = [
-            w for w in _t.warriors
-            if not (w is not None and not isinstance(w, dict)
-                    and w.name in _injected_names)
-        ]
-
-    # CRITICAL: Restore original weapon loadout values before saving teams
-    # (see matching block in _run_turn) - undo any in-fight primary/secondary/
-    # backup weapon mutation left over from combat.
+    # CRITICAL: Restore original weapon loadout values (see matching block in _run_turn) -
+    # undo any in-fight primary/secondary/backup weapon mutation left over from combat
+    # (disarmed, thrown, broken, backup drawn). This must run BEFORE the Spire fighters
+    # are written back to their saved records below: they are removed from team.warriors
+    # right after, so a restore placed later never reached them and a lost weapon was saved.
     for team in all_teams:
         team_id = team.team_id
         if team_id in weapon_loadout_backup:
@@ -4541,6 +4536,14 @@ def _run_immortal_turn_inner(arena: str, request_password: str) -> dict:
                 if w and not isinstance(w, dict) and w.name in weapon_loadout_backup[team_id]:
                     w.primary_weapon, w.secondary_weapon, w.backup_weapon = \
                         weapon_loadout_backup[team_id][w.name]
+
+    # --- Write updated stats back to archived_warriors dicts, then remove injections ---
+    for _t, _idx, _inj_w in _injected:
+        _t.archived_warriors[_idx] = _inj_w.to_dict()
+    # Strip injected Warrior objects from team.warriors so they aren't double-saved
+    _injected_ids = {id(_iw) for _t, _idx, _iw in _injected}
+    for _t in all_teams:
+        _t.warriors = [w for w in _t.warriors if id(w) not in _injected_ids]
 
     # --- Update arena champion (BEFORE saving teams so champion fields are included) ---
     from newsletter import _update_arena_champion
@@ -9711,8 +9714,6 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                     self.send_json({"success":False,"error":"Manager not found. Register first."}); return
                 if not _check_mgr_pw(mgrs[mid], pw):
                     self.send_json({"success":False,"error":"Wrong password."}); return
-                if len(mgrs[mid].get("team_ids", [])) >= 5:
-                    self.send_json({"success":False,"error":"Maximum of 5 teams allowed per manager."}); return
                 manager_name = mgrs[mid]["manager_name"]
                 # Replacing a team draws on that team's own roll set (see /api/rollup).
                 rep_tid = None
@@ -9723,6 +9724,10 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                         self.send_json({"success":False,"error":"replace_team_id must be a team number."}); return
                     if str(rep_tid) not in [str(t) for t in mgrs[mid].get("team_ids", [])]:
                         self.send_json({"success":False,"error":"Team not found for this manager."}); return
+                # The 5-team limit only applies to ADDING a team. A replacement takes the
+                # old team's place in the manager's list, so the count does not change.
+                if rep_tid is None and len(mgrs[mid].get("team_ids", [])) >= 5:
+                    self.send_json({"success":False,"error":"Maximum of 5 teams allowed per manager."}); return
             from team    import Team, TEAM_SIZE # This will be replaced by save_json_protected
             from warrior import Warrior, ATTRIBUTES
             from save    import save_team, next_team_id
@@ -9776,7 +9781,14 @@ class LeagueHandler(http.server.BaseHTTPRequestHandler):
                 if mid in mgrs:
                     tids = mgrs[mid].setdefault("team_ids", [])
                     if team.team_id not in tids:
-                        tids.append(team.team_id) # This will be replaced by save_json_protected
+                        # A replacement takes the old team's place in the list (the old team
+                        # is archived to Legacy by the client, which also withdraws it).
+                        _old_pos = next((i for i, t in enumerate(tids)
+                                         if rep_tid is not None and str(t) == str(rep_tid)), None)
+                        if _old_pos is not None:
+                            tids[_old_pos] = team.team_id
+                        else:
+                            tids.append(team.team_id) # This will be replaced by save_json_protected
                     _save_managers(mgrs)
             self.send_json({"success":True,"team_id":team.team_id,"team":team.to_dict()}); return
 
