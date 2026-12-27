@@ -4859,6 +4859,32 @@ function buildLegacyTab() {
       : isAscended
         ? `<b>Ascended to Monsterdom</b>`
         : `<b>Replaced</b>`;
+    const fightHist = (w.fight_history || []).slice().reverse();
+    const fightRows = fightHist.map(h => {
+      const fid = h.fight_id;
+      const hArena = h.arena || 'normal';
+      const res = h.result ? h.result.toUpperCase() : '-';
+      const resColor = res==='WIN' ? 'var(--text-good)' : res==='LOSS' ? 'var(--text-err)' : 'var(--text)';
+      const slain  = h.warrior_slain  ? ' <b style="color:var(--text-err)">(SLAIN)</b>'  : '';
+      const killed = h.opponent_slain ? ' <b style="color:var(--text-good)">(KILLED)</b>' : '';
+      const btn = fid
+        ? `<button class="sm" onclick="openNarrative(${fid},${h.turn||0},${jsq(hArena)})">View Fight</button>`
+        : `<span style="color:var(--text-faint); font-size:10px;">no log</span>`;
+      return `<tr>
+        <td style="padding:2px 6px; text-align:center;">${h.turn||'-'}</td>
+        <td style="padding:2px 6px;">${esc(h.opponent_name||'')}${killed}</td>
+        <td style="padding:2px 6px; color:${resColor}; font-weight:bold;">${res}${slain}</td>
+        <td style="padding:2px 6px;">${btn}</td>
+      </tr>`;
+    }).join('');
+    const fightSection = fightHist.length ? `
+  <details style="margin-top:6px; font-size:11px;">
+    <summary style="cursor:pointer; color:var(--text-dim); font-weight:bold;">Fight History (${fightHist.length})</summary>
+    <table style="border-collapse:collapse; font-size:11px; margin-top:4px;">
+      <tr style="color:var(--text-dim);"><th style="padding:2px 6px;">Turn</th><th style="padding:2px 6px; text-align:left;">Opponent</th><th style="padding:2px 6px; text-align:left;">Result</th><th></th></tr>
+      ${fightRows}
+    </table>
+  </details>` : '';
     return `
 <div class="group" style="margin:6px 4px; background:var(--row-alt-bg);">
   <span class="group-label">${label}</span>
@@ -4885,7 +4911,7 @@ function buildLegacyTab() {
       <div style="color:var(--text-dim); font-weight:bold; margin-bottom:3px;">Permanent Injuries</div>
       <div style="color:var(--text-err); line-height:1.5;">${inj}</div>
     </div>
-  </div>
+  </div>${fightSection}
 </div>`;
   }
 
